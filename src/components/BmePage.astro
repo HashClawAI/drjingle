@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type {Locale} from '@/lib/i18n';
+const {locale}=Astro.props as {locale:Locale};
+const zh=locale==='zh';
+const title=zh?'BME · Canton 经济研究终端':'BME · Canton Observatory';
+const description=zh?'跟踪 Canton Coin 铸造、销毁、供应量对账与市场流动性，探索政策和价格情景。':'Explore Canton Coin issuance, burn, supply reconciliation, liquidity and conditional price scenarios.';
+---
+<BaseLayout {locale} {title} {description} navCurrent="bme">
+  <div class="dj-shell bme-wrap">
+    <div class="bme-head"><h1>{title}</h1><p>{description}</p></div>
+    <div id="bme-terminal"><p role="status">{zh?'正在读取主网研究数据…':'Loading mainnet research data…'}</p></div>
+    <p class="bme-source">Cantonscan · <a href="https://cctools.network/data">CCTools Open Daily Record (CC BY 4.0)</a> · Canton Foundation · OKX</p>
+  </div>
+</BaseLayout>
+<script>
+ import {createElement} from 'react';
+ import {createRoot} from 'react-dom/client';
+ import Page from '../bme/page';
+ import css from '../bme/terminal.css?inline';
+ const host=document.querySelector<HTMLElement>('#bme-terminal');
+ if(host){const shadow=host.attachShadow({mode:'open'});const style=document.createElement('style');style.textContent=css;const root=document.createElement('div');shadow.append(style,root);createRoot(root).render(createElement(Page));}
+</script>
+<style>
+.bme-wrap{padding-block:24px;min-width:0}.bme-head h1{margin:0;font-size:clamp(1.8rem,4vw,3.3rem);letter-spacing:-.05em}.bme-head p,.bme-source{color:var(--dj-text-soft);line-height:1.6}.bme-source{font-size:.8rem}.bme-source a{color:var(--dj-cyan)}#bme-terminal{display:block;margin-block:20px}
+</style>
