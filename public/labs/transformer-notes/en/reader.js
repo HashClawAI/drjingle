@@ -38,8 +38,7 @@
  }
  function load(i,v){
   current=i;const c=chapters[i];
-  const edition=document.querySelector(".edition-switch");
-  if(edition)edition.hash=route(i,v);
+  document.querySelectorAll(".edition-switch, .dj-locale-switch").forEach(link=>{link.hash=route(i,v)});
   $("chapter-no").textContent="Chapter "+(i+1)+" of 8";$("chapter-en").textContent=c.english;
   $("chapter-title").textContent=c.title;$("chapter-intro").textContent=c.intro;
   $("formula").innerHTML=c.formula;$("notation").innerHTML=c.notation;

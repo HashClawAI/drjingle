@@ -1,0 +1,30 @@
+// Compose the standalone interactive pages with the site's rendered navigation.
+// Reuse both locale homepages so links, branding and footer credits track the site.
+import {readFileSync, writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+
+for (const english of [false,true]) {
+  const home=readFileSync(english?'dist/index.html':'dist/zh/index.html','utf8');
+  const part=pattern=>{
+    const match=home.match(pattern);
+    assert.ok(match,'Expected site layout element: '+pattern);
+    return match[0];
+  };
+  const theme=part(/<link[^>]+href="[^"]*drjingle-mirror\/theme\.css[^"]*"[^>]*>/);
+  const header=part(/<header class="dj-header[^"]*"[^>]*>[\s\S]*?<\/header>/);
+  const footer=part(/<footer class="dj-footer"[^>]*>[\s\S]*?<\/footer>/);
+  for (const [resource,page] of [['transformer-3d','index.html'],['transformer-3d','basic.html'],['transformer-notes','index.html']]) {
+    const base='/labs/'+resource+'/';
+    const alternate=base+(english?'':'en/')+(page==='index.html'?'':page);
+    const localized=header.replace(/<a\b[^>]*class="dj-locale-switch"[^>]*>/,tag=>tag.replace(/href="[^"]*"/,'href="'+alternate+'"')).replace(/dj-nav-item is-active/g,'dj-nav-item');
+    const file='dist'+base+(english?'en/':'')+page;
+    let html=readFileSync(file,'utf8');
+    const notes=resource==='transformer-notes';
+    html=html.replace('<head>','<head>'+theme)
+      .replace('</head>','<link rel="stylesheet" href="/labs/site-frame.css"></head>')
+      .replace('<body>','<body class="'+(notes?'learning-notes':'learning-lab')+'">'+localized)
+      .replace('</body>',footer+'</body>');
+    if(notes) html=html.replace(/<meta name="theme-color" content="[^"]+">/,'<meta name="theme-color" content="#05070b">');
+    writeFileSync(file,html);
+  }
+}
