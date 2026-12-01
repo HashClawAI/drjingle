@@ -38,7 +38,7 @@
  }
  function load(i,v){
   current=i;const c=chapters[i];
-  document.querySelectorAll(".edition-switch, .dj-locale-switch").forEach(link=>{link.hash=route(i,v)});
+  document.querySelectorAll(".dj-locale-switch").forEach(link=>{link.hash=route(i,v)});
   $("chapter-no").textContent="第 "+(i+1)+" 章 / 共 8 章";$("chapter-en").textContent=c.english;
   $("chapter-title").textContent=c.title;$("chapter-intro").textContent=c.intro;
   $("formula").innerHTML=c.formula;$("notation").innerHTML=c.notation;
