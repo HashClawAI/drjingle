@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101519"><meta name="description" content="用英文词元跟踪两层、四头 Transformer 的前向传播。旋转点阵模型，放大查看真实权重，逐项展开乘法与求和。"><title>Transformer 点阵实验台 · 模型观察室</title><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="microscope.css"><link rel="canonical" href="https://drjingle.com/labs/transformer-3d/"><link rel="stylesheet" href="../navigation.css"></head>
+<body><a class="skip" href="#scene">跳到三维点阵</a>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+<symbol id="focus-icon" viewBox="0 0 24 24"><path d="M2 8V3h5m10 0h5v5m0 8v5h-5M7 21H2v-5"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+<symbol id="scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v7m0 8v7M1 12h7m8 0h7"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M3 5q5-1 9 2 4-3 9-2v13q-5-1-9 2-4-3-9-2zM12 7v13"/></symbol>
+</defs></svg>
+<header class="appbar"><div class="ident"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>模型观察室</strong><em></em><span class="brand-en">TENSOR SPACE</span></div><nav><a id="basic" href="basic.html">基础版</a><button id="help"><svg><use href="#book"/></svg> 操作与模型</button></nav></header>
+<main><div class="page-head"><div><h1><span lang="en">Transformer</span> 点阵实验台</h1><p>每个点对应一个数。旋转看结构，聚焦看矩阵，选一个格子追踪计算。</p></div><div class="model-info"><span id="param-count"></span><span>2 个计算块</span><span>每块 4 个头</span></div></div>
+<div class="bench">
+<section class="studio" id="studio" aria-label="三维点阵工作区">
+<div class="canvas-head"><div class="head-title"><svg><use href="#cube"/></svg><h2>模型空间</h2></div><div class="legend" aria-label="颜色图例"><span><i></i>激活</span><span><i></i>权重</span><span><i></i>注意力</span><span><i></i>输出</span></div><button class="iconbtn" id="expand-btn" aria-label="放大模型空间" title="放大模型空间"><svg><use href="#expand"/></svg></button></div>
+<div class="view-area"><canvas id="scene" tabindex="0" role="img" aria-label="可旋转的三维张量点阵。方向键旋转，加减键缩放；右侧也可按名称与坐标检查各点。"></canvas></div>
+<div class="view-tools"><div class="toolgroup"><button id="home" title="恢复全模型视角"><svg><use href="#reset-icon"/></svg> 全景</button><button id="focus" title="放大到当前张量"><svg><use href="#focus-icon"/></svg> 聚焦张量</button><button id="toggle-labels" aria-pressed="true">标签</button></div><div class="toolgroup"><button id="out" aria-label="缩小">−</button><output id="zoom-level">100%</output><button id="in" aria-label="放大">＋</button></div></div>
+<div class="route-bar"><button id="tour">▷ 导览</button><div id="route" aria-label="选择计算阶段"></div></div>
+</section>
+<aside class="inspector" aria-label="张量与运算检查"><div class="inspect-head"><div class="head-title"><svg><use href="#scope"/></svg><h2>计算显微镜</h2></div><span id="node-shape"></span></div>
+<div class="inside"><div class="select-row"><label for="block">计算块</label><select id="block"><option value="0">Block 1</option><option value="1">Block 2</option></select><label for="head">注意力头</label><select id="head"><option value="0">H1</option><option value="1">H2</option><option value="2">H3</option><option value="3">H4</option></select></div><label class="node-select">当前张量<select id="tensor"></select></label>
+<div class="node-name"><span class="keylamp" id="keylamp"></span><h3 id="node-name"></h3><code id="node-symbol"></code></div><div class="heat-wrap"><canvas id="heat" tabindex="0" role="img" aria-label="所选张量的平面点阵，点击或用方向键选择单元格"></canvas></div>
+<div class="coords"><label>行 <input type="number" id="row" min="1" value="1"></label><label>列 <input type="number" id="col" min="1" value="1"></label><span id="coord-hint"></span></div>
+<div id="micro"></div></div></aside>
+</div>
+<section class="sequence"><div class="input-block"><div class="sequence-head"><h2>输入序列</h2><select id="prompt" aria-label="选择英文例句"></select></div><div id="tokens" aria-label="输入词元及其编号"></div><p id="status" role="status"></p></div><div class="decode-probs"><h2 id="prob-heading">下一词元概率</h2><div id="probs"></div></div><div class="decode-actions"><button id="generate">生成一个词元</button><button id="reset">重置例句</button></div></section>
+</main><dialog id="guide" aria-labelledby="guide-title"><div class="modal-head"><h2 id="guide-title">操作与模型</h2><button id="close" aria-label="关闭">×</button></div><div id="guide-body"></div></dialog><dialog id="wide" aria-label="放大的三维点阵"></dialog>
+<script src="dense-weights.js"></script><script src="dense-model.js"></script><script src="dense-renderer.js"></script><script src="microscope.js"></script><script src="studio.js"></script><nav class="dj-return" aria-label="站内学习导航"><a href="/zh/#transformer-learning">← Dr.Jingle 首页</a><a href="../transformer-notes/">阅读交互讲义 →</a></nav></body></html>

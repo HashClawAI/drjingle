@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f8f5"><meta name="description" content="面向跨学科研究者的 Transformer 互动讲义。逐章读懂条件概率、自注意力、训练与生成，使用可运行的微型模型核对计算。">
+<title>Transformer 工作原理 · 模型观察室研究讲义</title><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="motion.css">
+<link rel="canonical" href="https://drjingle.com/labs/transformer-notes/"><link rel="stylesheet" href="../navigation.css"></head>
+<body>
+<a class="skip" href="#reader">跳至讲义正文</a>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="#top" aria-label="模型观察室，返回封面"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>模型观察室</a><span class="series">研究讲义</span><nav aria-label="主导航"><a href="#reader" id="navread">阅读讲义</a><button id="symbols">符号索引</button><button id="papers">参考文献</button></nav></div></header>
+<main id="top">
+<section class="cover"><div class="wrap cover-inner"><div class="cover-copy"><div class="eyebrow"><span class="rule"></span> 计算语言学 <span class="slash">/</span> 交互讲义</div><h1><span lang="en">Transformer</span><br>工作原理</h1><p>用一个可运行的语言模型，逐层推导文字怎样变成概率。<br class="wide">写给希望理解模型内部计算的跨学科研究者。</p><div class="cover-actions"><a href="#reader" id="read" class="btn solid"><span class="bookicon" aria-hidden="true"></span> 开始研读</a><a href="#reader" id="try" class="btn light"><span aria-hidden="true" class="labicon">∑</span> 进入数值实验</a></div></div>
+<figure class="cover-figure"><div class="fig-top"><span class="fig-index">6 × 6</span><span>因果自注意力矩阵</span></div><canvas id="attention-art" role="img" aria-label="六个位置的因果注意力矩阵。每个紫色立柱的高度代表权重，未来位置用斜线标出。"></canvas><figcaption><i class="swatch"></i> 柱高表示注意力权重 <i class="hatch"></i> 未来位置被遮罩</figcaption></figure>
+</div></section>
+<div class="wrap reader-grid" id="reader">
+<aside class="contents"><button type="button" id="contents-btn" aria-expanded="false" aria-controls="toc">讲义目录 <span>展开</span></button><div class="contents-inner"><h2>讲义目录</h2><p class="toc-en" lang="en">CONTENTS</p><nav id="toc" aria-label="章节选择"></nav><div class="rail-note"><span class="mini-diamond" aria-hidden="true"></span> 单层解码器 · 实时计算</div></div></aside>
+<article class="chapter"><div class="chapter-meta"><span id="chapter-no"></span><i></i><span id="chapter-en" lang="en"></span></div><h2 id="chapter-title" tabindex="-1"></h2><p id="chapter-intro"></p>
+<div class="views" role="tablist" aria-label="章节视图"><button id="theory-tab" role="tab" aria-controls="theory" aria-selected="true">原理讲解</button><button id="lab-tab" role="tab" aria-controls="experiment-panel" aria-selected="false">数值实验</button></div>
+<section id="theory" role="tabpanel" aria-labelledby="theory-tab"><div class="equation"><span class="eq-label">核心表达式</span><div id="formula"></div><div id="notation"></div></div><div id="prose"></div><div class="check"><span class="eq-label">理解自测</span><h3 id="question"></h3><details id="solution"><summary>查看解答</summary><div id="answer"></div></details></div><div class="sources" id="citations"></div><button class="btn solid" id="to-lab">用数值检验本章</button></section>
+<section id="experiment-panel" hidden role="tabpanel" aria-labelledby="lab-tab"><div id="lab"></div></section>
+<div class="bottomnav"><button id="prev"></button><button id="next"></button></div>
+</article>
+<aside class="motion-slot" aria-label="本章计算动画">
+<section class="motion" id="motion" aria-labelledby="motion-title">
+<div class="motion-header"><span class="motion-tag"><i aria-hidden="true"></i> 同步演示</span><button type="button" id="motion-expand" aria-label="放大演示" title="放大演示"><span aria-hidden="true">⛶</span> 放大</button></div>
+<h3 id="motion-title"></h3>
+<div class="motion-viewport"><canvas id="motion-canvas" role="img" aria-describedby="motion-caption"></canvas></div>
+<div class="motion-body"><div class="motion-status"><span id="motion-count"></span><strong id="motion-step"></strong></div><p id="motion-caption"></p>
+<div id="motion-stages" aria-label="跳到指定动画步骤"></div>
+<div class="motion-controls"><button id="motion-prev" type="button" aria-label="动画上一步" title="上一步">◀</button><button id="motion-play" type="button"></button><button id="motion-next" type="button" aria-label="动画下一步" title="下一步">▶</button><label class="motion-rate"><span class="visually-hidden">播放速度</span><select id="motion-rate" aria-label="播放速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label></div></div></section></aside>
+</div>
+</main>
+<footer class="wrap"><span>模型观察室 · Transformer 研究讲义</span><a href="#top">回到封面</a></footer>
+<dialog id="motion-dialog" aria-labelledby="motion-title"></dialog>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialoghead"><h2 id="dialog-title"></h2><button id="close" aria-label="关闭" autofocus>×</button></div><div id="dialog-body"></div></dialog>
+<script src="model.js"></script><script src="chapters.js"></script><script src="experiments.js"></script><script src="figure.js"></script><script src="scenes-input.js"></script><script src="scenes-output.js"></script><script src="motion.js"></script><script src="reader.js"></script>
+<nav class="dj-return" aria-label="站内学习导航"><a href="/zh/#transformer-learning">← Dr.Jingle 首页</a><a href="../transformer-3d/">进入三维实验台 →</a></nav></body></html>
