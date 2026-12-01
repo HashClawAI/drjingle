@@ -1,0 +1,20 @@
+/* Allow longer English labels to wrap while keeping the plots readable. */
+.appbar, .topbar, .mast-inner, .appbar nav, .mast nav { flex-wrap: wrap; }
+.route-bar, .route-bar #route, .view-tools, .legend, .motion-controls, .canvas-head { flex-wrap: wrap; }
+.node-name h3, .chapter, #motion-caption, .mp-source { overflow-wrap: anywhere; }
+.appbar .ident { min-width: 0; }
+@media (max-width: 760px) {
+  .tour-controls button span::after { content: "Tour"; }
+  .appbar, .mast-inner, .topbar { gap: .45rem .8rem; padding-block: .5rem; }
+  .mast-inner nav { margin-left: auto; }
+  .cover h1 { overflow-wrap: anywhere; }
+  .motion-status strong { min-width: 0; }
+  .model-info { flex-wrap: wrap; }
+  .toolgroup { flex-wrap: wrap; }
+  #route { flex-wrap: wrap; }
+}
+@media (max-width:760px) {
+  .intro { grid-template-columns: minmax(0,1fr); }
+  .prompt-label { flex-wrap: wrap; min-width: 0; }
+  .prompt-label select { min-width: 0; max-width: 100%; }
+}

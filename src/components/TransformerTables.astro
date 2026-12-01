@@ -32,7 +32,7 @@ const resources = [
           <tbody>
             <tr><th scope="row">{zh ? '学习内容' : 'Explore'}</th><td>{resource.topic}</td></tr>
             <tr><th scope="row">{zh ? '动手试试' : 'Try it'}</th><td>{resource.action}</td></tr>
-            <tr><th scope="row">{zh ? '入口' : 'Access'}</th><td><a href={resource.href} hreflang="zh-CN">{resource.link} <span aria-hidden="true">→</span></a>{!zh && <small>In Chinese</small>}</td></tr>
+            <tr><th scope="row">{zh ? '入口' : 'Access'}</th><td><a href={zh ? resource.href : resource.href + 'en/'} hreflang={zh ? 'zh-CN' : 'en'}>{resource.link} <span aria-hidden="true">→</span></a></td></tr>
           </tbody>
         </table>
       </div>
@@ -52,7 +52,6 @@ const resources = [
   a { display: inline-flex; align-items: center; min-height: 44px; gap: .45em; color: var(--dj-cyan); font-weight: 650; }
   a:hover { text-decoration: underline; }
   a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-  small { display: inline-block; margin-inline-start: .65em; color: var(--dj-text-soft); }
   tr:last-child :is(th,td) { padding-block: .35rem; }
   @media (max-width: 750px) { .resource-grid { grid-template-columns: 1fr; } }
 </style>
