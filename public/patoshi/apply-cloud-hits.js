@@ -67,8 +67,8 @@ async function fetchCloudHits(monitorBase, limit = 500) {
   return body.hits || [];
 }
 
-function installCloudSpendSync({ react, setData, getSearch }, global) {
-  const g = globalRef ?? global;
+function installCloudSpendSync({ react, setData, getSearch }, globalRef) {
+  const g = globalRef ?? globalThis;
   const monitorBase = monitorBaseFromSearch(getSearch?.() ?? g.location?.search ?? '');
 
   react.useEffect(() => {
