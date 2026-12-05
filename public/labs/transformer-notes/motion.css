@@ -1,0 +1,26 @@
+.reader-grid{width:min(94%,1570px);grid-template-columns:clamp(150px,13vw,205px) minmax(0,1fr) clamp(316px,28vw,425px);gap:clamp(18px,2.15vw,38px)}
+.reader-grid .contents{padding-right:12px}.reader-grid .contents nav a{padding-left:5px;gap:3px}
+.motion-slot{grid-column:3;grid-row:1;min-width:0;position:sticky;top:14px}
+.motion{background:#fdfcfe;border:1px solid #c9c6d8;border-radius:8px;overflow:hidden;box-shadow:0 4px 17px #30304a08}
+.motion-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 0}
+.motion-tag{display:inline-flex;align-items:center;gap:8px;color:#594a85;font-size:.83rem;font-weight:650;letter-spacing:.06em}
+.motion-tag i{height:12px;width:12px;transform:rotate(-30deg) skew(26deg);border:1.6px solid #75639e;box-shadow:-2px 2px #fcfbfe,-3.5px 3.5px #75639e}
+.motion-header button{font:inherit;font-size:.85rem;background:transparent;border:0;min-height:30px;color:#504961;padding:3px 0 3px 8px}.motion-header button:hover{color:#302650}.motion-header button span{font:1.25em/1 var(--sans)}
+.motion h3{font:650 clamp(1.15rem,1.5vw,1.45rem)/1.45 var(--serif);margin:1px 16px 12px}
+.motion-viewport{width:100%;aspect-ratio:360/252;background-color:#f4f2fa;background-image:linear-gradient(#aba2c41e 1px,transparent 1px),linear-gradient(90deg,#aba2c41e 1px,transparent 1px);background-size:14px 14px;border-block:1px solid #e1dce9}
+#motion-canvas{display:block;width:100%;height:100%}
+.motion-body{padding:14px 16px 16px}.motion-status{display:flex;gap:9px;align-items:baseline}.motion-status strong{font-size:1rem;color:#302c40}#motion-count{font:.77rem var(--mono);color:#66558e;white-space:nowrap}
+#motion-caption{color:#515366;font-size:.97rem;line-height:1.7;margin:6px 0 9px;min-height:3.4em}
+#motion-stages{display:flex;align-items:center;gap:5px}
+#motion-stages button{position:relative;flex:1;height:20px;background:transparent;border:0;border-radius:3px;padding:0}
+#motion-stages button:before,#motion-stages button:after{content:"";position:absolute;left:0;right:0;top:8px;height:4px;background:#e3e0ec;border-radius:2px}
+#motion-stages button:after{background:#7861a7;transform:scaleX(var(--fill,0));transform-origin:left}
+#motion-stages button[aria-current=step]:before{background:#c9bfdc}
+.motion-controls{display:flex;gap:5px;align-items:center;margin-top:5px}.motion-controls button,.motion-rate select{border-radius:4px;border:1px solid #cec9da;background:white;color:#454158;min-height:37px;padding:6px 10px;font-size:.89rem}
+.motion-controls button:disabled{opacity:.42;cursor:default}.motion-controls button:hover:enabled{background:#ece9f6}.motion-controls #motion-play{background:#37334f;border-color:#37334f;color:white;padding-inline:12px;min-width:76px}.motion-controls #motion-play:hover{background:#50466a}
+.motion-rate{margin-left:auto}.motion-rate select{padding-inline:6px}.visually-hidden{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+#motion-dialog{width:min(94vw,690px);background:transparent;border:0;padding:0;max-height:94dvh;overflow:auto}
+#motion-dialog .motion-viewport{max-height:52dvh}#motion-dialog .motion h3{font-size:1.45rem}#motion-dialog #motion-caption{min-height:0}
+@media(min-width:1041px) and (max-height:690px){.motion-slot{position:sticky;top:5px;max-height:calc(100dvh - 10px);overflow:auto}}
+@media(min-width:761px) and (max-width:1040px){.reader-grid{grid-template-columns:minmax(0,1fr) minmax(282px,35%);gap:15px 20px}.reader-grid .contents{grid-column:1/-1;position:static;padding:0;border:0;border-bottom:1px solid var(--line)}.reader-grid .contents h2,.reader-grid .toc-en,.reader-grid .rail-note{display:none}.reader-grid .contents nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:9px}.reader-grid .contents nav a{font-size:.85rem;padding:6px 9px;display:flex;gap:4px}.reader-grid .contents nav .toc-n{font-size:.72rem}.chapter{grid-column:1}.motion-slot{grid-column:2;grid-row:2}}
+@media(max-width:760px){.reader-grid{display:flex;flex-direction:column;width:calc(100% - 28px);gap:0}.reader-grid .contents{width:100%;padding:0;order:0}.chapter{display:contents}.chapter-meta{order:1}.chapter>h2{order:2}.chapter>p{order:3}.motion-slot{order:4;position:static;width:100%;margin:16px 0 0}.chapter>.views{order:5;width:100%}.chapter>[role=tabpanel]{order:6;width:100%;min-width:0}.chapter>.bottomnav{order:7;width:100%}.motion-viewport{max-height:245px}#motion-caption{min-height:0}.motion-header{padding-top:8px}.motion h3{margin-bottom:7px}.motion-body{padding:10px 14px 12px}}

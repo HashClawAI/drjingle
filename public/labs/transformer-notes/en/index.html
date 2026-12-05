@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f8f5"><meta name="description" content="Interactive Transformer notes for researchers across disciplines. Explore conditional probability, attention, training and generation with a working language model.">
+<title>Interactive Transformer Notes · Model Observatory</title><link rel="stylesheet" href="../reader.css"><link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="../motion.css">
+<link rel="canonical" href="https://drjingle.com/labs/transformer-notes/en/"><link rel="stylesheet" href="../../english-layout.css"><link rel="alternate" hreflang="en" href="https://drjingle.com/labs/transformer-notes/en/"><link rel="alternate" hreflang="zh-CN" href="https://drjingle.com/labs/transformer-notes/"></head>
+<body>
+<a class="skip" href="#reader">Skip to the notes</a>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="#top" aria-label="Model Observatory, return to the cover"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>Model Observatory</a><span class="series">Research notes</span><nav aria-label="Main navigation"><a href="#reader" id="navread">Read the notes</a><button id="symbols">Notation</button><button id="papers">References</button></nav></div></header>
+<main id="top">
+<section class="cover"><div class="wrap cover-inner"><div class="cover-copy"><div class="eyebrow"><span class="rule"></span> Computational linguistics <span class="slash">/</span> Interactive notes</div><h1><span lang="en">Transformer</span><br>from the inside</h1><p>Follow a working language model from text to next-token probabilities.<br class="wide">For researchers who want to understand the calculation, one step at a time.</p><div class="cover-actions"><a href="#reader" id="read" class="btn solid"><span class="bookicon" aria-hidden="true"></span> Start reading</a><a href="#reader" id="try" class="btn light"><span aria-hidden="true" class="labicon">∑</span> Open the numerical lab</a></div></div>
+<figure class="cover-figure"><div class="fig-top"><span class="fig-index">6 × 6</span><span>Causal self-attention</span></div><canvas id="attention-art" role="img" aria-label="A six-position causal attention matrix. Purple bar height shows weight. Hatched cells mark future positions."></canvas><figcaption><i class="swatch"></i> Height shows attention weight <i class="hatch"></i> Future positions masked</figcaption></figure>
+</div></section>
+<div class="wrap reader-grid" id="reader">
+<aside class="contents"><button type="button" id="contents-btn" aria-expanded="false" aria-controls="toc">Contents <span>Expand</span></button><div class="contents-inner"><h2>Contents</h2><nav id="toc" aria-label="Choose a chapter"></nav><div class="rail-note"><span class="mini-diamond" aria-hidden="true"></span> One decoder block · live calculations</div></div></aside>
+<article class="chapter"><div class="chapter-meta"><span id="chapter-no"></span><i></i><span id="chapter-en" lang="en"></span></div><h2 id="chapter-title" tabindex="-1"></h2><p id="chapter-intro"></p>
+<div class="views" role="tablist" aria-label="Chapter view"><button id="theory-tab" role="tab" aria-controls="theory" aria-selected="true">Explanation</button><button id="lab-tab" role="tab" aria-controls="experiment-panel" aria-selected="false">Numerical lab</button></div>
+<section id="theory" role="tabpanel" aria-labelledby="theory-tab"><div class="equation"><span class="eq-label">Core equation</span><div id="formula"></div><div id="notation"></div></div><div id="prose"></div><div class="check"><span class="eq-label">Check your understanding</span><h3 id="question"></h3><details id="solution"><summary>Show answer</summary><div id="answer"></div></details></div><div class="sources" id="citations"></div><button class="btn solid" id="to-lab">Test this chapter with numbers</button></section>
+<section id="experiment-panel" hidden role="tabpanel" aria-labelledby="lab-tab"><div id="lab"></div></section>
+<div class="bottomnav"><button id="prev"></button><button id="next"></button></div>
+</article>
+<aside class="motion-slot" aria-label="Chapter animation">
+<section class="motion" id="motion" aria-labelledby="motion-title">
+<div class="motion-header"><span class="motion-tag"><i aria-hidden="true"></i> Step-by-step animation</span><button type="button" id="motion-expand" aria-label="Expand animation" title="Expand animation"><span aria-hidden="true">⛶</span> Expand</button></div>
+<h3 id="motion-title"></h3>
+<div class="motion-viewport"><canvas id="motion-canvas" role="img" aria-describedby="motion-caption"></canvas></div>
+<div class="motion-body"><div class="motion-status"><span id="motion-count"></span><strong id="motion-step"></strong></div><p id="motion-caption"></p>
+<div id="motion-stages" aria-label="Go to an animation step"></div>
+<div class="motion-controls"><button id="motion-prev" type="button" aria-label="Previous animation step" title="Previous step">◀</button><button id="motion-play" type="button"></button><button id="motion-next" type="button" aria-label="Next animation step" title="Next step">▶</button><label class="motion-rate"><span class="visually-hidden">Playback speed</span><select id="motion-rate" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label></div></div></section></aside>
+</div>
+</main>
+<footer class="wrap"><span>Model Observatory · Interactive Transformer Notes</span><a href="#top">Back to cover</a></footer>
+<dialog id="motion-dialog" aria-labelledby="motion-title"></dialog>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialoghead"><h2 id="dialog-title"></h2><button id="close" aria-label="Close" autofocus>×</button></div><div id="dialog-body"></div></dialog>
+
+<script src="../model.js"></script><script src="../../english-token-labels.js"></script><script src="chapters.js"></script><script src="experiments.js"></script><script src="../figure.js"></script><script src="scenes-input.js"></script><script src="scenes-output.js"></script><script src="motion.js"></script><script src="reader.js"></script>
+</body></html>

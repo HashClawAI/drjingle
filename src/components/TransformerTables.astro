@@ -1,0 +1,57 @@
+---
+import type { Locale } from '@/lib/i18n';
+
+interface Props { locale: Locale }
+const zh = Astro.props.locale === 'zh';
+const resources = [
+  {
+    href: '/labs/transformer-3d/',
+    title: zh ? 'Transformer 三维实验台' : 'Transformer 3D Lab',
+    topic: zh ? '从一句英文追踪到下一个词元的概率。' : 'Trace an English prompt to its next-token probabilities.',
+    action: zh ? '旋转点阵，选中一个数，逐项查看乘法与累加。' : 'Rotate the model and select a cell to inspect each product in its sum.',
+    link: zh ? '进入三维实验台' : 'Open the 3D lab',
+  },
+  {
+    href: '/labs/transformer-notes/',
+    title: zh ? 'Transformer 交互讲义' : 'Interactive Transformer Notes',
+    topic: zh ? '用八章读懂词元、注意力、训练与生成。' : 'Study tokens, attention, training and generation in eight chapters.',
+    action: zh ? '对照公式和侧边动画，用数值实验检验推导。' : 'Follow a formula alongside its animation, then test it with numbers.',
+    link: zh ? '开始阅读讲义' : 'Read the notes',
+  },
+];
+---
+<section id="transformer-learning" class="dj-section" aria-labelledby="transformer-learning-title">
+  <div class="dj-section-head">
+    <h2 id="transformer-learning-title" class="dj-section-title"><span class="dj-section-dot"></span> {zh ? '理解 Transformer' : 'Understanding Transformers'}</h2>
+  </div>
+  <div class="resource-grid">
+    {resources.map((resource) => (
+      <div class="resource">
+        <table>
+          <caption>{resource.title}</caption>
+          <tbody>
+            <tr><th scope="row">{zh ? '学习内容' : 'Explore'}</th><td>{resource.topic}</td></tr>
+            <tr><th scope="row">{zh ? '动手试试' : 'Try it'}</th><td>{resource.action}</td></tr>
+            <tr><th scope="row">{zh ? '入口' : 'Access'}</th><td><a href={zh ? resource.href : resource.href + 'en/'} hreflang={zh ? 'zh-CN' : 'en'}>{resource.link} <span aria-hidden="true">→</span></a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  #transformer-learning { scroll-margin-top: 5rem; }
+  .resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .resource { border: 1px solid var(--dj-line-strong); border-radius: var(--dj-radius); padding: 0 1.35rem; background: var(--dj-panel); }
+  table { width: 100%; border-collapse: collapse; color: var(--dj-text-soft); font-size: .95rem; line-height: 1.6; }
+  caption { padding: 1.2rem 0 .9rem; text-align: left; color: var(--dj-text); font-size: 1.2rem; font-weight: 700; }
+  th, td { text-align: left; vertical-align: baseline; border-top: 1px solid var(--dj-line); padding: .75rem 0; }
+  th { padding-right: 1rem; font-weight: 500; white-space: nowrap; }
+  td { width: 78%; }
+  a { display: inline-flex; align-items: center; min-height: 44px; gap: .45em; color: var(--dj-cyan); font-weight: 650; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  tr:last-child :is(th,td) { padding-block: .35rem; }
+  @media (max-width: 750px) { .resource-grid { grid-template-columns: 1fr; } }
+</style>

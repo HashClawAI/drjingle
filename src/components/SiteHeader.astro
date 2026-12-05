@@ -15,9 +15,9 @@ const switchHref = alternatePath === undefined ? localeSwitchPath(locale, pathna
 
 const navItems: { key: NavKey; href: string; icon: string }[] = [
   { key: 'home', href: localePath(locale, '/'), icon: 'home' },
-  { key: 'events', href: localePath(locale, '/category/events'), icon: 'events' },
   { key: 'insights', href: localePath(locale, '/category/insights'), icon: 'insights' },
   { key: 'research', href: localePath(locale, '/category/research'), icon: 'papers' },
+  { key: 'bme', href: localePath(locale, '/bme/'), icon: 'bme' },
   { key: 'patoshi', href: localePath(locale, '/patoshi'), icon: 'patoshi' },
   { key: 'ecosystem', href: localePath(locale, '/category/ecosystem'), icon: 'ecosystem' },
 ];
@@ -45,15 +45,13 @@ const navItems: { key: NavKey; href: string; icon: string }[] = [
             {icon === 'home' && (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>
             )}
-            {icon === 'events' && (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
-            )}
             {icon === 'insights' && (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 1 4 12.7V17H8v-2.3A7 7 0 0 1 12 2z"/></svg>
             )}
             {icon === 'ecosystem' && (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
             )}
+            {icon === 'bme' && (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v17h18M6 15l4-6 4 3 6-8"/></svg>)}
             {icon === 'papers' && (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2z"/></svg>
             )}
