@@ -66,3 +66,27 @@ const description = zh
     color-scheme: normal;
   }
 </style>
+
+<script>
+  const frame = document.querySelector('.dj-patoshi-frame');
+  if (frame) {
+    const fit = () => {
+      const doc = frame.contentDocument;
+      const root = doc?.getElementById('root');
+      if (!root) return;
+      if (!doc.querySelector('.pmMosaic')) {
+        if (frame.style.height) frame.style.height = '';
+        return;
+      }
+      const next = Math.ceil(Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight));
+      if (next > 0 && Math.abs(frame.offsetHeight - next) > 2) frame.style.height = next + 'px';
+    };
+    const watch = () => {
+      fit();
+      const root = frame.contentDocument?.getElementById('root');
+      if (root) new ResizeObserver(fit).observe(root);
+    };
+    if (frame.contentDocument?.getElementById('root')) watch();
+    frame.addEventListener('load', watch);
+  }
+</script>
