@@ -1,0 +1,5 @@
+node_modules
+dist
+data/monitor.sqlite
+data/monitor.sqlite-*
+*.log

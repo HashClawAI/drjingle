@@ -1,0 +1,19 @@
+[Unit]
+Description=Patoshi mempool monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/patoshi-monitor
+EnvironmentFile=-/etc/patoshi-monitor.env
+Environment=PORT=8787
+Environment=SQLITE_PATH=/var/lib/patoshi-monitor/monitor.sqlite
+ExecStart=/usr/bin/node /opt/patoshi-monitor/dist/index.js
+Restart=always
+RestartSec=5
+User=patoshi-monitor
+Group=patoshi-monitor
+
+[Install]
+WantedBy=multi-user.target
