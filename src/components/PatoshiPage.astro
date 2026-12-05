@@ -18,7 +18,10 @@ const description = zh
   <div class="dj-shell dj-patoshi-intro">
     <div class="dj-patoshi-copy">
       <p class="dj-section-eyebrow">{zh ? '比特币研究' : 'Bitcoin research'}</p>
-      <h1>Satoshi is NOT Back</h1>
+      <h1
+        data-normal-headline={zh ? '中本聪消失中' : 'Satoshi Nakamoto AFK'}
+        data-alert-headline={zh ? '中本聪回来了！！！' : 'Satoshi Nakamoto BACK'}
+      >{zh ? '中本聪消失中' : 'Satoshi Nakamoto AFK'}</h1>
       <p>
         {zh
           ? '绿色是仍未花费的可信区块，红色是已经花费的，黄和橙是两份名单有分歧的区块。点一个方块可以留下卡片，并打开 Blockstream 或 mempool.space 上的原始交易。'
@@ -155,7 +158,7 @@ const description = zh
     const heading = document.querySelector('.dj-patoshi-copy h1');
     const setHeadline = (alert) => {
       if (!heading) return;
-      heading.textContent = alert ? 'Satoshi is BACK' : 'Satoshi is NOT Back';
+      heading.textContent = alert ? heading.dataset.alertHeadline : heading.dataset.normalHeadline;
       heading.classList.toggle('is-back', !!alert);
     };
     const add = (tag, text) => {
