@@ -18,7 +18,7 @@ const description = zh
   <div class="dj-shell dj-patoshi-intro">
     <div class="dj-patoshi-copy">
       <p class="dj-section-eyebrow">{zh ? '比特币研究' : 'Bitcoin research'}</p>
-      <h1>{title}</h1>
+      <h1>Satoshi is NOT Back</h1>
       <p>
         {zh
           ? '绿色是仍未花费的可信区块，红色是已经花费的，黄和橙是两份名单有分歧的区块。点一个方块可以留下卡片，并打开 Blockstream 或 mempool.space 上的原始交易。'
@@ -53,9 +53,15 @@ const description = zh
   }
   .dj-patoshi-intro h1 {
     margin: 8px 0 10px;
-    font-size: clamp(32px, 4vw, 52px);
+    font-size: clamp(36px, 4.6vw, 58px);
+    font-weight: 800;
     letter-spacing: -0.045em;
-    line-height: 1.05;
+    line-height: 1.02;
+    color: #3dff8a;
+  }
+  .dj-patoshi-intro h1.is-back {
+    color: #ff3b30;
+    animation: dj-patoshi-alert 0.8s steps(2, end) infinite;
   }
   .dj-patoshi-mempool {
     align-self: stretch;
@@ -101,7 +107,8 @@ const description = zh
     50%, 100% { opacity: 0.45; box-shadow: 0 0 0 rgba(255, 59, 48, 0); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .dj-patoshi-mempool.is-alert { animation: none; }
+    .dj-patoshi-mempool.is-alert,
+    .dj-patoshi-intro h1.is-back { animation: none; }
   }
   @media (max-width: 800px) {
     .dj-patoshi-intro { grid-template-columns: 1fr; }
@@ -145,6 +152,12 @@ const description = zh
     if (frame.contentDocument?.getElementById('root')) watch();
     frame.addEventListener('load', watch);
     const host = document.getElementById('dj-patoshi-mempool');
+    const heading = document.querySelector('.dj-patoshi-copy h1');
+    const setHeadline = (alert) => {
+      if (!heading) return;
+      heading.textContent = alert ? 'Satoshi is BACK' : 'Satoshi is NOT Back';
+      heading.classList.toggle('is-back', !!alert);
+    };
     const add = (tag, text) => {
       const el = document.createElement(tag);
       el.textContent = text;
@@ -157,6 +170,7 @@ const description = zh
       host.replaceChildren();
       host.hidden = false;
       host.classList.toggle('is-alert', !!data.alert);
+      setHeadline(!!data.alert);
       add('span', data.label || '');
       add('em', data.link || '');
       add('em', data.count || '');
