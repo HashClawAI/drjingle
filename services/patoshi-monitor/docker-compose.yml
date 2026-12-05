@@ -1,0 +1,20 @@
+services:
+  patoshi-monitor:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      PORT: "8787"
+      SQLITE_PATH: /data/monitor.sqlite
+      MEMPOOL_WS_URL: wss://mempool.space/api/v1/ws
+      ESPLORA_BASE_URL: https://mempool.space/api
+      CONFIRM_INTERVAL_MS: "300000"
+      CONFIRM_BATCH_SIZE: "40"
+      CONFIRM_MIN_DELAY_MS: "1200"
+      CORS_ORIGINS: https://drjingle.com,https://www.drjingle.com
+    volumes:
+      - patoshi-monitor-data:/data
+
+volumes:
+  patoshi-monitor-data:

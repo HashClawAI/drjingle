@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { Locale } from '@/lib/i18n';
+import { patoshiMonitorBaseUrl } from '@/lib/patoshi-monitor-url';
 
 interface Props {
   locale: Locale;
@@ -133,7 +134,7 @@ const description = zh
   }
 </style>
 
-<script>
+<script define:vars={{ monitorBase: patoshiMonitorBaseUrl, zh }}>
   const frame = document.querySelector('.dj-patoshi-frame');
   if (frame) {
     const fit = () => {
@@ -156,6 +157,10 @@ const description = zh
     frame.addEventListener('load', watch);
     const host = document.getElementById('dj-patoshi-mempool');
     const heading = document.querySelector('.dj-patoshi-copy h1');
+    /** @type {{ status: Record<string, unknown> | null, hits: Array<Record<string, unknown>>, error: string }} */
+    const worker = { status: null, hits: [], error: '' };
+    let liveFeed = /** @type {Record<string, unknown> | null} */ (null);
+
     const setHeadline = (alert) => {
       if (!heading) return;
       heading.textContent = alert ? heading.dataset.alertHeadline : heading.dataset.normalHeadline;
@@ -166,20 +171,91 @@ const description = zh
       el.textContent = text;
       host.appendChild(el);
     };
-    window.addEventListener('message', (event) => {
-      if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
-      const data = event.data;
-      if (!data || data.source !== 'patoshi-monitor' || !host) return;
+    const kindLabel = (kind) =>
+      kind === 'trusted' ? (zh ? '可信' : 'trusted') : zh ? '分歧' : 'divergent';
+
+    const renderMempoolBar = () => {
+      if (!host) return;
+      const persistedMempool = worker.hits.filter((h) => h.status === 'mempool');
+      const persistedConfirmed = worker.hits.filter((h) => h.status === 'confirmed').slice(0, 5);
+      const iframeHits = liveFeed?.hits || [];
+      const alert =
+        persistedMempool.length > 0 || !!liveFeed?.alert;
+      const wsFromWorker = worker.status?.ws_connected;
+      const linkLabel = worker.error
+        ? zh
+          ? '监控服务离线'
+          : 'Monitor offline'
+        : wsFromWorker
+          ? zh
+            ? '服务已连接'
+            : 'Service connected'
+          : liveFeed?.link ||
+            (zh ? '连接中' : 'Connecting');
+      const scanCount =
+        (Number(worker.status?.txs_scanned) || 0) + (Number(String(liveFeed?.count || '').replace(/[^\d]/g, '')) || 0);
+
       host.replaceChildren();
       host.hidden = false;
-      host.classList.toggle('is-alert', !!data.alert);
-      setHeadline(!!data.alert);
-      add('span', data.label || '');
-      add('em', data.link || '');
-      add('em', data.count || '');
-      if (data.quiet) add('em', data.quiet);
-      if (data.error) add('em', data.error);
-      for (const tx of data.recent || []) {
+      host.classList.toggle('is-alert', alert);
+      setHeadline(alert);
+      add(
+        'span',
+        alert
+          ? zh
+            ? '内存池有未确认花费'
+            : 'Unconfirmed spend in mempool'
+          : zh
+            ? '内存池实时'
+            : 'Live mempool',
+      );
+      add('em', String(linkLabel));
+      if (scanCount) add('em', scanCount + (zh ? ' 笔（累计）' : ' txs (total)'));
+      if (!alert && !worker.error && liveFeed?.quiet) add('em', String(liveFeed.quiet));
+      if (worker.error && !persistedMempool.length) add('em', worker.error);
+
+      const seen = new Set();
+      const renderHit = (hit) => {
+        const key = String(hit.outpoint || hit.h || hit.text);
+        if (seen.has(key)) return;
+        seen.add(key);
+        const button = document.createElement('button');
+        button.type = 'button';
+        const height = hit.block_height ?? hit.h;
+        const label =
+          hit.text ||
+          '#' +
+            height +
+            ' · ' +
+            (hit.kind_label || kindLabel(hit.kind) || (zh ? '命中' : 'hit'));
+        button.textContent = label;
+        button.addEventListener('click', () => {
+          frame.contentWindow?.postMessage(
+            { source: 'patoshi-page', focus: Number(height) },
+            location.origin,
+          );
+        });
+        host.appendChild(button);
+      };
+
+      for (const hit of persistedMempool) renderHit(hit);
+      for (const hit of iframeHits) renderHit(hit);
+
+      for (const hit of persistedConfirmed) {
+        const link = document.createElement('a');
+        link.href = 'https://mempool.space/tx/' + hit.spender_txid;
+        link.target = '_blank';
+        link.rel = 'noreferrer';
+        link.textContent =
+          (zh ? '已确认 #' : 'Confirmed #') +
+          (hit.block_height ?? '?') +
+          ' · ' +
+          String(hit.spender_txid).slice(0, 10) +
+          '…';
+        host.appendChild(link);
+      }
+
+      for (const tx of liveFeed?.recent || []) {
         if (!/^[0-9a-f]{64}$/i.test(tx.txid || '')) continue;
         const link = document.createElement('a');
         link.href = 'https://mempool.space/tx/' + tx.txid;
@@ -188,15 +264,43 @@ const description = zh
         link.textContent = tx.text || tx.txid.slice(0, 10);
         host.appendChild(link);
       }
-      for (const hit of data.hits || []) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = hit.text || '#' + hit.h;
-        button.addEventListener('click', () => {
-          frame.contentWindow?.postMessage({ source: 'patoshi-page', focus: Number(hit.h) }, location.origin);
-        });
-        host.appendChild(button);
+    };
+
+    const loadWorker = async () => {
+      try {
+        const [statusRes, hitsRes] = await Promise.all([
+          fetch(monitorBase + '/api/status', { mode: 'cors', cache: 'no-store' }),
+          fetch(monitorBase + '/api/hits?limit=80', { mode: 'cors', cache: 'no-store' }),
+        ]);
+        if (!statusRes.ok || !hitsRes.ok) throw new Error('bad status');
+        worker.status = await statusRes.json();
+        const hitsBody = await hitsRes.json();
+        worker.hits = hitsBody.hits || [];
+        worker.error = '';
+      } catch {
+        worker.error = zh
+          ? '无法读取持久化监控结果。'
+          : 'Could not load persisted monitor results.';
       }
+      renderMempoolBar();
+    };
+
+    loadWorker();
+    setInterval(loadWorker, 60_000);
+    try {
+      const es = new EventSource(monitorBase + '/api/events');
+      es.addEventListener('hit', () => void loadWorker());
+      es.addEventListener('confirmed', () => void loadWorker());
+    } catch {
+      /* SSE optional */
+    }
+
+    window.addEventListener('message', (event) => {
+      if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
+      const data = event.data;
+      if (!data || data.source !== 'patoshi-monitor' || !host) return;
+      liveFeed = data;
+      renderMempoolBar();
     });
   }
 </script>
