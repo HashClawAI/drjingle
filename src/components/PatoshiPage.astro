@@ -9,6 +9,10 @@ interface Props {
 
 const { locale } = Astro.props;
 const zh = locale === 'zh';
+const monitorQ = encodeURIComponent(patoshiMonitorBaseUrl);
+const monitorFrameSrc = zh
+  ? `/patoshi/monitor.html?monitor=${monitorQ}`
+  : `/patoshi/monitor.html?lang=en&monitor=${monitorQ}`;
 const title = zh ? 'Patoshi 监控台' : 'Patoshi monitor';
 const description = zh
   ? '按公开研究名单查看 Patoshi 候选区块：哪些挖矿奖励仍未花费，哪些已经花费，以及两份名单是否一致。这是统计归类，不是中本聪身份的证明。'
@@ -32,7 +36,7 @@ const description = zh
     </div>
     <div id="dj-patoshi-mempool" class="dj-patoshi-mempool" role="status"></div>
   </div>
-  <iframe class="dj-patoshi-frame" src={zh ? '/patoshi/monitor.html' : '/patoshi/monitor.html?lang=en'} title={title}></iframe>
+  <iframe class="dj-patoshi-frame" src={monitorFrameSrc} title={title}></iframe>
 </BaseLayout>
 
 <style is:global>

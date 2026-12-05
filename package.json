@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && node scripts/frame-learning-pages.mjs && node scripts/check-seo.mjs",
+    "build": "node scripts/build-apply-cloud-hits.mjs && astro build && node scripts/frame-learning-pages.mjs && node scripts/check-seo.mjs",
     "preview": "astro preview",
     "check:seo": "node scripts/check-seo.mjs",
     "geo:generate": "astro build",

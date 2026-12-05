@@ -5,12 +5,22 @@ on:
     paths:
       - 'services/patoshi-monitor/**'
       - 'public/patoshi/monitor.html'
+      - 'public/patoshi/apply-cloud-hits.js'
+      - 'scripts/patoshi-apply-cloud-hits.test.mjs'
+      - 'scripts/patoshi-apply-cloud-hits-lib.mjs'
+      - 'scripts/build-apply-cloud-hits.mjs'
+      - 'scripts/build-apply-cloud-hits.test.mjs'
       - '.github/workflows/patoshi-monitor.yml'
   push:
     branches: [main]
     paths:
       - 'services/patoshi-monitor/**'
       - 'public/patoshi/monitor.html'
+      - 'public/patoshi/apply-cloud-hits.js'
+      - 'scripts/patoshi-apply-cloud-hits.test.mjs'
+      - 'scripts/patoshi-apply-cloud-hits-lib.mjs'
+      - 'scripts/build-apply-cloud-hits.mjs'
+      - 'scripts/build-apply-cloud-hits.test.mjs'
 
 jobs:
   test:
@@ -30,3 +40,4 @@ jobs:
           npm install
           npm test
           npm run build
+          node --test ../../scripts/build-apply-cloud-hits.test.mjs ../../scripts/patoshi-apply-cloud-hits.test.mjs

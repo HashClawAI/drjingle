@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="normal">
 <meta name="theme-color" content="#05070b">
+<script src="/patoshi/apply-cloud-hits.js"></script>
 <meta name="data-app-snapshot-sha256" content="6e9ce260f2869c50c6d08067e11286e6ad9bc00386131fbe41a6582d54a777d0">
 <meta name="data-app-chart-delivery" content="bundled">
 <meta name="data-app-runtime-sha256" content="916b94ce943116be361cec379e4d341661a4f1f18fee2be142cab27bacd2fa02">
@@ -731,6 +732,7 @@ function DashboardContent(){
  react.useEffect(()=>{const mq=window.matchMedia("(min-width:781px)");const fn=()=>setWide(mq.matches);mq.addEventListener("change",fn);return ()=>mq.removeEventListener("change",fn);},[]);
  async function load(){const res=await fetch("/api/snapshot",{cache:"no-store"});if(!res.ok)throw Error(tr("读取缓存失败"));const d=await res.json();setData(d);O(true);}
  react.useEffect(()=>{if(location.protocol.startsWith("http"))load().catch(()=>O(false));},[]);
+ globalThis.patoshiApplyCloudHits?.installCloudSpendSync({react,setData,getSearch:()=>location.search});
  react.useEffect(()=>{
   const watched=new Map();
   for(const r of data.rows){ if(!r.tx||!(r.h>0)||r.state==="spent"||r.state==="genesis") continue; watched.set(r.tx+":"+r.v,r); }
