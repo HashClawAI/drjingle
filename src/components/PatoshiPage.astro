@@ -21,10 +21,10 @@ const description = zh
     <p>
       {zh
         ? '绿色是仍未花费的可信区块，红色是已经花费的，黄和橙是两份名单有分歧的区块。点一个方块可以留下卡片，并打开 Blockstream 或 mempool.space 上的原始交易。'
-        : 'Green squares are still-unspent blocks on both lists. Red squares have been spent. Yellow and orange mark blocks the two lists do not agree on. Click a square to keep its card, then open the coinbase transaction on Blockstream or mempool.space. Labels inside the monitor are in Chinese.'}
+        : 'Green squares are still-unspent blocks on both lists. Red squares have been spent. Yellow and orange mark blocks the two lists do not agree on. Click a square to keep its card, then open the coinbase transaction on Blockstream or mempool.space. The strip under the totals watches the public mempool as transactions arrive.'}
     </p>
   </div>
-  <iframe class="dj-patoshi-frame" src="/patoshi/monitor.html" title={title}></iframe>
+  <iframe class="dj-patoshi-frame" src={zh ? '/patoshi/monitor.html' : '/patoshi/monitor.html?lang=en'} title={title}></iframe>
 </BaseLayout>
 
 <style>
