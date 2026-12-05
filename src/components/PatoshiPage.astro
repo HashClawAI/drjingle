@@ -17,11 +17,14 @@ const description = zh
 <BaseLayout locale={locale} title={title} description={description} navCurrent="patoshi">
   <div class="dj-shell dj-patoshi-intro">
     <p class="dj-section-eyebrow">{zh ? '比特币研究' : 'Bitcoin research'}</p>
-    <h1>{title}</h1>
+    <div class="dj-patoshi-head">
+      <h1>{title}</h1>
+      <div id="dj-patoshi-mempool" class="dj-patoshi-mempool" role="status" hidden></div>
+    </div>
     <p>
       {zh
         ? '绿色是仍未花费的可信区块，红色是已经花费的，黄和橙是两份名单有分歧的区块。点一个方块可以留下卡片，并打开 Blockstream 或 mempool.space 上的原始交易。'
-        : 'Green squares are still-unspent blocks on both lists. Red squares have been spent. Yellow and orange mark blocks the two lists do not agree on. Click a square to keep its card, then open the coinbase transaction on Blockstream or mempool.space. The strip under the totals watches the public mempool as transactions arrive.'}
+        : 'Green squares are still-unspent blocks on both lists. Red squares have been spent. Yellow and orange mark blocks the two lists do not agree on. Click a square to keep its card, then open the coinbase transaction on Blockstream or mempool.space. The status beside the title watches the public mempool as transactions arrive.'}
     </p>
   </div>
   <iframe class="dj-patoshi-frame" src={zh ? '/patoshi/monitor.html' : '/patoshi/monitor.html?lang=en'} title={title}></iframe>
@@ -44,11 +47,68 @@ const description = zh
   .dj-patoshi-intro {
     padding: 28px 0 12px;
   }
-  .dj-patoshi-intro h1 {
+  .dj-patoshi-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px 28px;
     margin: 8px 0 10px;
+  }
+  .dj-patoshi-intro h1 {
+    margin: 0;
+    flex: 0 1 auto;
     font-size: clamp(32px, 4vw, 52px);
     letter-spacing: -0.045em;
     line-height: 1.05;
+  }
+  .dj-patoshi-mempool {
+    flex: 1 1 360px;
+    max-width: min(640px, 100%);
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #8dffb0;
+    background: rgba(16, 78, 48, 0.55);
+    border: 1px solid rgba(80, 220, 130, 0.55);
+  }
+  .dj-patoshi-mempool em { font-style: normal; opacity: 0.85; }
+  .dj-patoshi-mempool a,
+  .dj-patoshi-mempool button {
+    font: 11px/1.4 ui-monospace, monospace;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .dj-patoshi-mempool.is-alert {
+    color: #ffd0cc;
+    background: rgba(120, 18, 18, 0.72);
+    border-color: #ff3b30;
+    animation: dj-patoshi-alert 1s steps(2, end) infinite;
+  }
+  .dj-patoshi-mempool.is-alert button {
+    border: 1px solid #ff6b63;
+    border-radius: 99px;
+    padding: 2px 8px;
+  }
+  @keyframes dj-patoshi-alert {
+    0%, 49% { opacity: 1; box-shadow: 0 0 16px rgba(255, 59, 48, 0.35); }
+    50%, 100% { opacity: 0.45; box-shadow: 0 0 0 rgba(255, 59, 48, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dj-patoshi-mempool.is-alert { animation: none; }
+  }
+  @media (max-width: 800px) {
+    .dj-patoshi-head { flex-direction: column; }
+    .dj-patoshi-mempool { margin-left: 0; width: 100%; }
   }
   .dj-patoshi-intro p {
     max-width: 760px;
@@ -88,5 +148,42 @@ const description = zh
     };
     if (frame.contentDocument?.getElementById('root')) watch();
     frame.addEventListener('load', watch);
+    const host = document.getElementById('dj-patoshi-mempool');
+    const add = (tag, text) => {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      host.appendChild(el);
+    };
+    window.addEventListener('message', (event) => {
+      if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
+      const data = event.data;
+      if (!data || data.source !== 'patoshi-monitor' || !host) return;
+      host.replaceChildren();
+      host.hidden = false;
+      host.classList.toggle('is-alert', !!data.alert);
+      add('span', data.label || '');
+      add('em', data.link || '');
+      add('em', data.count || '');
+      if (data.quiet) add('em', data.quiet);
+      if (data.error) add('em', data.error);
+      for (const tx of data.recent || []) {
+        if (!/^[0-9a-f]{64}$/i.test(tx.txid || '')) continue;
+        const link = document.createElement('a');
+        link.href = 'https://mempool.space/tx/' + tx.txid;
+        link.target = '_blank';
+        link.rel = 'noreferrer';
+        link.textContent = tx.text || tx.txid.slice(0, 10);
+        host.appendChild(link);
+      }
+      for (const hit of data.hits || []) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = hit.text || '#' + hit.h;
+        button.addEventListener('click', () => {
+          frame.contentWindow?.postMessage({ source: 'patoshi-page', focus: Number(hit.h) }, location.origin);
+        });
+        host.appendChild(button);
+      }
+    });
   }
 </script>
