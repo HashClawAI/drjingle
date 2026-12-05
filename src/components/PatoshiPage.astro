@@ -27,6 +27,19 @@ const description = zh
   <iframe class="dj-patoshi-frame" src={zh ? '/patoshi/monitor.html' : '/patoshi/monitor.html?lang=en'} title={title}></iframe>
 </BaseLayout>
 
+<style is:global>
+  body:has(.dj-patoshi-intro) .dj-header .dj-shell,
+  .dj-patoshi-intro.dj-shell {
+    width: min(1440px, calc(100% - 64px));
+  }
+  @media (max-width: 650px) {
+    body:has(.dj-patoshi-intro) .dj-header .dj-shell,
+    .dj-patoshi-intro.dj-shell {
+      width: min(1440px, calc(100% - 32px));
+    }
+  }
+</style>
+
 <style>
   .dj-patoshi-intro {
     padding: 28px 0 12px;
