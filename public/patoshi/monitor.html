@@ -789,6 +789,7 @@ function DashboardContent(){
   window.parent.postMessage({
     source:"patoshi-monitor",
     alert:alerts.length>0,
+    alertLevel:alerts.some(a=>a.kind===tr("分歧"))?"disputed":"trusted",
     label:alerts.length?tr("内存池有未确认花费"):tr("内存池实时"),
     link:mempool.error?tr("未连接"):(mempool.connected?tr("已连接"):tr("连接中")),
     count:fmt(mempool.scanned||0)+" "+tr("笔"),
