@@ -568,20 +568,20 @@ function heightList(heights){
 }
 
 function MonthField({blocks,active,onPick,pending,pulse}){
- const ref=react.useRef(null), layout=react.useRef({cols:1,cell:12,stride:14,blocks});
+ const ref=react.useRef(null), layout=react.useRef({cols:1,cell:22,stride:26,blocks});
  const draw=react.useCallback(()=>{
   const canvas=ref.current; if(!canvas||!blocks.length) return;
   const width=canvas.parentElement.clientWidth; if(width<20) return;
-  const cell=12, gap=2, stride=cell+gap, cols=Math.max(1,Math.floor((width+gap)/stride)), rowsN=Math.ceil(blocks.length/cols);
+  const cell=22, gap=4, stride=cell+gap, cols=Math.max(1,Math.floor((width+gap)/stride)), rowsN=Math.ceil(blocks.length/cols);
   const height=rowsN*stride-gap, dpr=window.devicePixelRatio||1;
-  canvas.style.height=height+"px"; canvas.width=Math.floor(width*dpr); canvas.height=Math.floor(height*dpr);
-  const ctx=canvas.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,width,height);
+  canvas.style.width=width+"px"; canvas.style.height=height+"px"; canvas.width=Math.floor(width*dpr); canvas.height=Math.floor(height*dpr);
+  const ctx=canvas.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.imageSmoothingEnabled=false; ctx.clearRect(0,0,width,height);
   for(let i=0;i<blocks.length;i++){
    const x=(i%cols)*stride, y=Math.floor(i/cols)*stride, block=blocks[i];
    const hot=block.state==="pending"||pending?.has(block.h);
    ctx.fillStyle=block.kind===tr("分歧")?(block.state==="spent"?"#e07a2f":block.state==="unspent"?"#e3a447":"#b7a48a"):(block.state==="spent"?"#e23b2f":block.state==="unspent"?"#1f8f5f":"#8b95a1");
    ctx.fillRect(x,y,cell,cell);
-   if(block.state==="spent"){ctx.fillStyle="#fff";ctx.fillRect(x+cell-3,y+1,2,2);}
+   if(block.state==="spent"){const mark=Math.max(4,Math.round(cell/5));ctx.fillStyle="#fff";ctx.fillRect(x+cell-mark-2,y+2,mark,mark);}
    if(hot){ctx.fillStyle=pulse?"#ffe14a":"#141816";ctx.beginPath();ctx.arc(x+cell-1,y+2,pulse?4.5:2.2,0,Math.PI*2);ctx.fill();ctx.strokeStyle=pulse?"#ffe14a":"#fff";ctx.lineWidth=2;ctx.strokeRect(x+0.5,y+0.5,cell-1,cell-1);}
    else if(active===block.h){ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.strokeRect(x+1,y+1,cell-2,cell-2);}
   }
