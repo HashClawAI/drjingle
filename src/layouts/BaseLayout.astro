@@ -1,14 +1,14 @@
 ---
 import SiteHeader from '@/components/SiteHeader.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
-import type { Locale } from '@/lib/i18n';
+import type { Locale, NavKey } from '@/lib/i18n';
 import { t, localeSwitchPath } from '@/lib/i18n';
 
 interface Props {
   locale: Locale;
   title: string;
   description: string;
-  navCurrent?: 'home' | 'events' | 'insights' | 'research' | 'ecosystem';
+  navCurrent?: NavKey;
   pageType?: 'website' | 'article';
   image?: string;
   imageAlt?: string;

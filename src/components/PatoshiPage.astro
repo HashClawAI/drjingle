@@ -1,0 +1,54 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { Locale } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zh = locale === 'zh';
+const title = zh ? 'Patoshi 监控台' : 'Patoshi monitor';
+const description = zh
+  ? '按公开研究名单查看 Patoshi 候选区块：哪些挖矿奖励仍未花费，哪些已经花费，以及两份名单是否一致。这是统计归类，不是中本聪身份的证明。'
+  : 'A research view of publicly listed Patoshi candidate blocks: which mining rewards remain unspent, which have been spent, and where the lists disagree. The match is statistical, not proof of identity.';
+---
+
+<BaseLayout locale={locale} title={title} description={description} navCurrent="patoshi">
+  <div class="dj-shell dj-patoshi-intro">
+    <p class="dj-section-eyebrow">{zh ? '比特币研究' : 'Bitcoin research'}</p>
+    <h1>{title}</h1>
+    <p>
+      {zh
+        ? '绿色是仍未花费的可信区块，红色是已经花费的，黄和橙是两份名单有分歧的区块。点一个方块可以留下卡片，并打开 Blockstream 或 mempool.space 上的原始交易。'
+        : 'Green squares are still-unspent blocks on both lists. Red squares have been spent. Yellow and orange mark blocks the two lists do not agree on. Click a square to keep its card, then open the coinbase transaction on Blockstream or mempool.space. Labels inside the monitor are in Chinese.'}
+    </p>
+  </div>
+  <iframe class="dj-patoshi-frame" src="/patoshi/monitor.html" title={title}></iframe>
+</BaseLayout>
+
+<style>
+  .dj-patoshi-intro {
+    padding: 28px 0 12px;
+  }
+  .dj-patoshi-intro h1 {
+    margin: 8px 0 10px;
+    font-size: clamp(32px, 4vw, 52px);
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+  }
+  .dj-patoshi-intro p {
+    max-width: 760px;
+    margin: 0;
+    color: var(--dj-text-soft);
+  }
+  .dj-patoshi-frame {
+    display: block;
+    width: 100%;
+    height: calc(100dvh - 92px);
+    margin-top: 18px;
+    border: 0;
+    border-top: 1px solid var(--dj-line);
+    background: #05070b;
+  }
+</style>

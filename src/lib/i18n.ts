@@ -1,13 +1,13 @@
 export type Locale = 'zh' | 'en';
 
-export type NavKey = 'home' | 'events' | 'insights' | 'research' | 'ecosystem';
+export type NavKey = 'home' | 'events' | 'insights' | 'research' | 'patoshi' | 'ecosystem';
 
 const zh = {
   siteName: 'Dr.Jingle',
   siteDesc: 'Michael Cheung（Dr.Jingle／金狗博士）的双语研究与科普文章：从 AI 智能体、机器经济到 RWA 资产代币化、Canton Network 与比特币，解释技术如何改变商业与人的决策。',
   siteKeywords: 'Dr.Jingle, 金狗博士, AI, RWA, Web3, Canton',
   brand: { legalName: 'Michael Cheung', cnName: '金狗博士' },
-  nav: { home: '首页', events: '活动', insights: '洞察', research: '研究', ecosystem: '生态', primary: '主导航' },
+  nav: { home: '首页', events: '活动', insights: '洞察', research: '研究', patoshi: 'Patoshi', ecosystem: '生态', primary: '主导航' },
   home: {
     kicker: 'AI / RWA / Web3',
     tagline: '超级个体进化中',
@@ -24,6 +24,7 @@ const zh = {
     seriesTitle: '系列专题',
     followX: 'Follow on X',
     paragraph: 'Paragraph 文集',
+    patoshi: 'Patoshi 监控',
     builder: 'Builder',
     builderSub: 'on Canton Network',
     frontier: 'AI × Blockchain',
@@ -100,7 +101,7 @@ const en: typeof zh = {
   siteDesc: 'Research and explainers by Michael Cheung (Dr.Jingle) on AI agents, machine economies, RWA tokenization, Canton Network, and blockchain protocols.',
   siteKeywords: 'Dr.Jingle, AI, RWA, Web3, Canton',
   brand: { legalName: 'Michael Cheung', cnName: '金狗博士' },
-  nav: { home: 'Home', events: 'Events', insights: 'Insights', research: 'Research', ecosystem: 'Ecosystem', primary: 'Main' },
+  nav: { home: 'Home', events: 'Events', insights: 'Insights', research: 'Research', patoshi: 'Patoshi', ecosystem: 'Ecosystem', primary: 'Main' },
   home: {
     kicker: 'AI / RWA / Web3',
     tagline: 'Evolving as a super individual',
@@ -117,6 +118,7 @@ const en: typeof zh = {
     seriesTitle: 'Series reading',
     followX: 'Follow on X',
     paragraph: 'Paragraph',
+    patoshi: 'Patoshi monitor',
     builder: 'Builder',
     builderSub: 'on Canton Network',
     frontier: 'AI × Blockchain',
