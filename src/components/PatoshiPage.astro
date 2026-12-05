@@ -16,16 +16,16 @@ const description = zh
 
 <BaseLayout locale={locale} title={title} description={description} navCurrent="patoshi">
   <div class="dj-shell dj-patoshi-intro">
-    <p class="dj-section-eyebrow">{zh ? '比特币研究' : 'Bitcoin research'}</p>
-    <div class="dj-patoshi-head">
+    <div class="dj-patoshi-copy">
+      <p class="dj-section-eyebrow">{zh ? '比特币研究' : 'Bitcoin research'}</p>
       <h1>{title}</h1>
-      <div id="dj-patoshi-mempool" class="dj-patoshi-mempool" role="status" hidden></div>
+      <p>
+        {zh
+          ? '绿色是仍未花费的可信区块，红色是已经花费的，黄和橙是两份名单有分歧的区块。点一个方块可以留下卡片，并打开 Blockstream 或 mempool.space 上的原始交易。'
+          : 'Green squares are still-unspent blocks on both lists. Red squares have been spent. Yellow and orange mark blocks the two lists do not agree on. Click a square to keep its card, then open the coinbase transaction on Blockstream or mempool.space. The status beside the title watches the public mempool as transactions arrive.'}
+      </p>
     </div>
-    <p>
-      {zh
-        ? '绿色是仍未花费的可信区块，红色是已经花费的，黄和橙是两份名单有分歧的区块。点一个方块可以留下卡片，并打开 Blockstream 或 mempool.space 上的原始交易。'
-        : 'Green squares are still-unspent blocks on both lists. Red squares have been spent. Yellow and orange mark blocks the two lists do not agree on. Click a square to keep its card, then open the coinbase transaction on Blockstream or mempool.space. The status beside the title watches the public mempool as transactions arrive.'}
-    </p>
+    <div id="dj-patoshi-mempool" class="dj-patoshi-mempool" role="status"></div>
   </div>
   <iframe class="dj-patoshi-frame" src={zh ? '/patoshi/monitor.html' : '/patoshi/monitor.html?lang=en'} title={title}></iframe>
 </BaseLayout>
@@ -45,29 +45,26 @@ const description = zh
 
 <style>
   .dj-patoshi-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr);
+    column-gap: 36px;
+    align-items: stretch;
     padding: 28px 0 12px;
   }
-  .dj-patoshi-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 18px 28px;
-    margin: 8px 0 10px;
-  }
   .dj-patoshi-intro h1 {
-    margin: 0;
-    flex: 0 1 auto;
+    margin: 8px 0 10px;
     font-size: clamp(32px, 4vw, 52px);
     letter-spacing: -0.045em;
     line-height: 1.05;
   }
   .dj-patoshi-mempool {
-    flex: 1 1 360px;
-    max-width: min(640px, 100%);
-    margin-left: auto;
+    align-self: stretch;
+    height: 100%;
+    margin: 8px 0 0;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    align-content: center;
     gap: 6px 12px;
     padding: 8px 12px;
     border-radius: 12px;
@@ -107,11 +104,10 @@ const description = zh
     .dj-patoshi-mempool.is-alert { animation: none; }
   }
   @media (max-width: 800px) {
-    .dj-patoshi-head { flex-direction: column; }
-    .dj-patoshi-mempool { margin-left: 0; width: 100%; }
+    .dj-patoshi-intro { grid-template-columns: 1fr; }
+    .dj-patoshi-mempool { height: auto; }
   }
   .dj-patoshi-intro p {
-    max-width: 760px;
     margin: 0;
     color: var(--dj-text-soft);
   }
