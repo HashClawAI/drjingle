@@ -34,7 +34,10 @@ const description = zh
           : 'Green squares are still-unspent blocks on both lists. Red squares have been spent. Yellow and orange mark blocks the two lists do not agree on. Click a square to keep its card, then open the coinbase transaction on Blockstream or mempool.space. The status beside the title watches the public mempool as transactions arrive.'}
       </p>
     </div>
-    <div id="dj-patoshi-mempool" class="dj-patoshi-mempool" role="status"></div>
+    <div id="dj-patoshi-mempool" class="dj-patoshi-mempool" role="status">
+      <div id="dj-patoshi-status" class="dj-patoshi-status"></div>
+      <div id="dj-patoshi-utxo" class="dj-patoshi-utxo"></div>
+    </div>
   </div>
   <iframe class="dj-patoshi-frame" src={monitorFrameSrc} title={title}></iframe>
 </BaseLayout>
@@ -82,28 +85,49 @@ const description = zh
     height: 100%;
     margin: 8px 0 0;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    align-content: center;
-    gap: 6px 12px;
-    padding: 8px 12px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 16px;
     border-radius: 12px;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.45;
-    color: #8dffb0;
+    color: #b8ffd0;
     background: rgba(16, 78, 48, 0.55);
     border: 1px solid rgba(80, 220, 130, 0.55);
   }
-  .dj-patoshi-mempool em { font-style: normal; opacity: 0.85; }
-  .dj-patoshi-mempool a,
-  .dj-patoshi-mempool button {
-    font: 11px/1.4 ui-monospace, monospace;
+  .dj-patoshi-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 16px;
+    font-size: clamp(18px, 1.7vw, 24px);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    color: #f4fff8;
+  }
+  .dj-patoshi-status :global(strong) { font-weight: 800; }
+  .dj-patoshi-status :global(.dj-patoshi-quiet) { color: #ffffff; }
+  .dj-patoshi-utxo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+  .dj-patoshi-utxo :global(a),
+  .dj-patoshi-utxo :global(button) {
+    font: 12px/1.4 ui-monospace, monospace;
     color: inherit;
     background: transparent;
-    border: 0;
-    padding: 0;
+    border: 1px solid rgba(184, 255, 208, 0.45);
+    border-radius: 99px;
+    padding: 3px 8px;
     cursor: pointer;
     text-decoration: none;
+    animation: dj-patoshi-utxo 1.4s steps(2, end) infinite;
+    animation-delay: var(--dj-utxo-delay, 0s);
   }
   .dj-patoshi-mempool.is-alert {
     color: #ffd0cc;
@@ -111,7 +135,7 @@ const description = zh
     border-color: #ff3b30;
     animation: dj-patoshi-alert 1s steps(2, end) infinite;
   }
-  .dj-patoshi-mempool.is-alert button {
+  .dj-patoshi-mempool.is-alert :global(button) {
     border: 1px solid #ff6b63;
     border-radius: 99px;
     padding: 2px 8px;
@@ -122,8 +146,14 @@ const description = zh
     border-color: #f6c15b;
     animation: dj-patoshi-alert-yellow 1s steps(2, end) infinite;
   }
-  .dj-patoshi-mempool.is-disputed button {
+  .dj-patoshi-mempool.is-disputed :global(button) {
     border-color: #f6c15b;
+  }
+  .dj-patoshi-mempool.is-alert .dj-patoshi-status,
+  .dj-patoshi-mempool.is-disputed .dj-patoshi-status { color: inherit; }
+  @keyframes dj-patoshi-utxo {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.28; }
   }
   @keyframes dj-patoshi-afk {
     0%, 49% { opacity: 1; }
@@ -139,6 +169,8 @@ const description = zh
   }
   @media (prefers-reduced-motion: reduce) {
     .dj-patoshi-intro h1,
+    .dj-patoshi-utxo :global(a),
+    .dj-patoshi-utxo :global(button),
     .dj-patoshi-mempool.is-alert,
     .dj-patoshi-mempool.is-disputed,
     .dj-patoshi-intro h1.is-back,
@@ -199,11 +231,6 @@ const description = zh
       heading.classList.toggle('is-back', !!alert && level !== 'disputed');
       heading.classList.toggle('is-disputed', !!alert && level === 'disputed');
     };
-    const add = (tag, text) => {
-      const el = document.createElement(tag);
-      el.textContent = text;
-      host.appendChild(el);
-    };
     const kindLabel = (kind) =>
       kind === 'trusted' ? (zh ? '可信' : 'trusted') : zh ? '分歧' : 'divergent';
 
@@ -218,38 +245,67 @@ const description = zh
         liveFeed?.alertLevel === 'disputed';
       const alertLevel = alert && disputed ? 'disputed' : alert ? 'trusted' : 'quiet';
       const wsFromWorker = worker.status?.ws_connected;
-      const linkLabel = worker.error
+      const liveConnected = wsFromWorker || !!liveFeed?.connected;
+      const linkLabel = liveConnected
         ? zh
-          ? '监控服务离线'
-          : 'Monitor offline'
-        : wsFromWorker
+          ? '服务已连接'
+          : 'Service connected'
+        : worker.error
           ? zh
-            ? '服务已连接'
-            : 'Service connected'
+            ? '监控服务离线'
+            : 'Monitor offline'
           : liveFeed?.link ||
             (zh ? '连接中' : 'Connecting');
       const scanCount =
         (Number(worker.status?.txs_scanned) || 0) + (Number(String(liveFeed?.count || '').replace(/[^\d]/g, '')) || 0);
 
-      host.replaceChildren();
       host.hidden = false;
       host.classList.toggle('is-alert', alert);
       host.classList.toggle('is-disputed', alertLevel === 'disputed');
       setHeadline(alert, alertLevel);
-      add(
-        'span',
-        alert
+
+      const status = document.getElementById('dj-patoshi-status');
+      status.replaceChildren();
+      const title = document.createElement('strong');
+      title.textContent = alert
+        ? disputed
           ? zh
-            ? '内存池有未确认花费'
-            : 'Unconfirmed spend in mempool'
+            ? '发现分歧区块的未确认花费'
+            : 'Disputed block spend in mempool'
           : zh
-            ? '内存池实时'
-            : 'Live mempool',
-      );
-      add('em', String(linkLabel));
-      if (scanCount) add('em', scanCount + (zh ? ' 笔（累计）' : ' txs (total)'));
-      if (!alert && !worker.error && liveFeed?.quiet) add('em', String(liveFeed.quiet));
-      if (worker.error && !persistedMempool.length) add('em', worker.error);
+            ? '发现中本聪区块的未确认花费'
+            : 'Satoshi block spend in mempool'
+        : zh
+          ? '内存池实时监控'
+          : 'Live mempool monitor';
+      status.appendChild(title);
+      const link = document.createElement('span');
+      link.textContent = String(linkLabel);
+      status.appendChild(link);
+      if (scanCount) {
+        const scanned = document.createElement('span');
+        const count = scanCount.toLocaleString(zh ? 'zh-CN' : 'en-US');
+        scanned.textContent = zh ? '已扫描 ' + count + ' 笔' : 'Scanned ' + count + ' txs';
+        status.appendChild(scanned);
+      }
+      if (!alert && (liveFeed?.quiet || (scanCount > 0 && !worker.error))) {
+        const quiet = document.createElement('span');
+        quiet.className = 'dj-patoshi-quiet';
+        quiet.textContent = zh ? '没有中本聪区块的花费' : 'No Satoshi block spends';
+        status.appendChild(quiet);
+      }
+      if (worker.error && !liveConnected && !persistedMempool.length) {
+        const err = document.createElement('span');
+        err.textContent = worker.error;
+        status.appendChild(err);
+      }
+      const tape = document.getElementById('dj-patoshi-utxo');
+      tape.replaceChildren();
+      let flash = 0;
+      const markFlash = (el) => {
+        el.style.setProperty('--dj-utxo-delay', (flash % 6) * 0.18 + 's');
+        flash += 1;
+      };
 
       const seen = new Set();
       const renderHit = (hit) => {
@@ -272,21 +328,24 @@ const description = zh
             location.origin,
           );
         });
-        host.appendChild(button);
+        markFlash(button);
+        tape.appendChild(button);
       };
 
       for (const hit of persistedMempool) renderHit(hit);
       for (const hit of iframeHits) renderHit(hit);
 
-      for (const tx of liveFeed?.recent || []) {
+      for (const tx of (liveFeed?.recent || []).slice(0, 6)) {
         if (!/^[0-9a-f]{64}$/i.test(tx.txid || '')) continue;
-        const link = document.createElement('a');
-        link.href = 'https://mempool.space/tx/' + tx.txid;
-        link.target = '_blank';
-        link.rel = 'noreferrer';
-        link.textContent = tx.text || tx.txid.slice(0, 10);
-        host.appendChild(link);
+        const txLink = document.createElement('a');
+        txLink.href = 'https://mempool.space/tx/' + tx.txid;
+        txLink.target = '_blank';
+        txLink.rel = 'noreferrer';
+        txLink.textContent = tx.text || tx.txid.slice(0, 10);
+        markFlash(txLink);
+        tape.appendChild(txLink);
       }
+      tape.hidden = tape.childElementCount === 0;
     };
 
     const loadWorker = async () => {
