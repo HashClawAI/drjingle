@@ -28,4 +28,9 @@ export const config = {
   confirmMinDelayMs: Number(process.env.CONFIRM_MIN_DELAY_MS ?? 1200),
   corsOrigins: parseOrigins(process.env.CORS_ORIGINS),
   esploraUserAgent: process.env.ESPLORA_USER_AGENT ?? 'drjingle-patoshi-monitor/1.0 (+https://drjingle.com/patoshi/)',
+  /** Force WS reconnect when connected but no frames received for this long. */
+  wsStaleAfterMs: Number(process.env.WS_STALE_AFTER_MS ?? 3 * 60 * 1000),
+  /** If the socket opens but never delivers a message, reconnect after this grace period. */
+  wsOpenGraceMs: Number(process.env.WS_OPEN_GRACE_MS ?? 90 * 1000),
+  wsHealthIntervalMs: Number(process.env.WS_HEALTH_INTERVAL_MS ?? 30 * 1000),
 };

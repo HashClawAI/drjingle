@@ -54,10 +54,14 @@ export function buildStatus(
   confirm: ConfirmWorker,
   counts: { mempool: number; confirmed: number },
 ): RuntimeStatus {
+  const ws_feed_stale = mempool.isFeedStale();
   return {
     ws_connected: mempool.runtime.connected,
+    ws_feed_stale,
     ws_last_message_at: mempool.runtime.lastMessageAt,
+    ws_opened_at: mempool.runtime.openedAt,
     ws_reconnects: mempool.runtime.reconnects,
+    ws_stale_reconnects: mempool.runtime.staleReconnects,
     txs_scanned: mempool.runtime.txsScanned,
     watched_outpoints: catalog.watchedCount,
     snapshot_sha256: catalog.snapshotSha256,

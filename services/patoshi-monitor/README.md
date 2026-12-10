@@ -34,6 +34,9 @@ npm run extract-watched
 | `CONFIRM_BATCH_SIZE` | `40` | Max mempool hits checked per run |
 | `CONFIRM_MIN_DELAY_MS` | `1200` | Min delay between Esplora requests |
 | `CORS_ORIGINS` | `https://drjingle.com`, `https://www.drjingle.com`, local Astro dev | Comma-separated allowed browser origins |
+| `WS_STALE_AFTER_MS` | `180000` | Reconnect if connected but no WS frames with mempool adds for this long |
+| `WS_OPEN_GRACE_MS` | `90000` | Reconnect if the socket opens but never delivers a message |
+| `WS_HEALTH_INTERVAL_MS` | `30000` | How often to evaluate WS staleness |
 
 No secrets are required for the public mempool APIs.
 
