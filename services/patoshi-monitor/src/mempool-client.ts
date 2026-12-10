@@ -5,11 +5,14 @@ import type { WatchedIndex } from './watched.js';
 import type { HitRecord, MempoolTx } from './types.js';
 import { kindForRow, outpointId } from './watched.js';
 import { config } from './config.js';
+import { wsFeedIsStale } from './ws-health.js';
 
 export type MempoolRuntime = {
   connected: boolean;
+  openedAt: string | null;
   lastMessageAt: string | null;
   reconnects: number;
+  staleReconnects: number;
   txsScanned: number;
 };
 
@@ -27,11 +30,14 @@ export class MempoolClient {
   private stopped = false;
   private reconnectAttempt = 0;
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+  private healthTimer: ReturnType<typeof setInterval> | null = null;
 
   runtime: MempoolRuntime = {
     connected: false,
+    openedAt: null,
     lastMessageAt: null,
     reconnects: 0,
+    staleReconnects: 0,
     txsScanned: 0,
   };
 
@@ -44,10 +50,13 @@ export class MempoolClient {
   start(): void {
     this.stopped = false;
     this.connect();
+    this.healthTimer = setInterval(() => this.checkHealth(), config.wsHealthIntervalMs);
   }
 
   stop(): void {
     this.stopped = true;
+    if (this.healthTimer) clearInterval(this.healthTimer);
+    this.healthTimer = null;
     if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
     this.reconnectTimer = null;
     if (this.socket) {
@@ -60,6 +69,17 @@ export class MempoolClient {
       this.socket = null;
     }
     this.runtime.connected = false;
+  }
+
+  isFeedStale(nowMs = Date.now()): boolean {
+    return wsFeedIsStale(
+      this.runtime.connected,
+      this.runtime.lastMessageAt,
+      this.runtime.openedAt,
+      nowMs,
+      config.wsStaleAfterMs,
+      config.wsOpenGraceMs,
+    );
   }
 
   private connect(): void {
@@ -76,6 +96,7 @@ export class MempoolClient {
     socket.on('open', () => {
       this.reconnectAttempt = 0;
       this.runtime.connected = true;
+      this.runtime.openedAt = new Date().toISOString();
       try {
         socket.send(JSON.stringify({ 'track-mempool': true }));
       } catch (err) {
@@ -106,16 +127,47 @@ export class MempoolClient {
 
     socket.on('close', () => {
       this.runtime.connected = false;
+      this.runtime.openedAt = null;
       this.socket = null;
       if (!this.stopped) this.scheduleReconnect();
     });
   }
 
+  private checkHealth(): void {
+    if (this.stopped) return;
+    if (!this.isFeedStale()) return;
+    console.warn(
+      '[mempool-ws] stale feed (last message %s), forcing reconnect',
+      this.runtime.lastMessageAt ?? 'never',
+    );
+    this.runtime.staleReconnects += 1;
+    this.forceReconnect();
+  }
+
+  private forceReconnect(): void {
+    if (this.socket) {
+      this.socket.removeAllListeners();
+      try {
+        this.socket.terminate();
+      } catch {
+        /* ignore */
+      }
+      this.socket = null;
+    }
+    this.runtime.connected = false;
+    this.runtime.openedAt = null;
+    if (!this.stopped) this.scheduleReconnect();
+  }
+
   private scheduleReconnect(): void {
     if (this.stopped) return;
+    if (this.reconnectTimer) return;
     this.runtime.reconnects += 1;
     const delay = jitteredBackoff(this.reconnectAttempt++);
-    this.reconnectTimer = setTimeout(() => this.connect(), delay);
+    this.reconnectTimer = setTimeout(() => {
+      this.reconnectTimer = null;
+      this.connect();
+    }, delay);
   }
 
   private async handleTx(tx: MempoolTx): Promise<void> {

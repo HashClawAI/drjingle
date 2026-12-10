@@ -51,8 +51,11 @@ export type MempoolTx = {
 
 export type RuntimeStatus = {
   ws_connected: boolean;
+  ws_feed_stale: boolean;
   ws_last_message_at: string | null;
+  ws_opened_at: string | null;
   ws_reconnects: number;
+  ws_stale_reconnects: number;
   txs_scanned: number;
   watched_outpoints: number;
   snapshot_sha256: string | null;
