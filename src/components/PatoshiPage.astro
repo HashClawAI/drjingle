@@ -261,19 +261,26 @@ const description = zh
         liveFeed?.alertLevel === 'disputed';
       const alertLevel = alert && disputed ? 'disputed' : alert ? 'trusted' : 'quiet';
       const wsFromWorker = worker.status?.ws_connected;
-      const liveConnected = wsFromWorker || !!liveFeed?.connected;
-      const linkLabel = liveConnected
+      const workerStale = !!worker.status?.ws_feed_stale;
+      const liveConnected =
+        (!workerStale && wsFromWorker) || !!liveFeed?.connected;
+      const linkLabel = workerStale
         ? zh
-          ? '服务已连接'
-          : 'Service connected'
-        : worker.error
+          ? '服务连接停滞（正在重连）'
+          : 'Service feed stalled (reconnecting)'
+        : liveConnected
           ? zh
-            ? '监控服务离线'
-            : 'Monitor offline'
-          : liveFeed?.link ||
-            (zh ? '连接中' : 'Connecting');
-      const scanCount =
-        (Number(worker.status?.txs_scanned) || 0) + (Number(String(liveFeed?.count || '').replace(/[^\d]/g, '')) || 0);
+            ? '服务已连接'
+            : 'Service connected'
+          : worker.error
+            ? zh
+              ? '监控服务离线'
+              : 'Monitor offline'
+            : liveFeed?.link ||
+              (zh ? '连接中' : 'Connecting');
+      const workerScanned = Number(worker.status?.txs_scanned) || 0;
+      const iframeScanned = Number(String(liveFeed?.count || '').replace(/[^\d]/g, '')) || 0;
+      const scanCount = workerStale ? workerScanned : workerScanned + iframeScanned;
 
       host.hidden = false;
       host.classList.toggle('is-alert', alert);
@@ -291,7 +298,15 @@ const description = zh
       if (scanCount) {
         const scanned = document.createElement('span');
         const count = scanCount.toLocaleString(zh ? 'zh-CN' : 'en-US');
-        scanned.textContent = zh ? '已扫描 ' + count + ' 笔' : 'Scanned ' + count + ' txs';
+        scanned.textContent = zh
+          ? '已扫描 ' +
+            count +
+            ' 笔' +
+            (workerStale ? '（服务累计，可能已暂停增长）' : '')
+          : 'Scanned ' +
+            count +
+            ' txs' +
+            (workerStale ? ' (service total; may be stalled)' : '');
         status.appendChild(scanned);
       }
       if (alert || liveFeed?.quiet || (scanCount > 0 && !worker.error)) {
