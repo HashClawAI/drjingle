@@ -65,6 +65,7 @@ const navItems: { key: NavKey; href: string; icon: string }[] = [
     </nav>
 
     <div class="dj-header-actions">
+      <a href="/2.5d/" class="dj-locale-switch" aria-label={locale === 'en' ? '2.5D virtual studio' : '2.5D 数字人演播室'}>2.5D</a>
       {switchHref && <a href={switchHref} class="dj-locale-switch" aria-label={tr.localeSwitch.aria}>
         {locale === 'en' ? tr.localeSwitch.toZh : tr.localeSwitch.toEn}
       </a>}

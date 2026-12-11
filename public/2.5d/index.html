@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live2D 虚拟主播演播室 · 2K高清无毛边 &amp; 8大类衣橱(含10款裤装) &amp; 全器官面捕</title>
+  <link rel="stylesheet" href="./styles.css?v=10" />
+</head>
+<body class="bg-studio">
+  <!-- Main WebGL2 Stage Canvas -->
+  <canvas id="stageCanvas"></canvas>
+
+  <!-- Live Synchronized Karaoke Subtitle Pill -->
+  <div id="subtitlePill" class="subtitle-pill hidden">
+    <span id="subShotBadge" class="sub-badge">分镜 1</span>
+    <span id="subText" class="sub-text"></span>
+  </div>
+
+  <!-- Subtle Floating Button when UI is hidden for OBS Preview -->
+  <button id="restoreUiBtn" class="restore-ui-btn" title="恢复控制面板 (快捷键 H)">
+    🎛️ 显示面板 (H)
+  </button>
+
+  <!-- Top Broadcast Status Bar -->
+  <header id="topBar" class="glass-bar top-bar">
+    <div class="brand-group">
+      <span class="live-dot" id="liveDot"></span>
+      <div>
+        <div class="brand-title">Live2D 2.5D 虚拟主播演播室 v5 (2K HD)</div>
+        <div class="brand-sub" id="statusText">就绪 · 13套 2K 超清零毛边动作、7大类角色衣橱与分镜导演已就绪</div>
+      </div>
+    </div>
+
+    <div class="top-metrics">
+      <div class="metric-pill" id="camStatusPill">📷 面捕: 未开启</div>
+      <div class="metric-pill" id="micStatusPill">🎙️ 口型: 未开启</div>
+      <div class="metric-pill" id="fpsPill">60 FPS</div>
+      <button id="obsCleanBtn" class="btn btn-ghost btn-sm" title="隐藏所有界面用于 OBS 采集 (快捷键 H)">
+        🎥 纯净画面 (H)
+      </button>
+      <button id="obsHelpBtn" class="btn btn-accent btn-sm">
+        📺 OBS 指南
+      </button>
+    </div>
+  </header>
+
+  <!-- Left Dock: Drivers, Complete 7-Category Character Wardrobe, Camera & Background -->
+  <aside id="leftDock" class="glass-panel left-dock">
+    <section class="panel-section">
+      <div class="section-title">实时面捕与口型驱动</div>
+      <div class="btn-stack">
+        <button id="toggleCamBtn" class="btn btn-primary btn-sm">
+          <span>📷 开启摄像头 AI 面捕</span>
+        </button>
+        <div id="camControls" class="sub-controls hidden">
+          <div class="row-between">
+            <button id="calibrateBtn" class="btn btn-secondary btn-xs" title="校准坐姿与个人眼裂 (快捷键 C)">🎯 校准坐姿 (C)</button>
+            <label class="toggle-inline">
+              <input type="checkbox" id="mirrorCheck" checked />
+              <span>镜像</span>
+            </label>
+          </div>
+          <label class="slider-row">
+            <span>灵敏度</span>
+            <input type="range" id="camSensSlider" min="0.5" max="2.0" step="0.05" value="1.15" />
+            <span id="camSensVal">1.15x</span>
+          </label>
+          <label class="slider-row">
+            <span>平滑度</span>
+            <input type="range" id="camSmoothSlider" min="0.05" max="0.80" step="0.05" value="0.35" />
+            <span id="camSmoothVal">0.35</span>
+          </label>
+        </div>
+
+        <button id="toggleMicBtn" class="btn btn-primary btn-sm">
+          <span>🎙️ 开启麦克风实时口型</span>
+        </button>
+        <div id="micControls" class="sub-controls hidden">
+          <div class="audio-meter-wrap">
+            <div class="audio-meter-bar" id="audioMeterBar"></div>
+            <span class="vowel-badge" id="vowelBadge">静音</span>
+          </div>
+          <label class="slider-row">
+            <span>口型增益</span>
+            <input type="range" id="micGainSlider" min="0.6" max="5.0" step="0.1" value="2.2" />
+            <span id="micGainVal">2.2x</span>
+          </label>
+          <label class="slider-row">
+            <span>噪音门限</span>
+            <input type="range" id="micGateSlider" min="0.005" max="0.08" step="0.005" value="0.02" />
+            <span id="micGateVal">0.02</span>
+          </label>
+        </div>
+
+        <div class="toggles-grid">
+          <label class="toggle-inline">
+            <input type="checkbox" id="mouseFollowCheck" checked />
+            <span>🖱️ 鼠标跟随</span>
+          </label>
+          <label class="toggle-inline">
+            <input type="checkbox" id="ledAudioCheck" checked />
+            <span>🎧 耳机律动</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete 7-Category Character Wardrobe (Restored + Extended!) -->
+    <section class="panel-section">
+      <div class="row-between">
+        <div class="section-title">👔 角色衣橱 · 8大类全换装</div>
+        <button id="resetWardrobeBtn" class="btn btn-ghost btn-xs" title="恢复原版全套穿搭">↺ 默认</button>
+      </div>
+
+      <div class="wardrobe-rows">
+        <label class="w-row">
+          <span class="w-lbl">西服外套</span>
+          <select id="outfitSelect" class="w-select"></select>
+        </label>
+
+        <div class="w-row">
+          <span class="w-lbl">内搭衬衣</span>
+          <select id="shirtSelect" class="w-select"></select>
+          <input type="color" id="customShirtPicker" class="w-color" value="#2b6cb0" title="自定义任意内搭颜色" />
+        </div>
+        <div id="shirtSwatches" class="shirt-swatches" title="快捷切换内搭颜色与领带衬衣"></div>
+
+        <div class="w-row">
+          <span class="w-lbl">独立发型</span>
+          <select id="hairSelect" class="w-select"></select>
+          <label class="btn btn-secondary btn-xs upload-hair-label" title="导入任意透明背景的 PNG 发型图片">
+            📂
+            <input type="file" id="uploadHairInput" accept="image/png,image/webp" hidden />
+          </label>
+        </div>
+
+        <label class="w-row">
+          <span class="w-lbl">眼镜款式</span>
+          <select id="glassesSelect" class="w-select"></select>
+        </label>
+
+        <label class="w-row">
+          <span class="w-lbl">挂脖耳机</span>
+          <select id="headphonesSelect" class="w-select"></select>
+        </label>
+
+        <label class="w-row">
+          <span class="w-lbl">胸针徽章</span>
+          <select id="pinSelect" class="w-select"></select>
+        </label>
+
+        <label class="w-row">
+          <span class="w-lbl">裤子款式</span>
+          <select id="pantsSelect" class="w-select"></select>
+        </label>
+
+        <label class="w-row">
+          <span class="w-lbl">鞋子款式</span>
+          <select id="shoesSelect" class="w-select"></select>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel-section">
+      <div class="section-title">镜头景别 &amp; 背景抠像</div>
+      <div class="segmented" id="framingGroup">
+        <button class="seg-btn active" data-framing="bust">半身主播</button>
+        <button class="seg-btn" data-framing="closeup">面部特写</button>
+        <button class="seg-btn" data-framing="full">全身立绘</button>
+      </div>
+      <div class="bg-grid" id="bgGroup">
+        <button class="bg-chip active" data-bg="studio"><span class="swatch swatch-studio"></span>演播厅</button>
+        <button class="bg-chip" data-bg="green"><span class="swatch swatch-green"></span>OBS 绿幕</button>
+        <button class="bg-chip" data-bg="blue"><span class="swatch swatch-blue"></span>OBS 蓝幕</button>
+        <button class="bg-chip" data-bg="transparent"><span class="swatch swatch-alpha"></span>透明 Alpha</button>
+      </div>
+      <div class="row-between">
+        <button id="toggleMeshBtn" class="btn btn-secondary btn-xs">🕸️ 变形网格 (M)</button>
+        <button id="snapshotBtn" class="btn btn-secondary btn-xs">📸 透明 PNG 截图</button>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Right Dock: Webcam PiP + Storyboard Director & Voice Audio + Parameter Inspector -->
+  <aside id="rightDock" class="right-dock">
+    <div id="pipBox" class="glass-panel pip-box hidden">
+      <div class="pip-header">
+        <span>全器官 478点 + 52维微表情面捕</span>
+        <span id="faceTrackTag" class="tag-ok">追踪中</span>
+      </div>
+      <div class="pip-stage">
+        <video id="webcamVideo" playsinline muted></video>
+        <canvas id="pipCanvas" width="240" height="180"></canvas>
+      </div>
+      <div id="organGauges" class="organ-gauges">
+        <div class="org-item"><span>眉</span><i id="orgBrows"></i></div>
+        <div class="org-item"><span>眼</span><i id="orgEyes"></i></div>
+        <div class="org-item"><span>视</span><i id="orgGaze"></i></div>
+        <div class="org-item"><span>鼻</span><i id="orgNose"></i></div>
+        <div class="org-item"><span>唇</span><i id="orgLips"></i></div>
+        <div class="org-item"><span>颊</span><i id="orgCheeks"></i></div>
+      </div>
+    </div>
+
+    <!-- Storyboard, Text-Synced Action Director & Local Voice File Lip-Sync -->
+    <div class="glass-panel storyboard-panel">
+      <div class="row-between" style="margin-bottom:8px;">
+        <span style="font-size:12.5px;font-weight:700;">🎬 分镜导演与台词配音</span>
+        <button id="playStoryboardBtn" class="btn btn-accent btn-xs">▶️ 连播分镜 (Space)</button>
+      </div>
+
+      <div class="tts-input-row">
+        <input id="customTtsInput" type="text" placeholder="输入台词，自动匹配动作与口型播报..." />
+        <button id="speakCustomBtn" class="btn btn-primary btn-xs">播报</button>
+      </div>
+
+      <div class="voice-file-bar">
+        <button id="playDemoVoiceBtn" class="btn btn-secondary btn-xs" title="播放内置真人语音并驱动实时共振峰口型">🎵 示例配音</button>
+        <label class="btn btn-secondary btn-xs upload-hair-label" title="上传本地 WAV/MP3/M4A 真人配音文件自动对口型">
+          📂 上传配音驱动口型
+          <input type="file" id="voiceFileInput" accept="audio/*" hidden />
+        </label>
+      </div>
+      <audio id="voicePlayer" controls class="voice-player hidden"></audio>
+
+      <div id="storyboardList" class="storyboard-list"></div>
+    </div>
+
+    <!-- Collapsible Live2D Parameter & Expression Inspector -->
+    <div class="glass-panel inspector-panel">
+      <div class="inspector-header" id="inspectorToggle">
+        <span>🎛️ 微表情参数调试</span>
+        <span id="inspectorArrow">▸</span>
+      </div>
+      <div id="inspectorBody" class="inspector-body hidden">
+        <div class="row-between" style="margin-bottom: 8px;">
+          <label class="toggle-inline">
+            <input type="checkbox" id="manualOverrideCheck" />
+            <span>手动接管滑块</span>
+          </label>
+          <button id="resetParamsBtn" class="btn btn-ghost btn-xs">归零</button>
+        </div>
+        <div id="slidersContainer" class="sliders-scroll"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom Dock: 13 Hand-Drawn 2K HD Action Poses Bar -->
+  <footer id="bottomDock" class="glass-bar bottom-dock pose-dock"></footer>
+
+  <!-- OBS Setup Modal -->
+  <div id="obsModal" class="modal-backdrop hidden">
+    <div class="glass-panel modal-card">
+      <div class="row-between">
+        <h3 style="margin:0;font-size:16px;">📺 OBS Studio 虚拟主播采集指南</h3>
+        <button id="closeObsModalBtn" class="btn btn-ghost btn-xs">✕ 关闭</button>
+      </div>
+      <div class="modal-content">
+        <p><strong>方式一：OBS 透明通道采集（2K 超清，零毛边，自动携带当前全套衣橱穿搭）</strong></p>
+        <ol>
+          <li>在 OBS「来源」点击 <code>+</code> → 选择 <strong>浏览器 (Browser Source)</strong>，粘贴下方纯净透明直播地址：</li>
+        </ol>
+        <div class="url-copy-box">
+          <input id="obsUrlInput" type="text" readonly />
+          <button id="copyObsUrlBtn" class="btn btn-accent btn-xs">复制地址</button>
+        </div>
+        <p style="margin-top:12px;"><strong>方式二：Chrome 窗口采集 + OBS 绿幕色度键</strong></p>
+        <ol>
+          <li>在左侧面板点击 <strong>OBS 绿幕</strong>，按键盘 <code>H</code> 键进入纯净直播画面。</li>
+          <li>在 OBS 添加 <strong>窗口采集</strong> 选择此窗口，右键 → <strong>滤镜</strong> → <strong>色度键 (Chroma Key)</strong> 即可无白边抠像。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js?v=13"></script>
+</body>
+</html>
