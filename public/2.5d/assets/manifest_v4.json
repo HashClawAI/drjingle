@@ -1,0 +1,170 @@
+{
+  "poseSize": [
+    1408,
+    2048
+  ],
+  "poseXRange": [
+    -64.0,
+    640.0
+  ],
+  "headSize": [
+    1152,
+    2048
+  ],
+  "poses": [
+    {
+      "id": "idle",
+      "label": "自然待机",
+      "hasHandFg": false,
+      "pinCenter": [
+        823,
+        680
+      ]
+    },
+    {
+      "id": "adjust_glasses",
+      "label": "推眼镜",
+      "hasHandFg": true,
+      "pinCenter": [
+        828,
+        684
+      ]
+    },
+    {
+      "id": "clap",
+      "label": "鼓掌",
+      "hasHandFg": false,
+      "pinCenter": [
+        818,
+        688
+      ]
+    },
+    {
+      "id": "cheer",
+      "label": "加油",
+      "hasHandFg": false,
+      "pinCenter": [
+        826,
+        688
+      ]
+    },
+    {
+      "id": "shrug",
+      "label": "摊手",
+      "hasHandFg": false,
+      "pinCenter": [
+        828,
+        691
+      ]
+    },
+    {
+      "id": "thumbs_up",
+      "label": "点赞",
+      "hasHandFg": false,
+      "pinCenter": [
+        828,
+        688
+      ]
+    },
+    {
+      "id": "thinking",
+      "label": "思考",
+      "hasHandFg": true,
+      "pinCenter": [
+        816,
+        687
+      ]
+    },
+    {
+      "id": "present",
+      "label": "介绍",
+      "hasHandFg": false,
+      "pinCenter": [
+        825,
+        687
+      ]
+    },
+    {
+      "id": "heart",
+      "label": "比心",
+      "hasHandFg": false,
+      "pinCenter": [
+        828,
+        688
+      ]
+    },
+    {
+      "id": "wave",
+      "label": "打招呼",
+      "hasHandFg": false,
+      "pinCenter": [
+        826,
+        686
+      ]
+    },
+    {
+      "id": "arms_crossed",
+      "label": "双手交叉",
+      "hasHandFg": false,
+      "pinCenter": [
+        814,
+        686
+      ]
+    },
+    {
+      "id": "namaste",
+      "label": "双手合十",
+      "hasHandFg": false,
+      "pinCenter": [
+        825,
+        686
+      ]
+    },
+    {
+      "id": "peace",
+      "label": "比Yeah",
+      "hasHandFg": false,
+      "pinCenter": [
+        826,
+        686
+      ]
+    }
+  ],
+  "hairstyles": [
+    {
+      "id": "orig",
+      "label": "原画挑染短发",
+      "file": "hair/hair_orig.png"
+    },
+    {
+      "id": "black",
+      "label": "极客纯黑短发",
+      "file": "hair/hair_black.png"
+    },
+    {
+      "id": "brown",
+      "label": "暖棕咖啡短发",
+      "file": "hair/hair_brown.png"
+    },
+    {
+      "id": "silver",
+      "label": "科技银白短发",
+      "file": "hair/hair_silver.png"
+    },
+    {
+      "id": "slick",
+      "label": "商务微背头",
+      "file": "hair/hair_slick.png"
+    },
+    {
+      "id": "fluffy",
+      "label": "蓬松微分碎发",
+      "file": "hair/hair_fluffy.png"
+    },
+    {
+      "id": "none",
+      "label": "无发型(底模)",
+      "file": ""
+    }
+  ]
+}
