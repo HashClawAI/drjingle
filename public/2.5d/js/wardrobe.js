@@ -1,3 +1,4 @@
+import { jacketHems } from "./jacket-hems.js?v=1";
 import { paintHeadphones } from "./headphones.js?v=5";
 
 const jackets = {
@@ -98,34 +99,17 @@ export function dressWidePose(
     ctx.restore();
   }
 
-  // 2. Build anti-aliased 2K lower jacket hem mask (y in [574..642]) to cleanly separate blazer flaps from trousers!
+  // Rasterize this pose's jacket tails at the resolution of its body plate.
+  const hemStart = Math.round(550 * scale);
+  const hemRows = Math.ceil(120 * scale);
   let hemAlpha;
-  const hemStart = Math.round(574 * scale);
-  const hemRows = Math.ceil(68 * scale);
   if (outfit !== "original" || pants !== "original") {
     const mask = document.createElement("canvas");
     mask.width = c.width;
     mask.height = hemRows;
     const hem = mask.getContext("2d");
-    hem.setTransform(scale, 0, 0, scale, ox, -hemStart);
-    // Hanging sleeve tips outside the trousers (x < 168 left sleeve, x > 408 right sleeve above smartwatch)
-    hem.fillRect(90, 573, 78, 19);
-    hem.fillRect(408, 573, 76, 13);
-    hem.beginPath();
-    hem.moveTo(166, 573);
-    hem.lineTo(251, 573);
-    hem.bezierCurveTo(246, 589, 242, 610, 234, 621);
-    hem.bezierCurveTo(222, 638, 207, 628, 191, 624);
-    hem.bezierCurveTo(179, 621, 172, 616, 166, 610);
-    hem.closePath();
-    hem.moveTo(326, 573);
-    hem.lineTo(410, 573);
-    hem.lineTo(410, 612);
-    hem.bezierCurveTo(401, 617, 393, 622, 382, 626);
-    hem.bezierCurveTo(369, 631, 354, 636, 345, 624);
-    hem.bezierCurveTo(332, 611, 332, 590, 326, 573);
-    hem.closePath();
-    hem.fill();
+    hem.setTransform(c.width / 1408, 0, 0, scale / 2, 0, -hemStart);
+    hem.fill(new Path2D(jacketHems[pose?.id] ?? jacketHems.idle));
     hemAlpha = hem.getImageData(0, 0, mask.width, mask.height).data;
   }
 
@@ -151,7 +135,7 @@ export function dressWidePose(
   for (let j = 0; j < H; j++) {
     const y = j / scale;
     if (y < 140) continue;
-    if (pants === "original" && y > 642 && y < 914) continue;
+    if (pants === "original" && j >= hemStart + hemRows && y < 914) continue;
 
     for (let i = 0; i < W; i++) {
       const k = (j * W + i) * 4;
@@ -200,17 +184,11 @@ export function dressWidePose(
         if (shoeCov >= 0.99) continue;
       }
 
-      // Compute anti-aliased jacket coverage in overlap band y in [574..642]
-      const jacketCov =
-        y > 640
-          ? 0
-          : hemAlpha && j >= hemStart && j < hemStart + hemRows
-          ? (hemAlpha[((j - hemStart) * W + i) * 4 + 3] || 0) / 255
-          : y < 574
-          ? 1
-          : 0;
+      let jacketCov = j < hemStart ? 1 : 0;
+      if (hemAlpha && j >= hemStart && j < hemStart + hemRows) {
+        jacketCov = hemAlpha[((j - hemStart) * W + i) * 4 + 3] / 255;
+      }
 
-      // B. HD 10-Style Trousers Recoloring (y in [574..934], strictly inside trouser X bounds [173..403]!)
       if (
         pants !== "original" &&
         trousers[pants] &&
@@ -263,7 +241,7 @@ export function dressWidePose(
       }
 
       // C. Suit Jacket Recoloring
-      if (outfit === "original" || y > 638 || jacketCov <= 0.005) continue;
+      if (outfit === "original" || jacketCov <= 0.005) continue;
       // Protect hanging headphone earcups
       const ear = ((Math.abs(x - 288) - 40) / 23) ** 2 + ((y - 297) / 36) ** 2;
       if (ear < 1) continue;

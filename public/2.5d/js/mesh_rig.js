@@ -8,7 +8,7 @@
  *   7) 10 Footwear Styles (`shoes`)
  * - 13 Full-Body Uncut Action Poses + Foreground Hand Overlays (`推眼镜`, `思考`) + 26-Param 3D Head & Spine Rig.
  */
-import { dressWidePose } from "./wardrobe.js?v=10";
+import { dressWidePose } from "./wardrobe.js?v=14";
 import { framesTexture } from "./catalog.js?v=10";
 
 class SpringDamper {
