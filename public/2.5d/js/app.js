@@ -1,4 +1,4 @@
-import { Live2DMeshStage, SHIRT_PRESETS } from "./mesh_rig.js?v=13";
+import { Live2DMeshStage, SHIRT_PRESETS } from "./mesh_rig.js?v=14";
 import { catalog } from "./catalog.js?v=10";
 import {
   WebcamFaceTracker,
