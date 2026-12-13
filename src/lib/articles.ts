@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Locale } from '@/lib/i18n';
+import { topicOf } from './topics';
 
 export type ArticleEntry = CollectionEntry<'articles'>;
 
@@ -29,7 +30,7 @@ export function articleHref(slug: string, locale: Locale): string {
 }
 
 export function categoryHref(slug: string, locale: Locale): string {
-  const base = `/category/${slug}`;
+  const base = `/category/${slug}/`;
   return locale === 'zh' ? `/zh${base}` : base;
 }
 
@@ -57,7 +58,11 @@ export function articleImageAlt(entry: ArticleEntry): string {
 
 export function relatedArticles(entry: ArticleEntry, all: ArticleEntry[]): ArticleEntry[] {
   const tags = new Set((entry.data.tags ?? []).map((tag) => tag.toLowerCase()));
-  const score = (a: ArticleEntry) => (a.data.tags ?? []).filter((tag) => tags.has(tag.toLowerCase())).length;
+  const topic = topicOf(entry);
+  const score = (a: ArticleEntry) =>
+    (a.data.tags ?? []).filter((tag) => tags.has(tag.toLowerCase())).length * 2
+    + (entry.data.series && entry.data.series === a.data.series ? 3 : 0)
+    + Number(topic.id !== 'markets' && topicOf(a) === topic);
   return all.filter((a) => articleSlug(a) !== articleSlug(entry))
     .filter((a) => score(a) > 0 || a.data.category === entry.data.category)
     .sort((a, b) => score(b) - score(a) || b.data.pubDate.valueOf() - a.data.pubDate.valueOf())

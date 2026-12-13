@@ -34,6 +34,8 @@ if (pageNum > pageData.totalPages) {
 }
 
 const tr = t(locale);
+const other = await loadCategoryArticles(cat, locale === 'en' ? 'zh' : 'en', pageNum);
+const alternatePath = pageNum <= other.pageData.totalPages ? categoryPageHref(cat, pageNum, locale === 'en' ? 'zh' : 'en') : null;
 const navCurrent: NavKey = cat;
 
 const pageTitle = `${tr.nav[cat]} · ${tr.category.paginationStatus(pageData.currentPage, pageData.totalPages)}`;
@@ -45,7 +47,7 @@ const pageDesc =
       : tr.category.eventsDesc;
 ---
 
-<BaseLayout locale={locale} title={pageTitle} description={pageDesc} navCurrent={navCurrent}>
+<BaseLayout locale={locale} title={pageTitle} description={`${pageTitle} — ${pageDesc}`} navCurrent={navCurrent} alternatePath={alternatePath}>
   <CategoryPage
     locale={locale}
     slug={cat}

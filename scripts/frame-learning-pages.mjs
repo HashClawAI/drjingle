@@ -16,7 +16,8 @@ for (const english of [false,true]) {
   for (const [resource,page] of [['transformer-3d','index.html'],['transformer-3d','basic.html'],['transformer-notes','index.html']]) {
     const base='/labs/'+resource+'/';
     const alternate=base+(english?'':'en/')+(page==='index.html'?'':page);
-    const localized=header.replace(/<a\b[^>]*class="dj-locale-switch"[^>]*>/,tag=>tag.replace(/href="[^"]*"/,'href="'+alternate+'"')).replace(/dj-nav-item is-active/g,'dj-nav-item');
+    const localized=header.replace(/<a\b[^>]*\bdata-language-switch\b[^>]*>/,tag=>tag.replace(/href="[^"]*"/,'href="'+alternate+'"')).replace(/dj-nav-item is-active/g,'dj-nav-item');
+    assert.ok(localized.includes('href="'+alternate+'"') && localized.includes('href="/2.5d/"'));
     const file='dist'+base+(english?'en/':'')+page;
     let html=readFileSync(file,'utf8');
     const notes=resource==='transformer-notes';

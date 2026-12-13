@@ -10,6 +10,8 @@ interface Props {
   description: string;
   navCurrent?: NavKey;
   pageType?: 'website' | 'article';
+  noindex?: boolean;
+  articleJson?: string;
   image?: string;
   imageAlt?: string;
   publishedTime?: string;
@@ -25,6 +27,8 @@ const {
   description,
   navCurrent = 'home',
   pageType = 'website',
+  noindex = false,
+  articleJson,
   image = '/themes/drjingle-mirror/avatar-real-crop.jpg',
   imageAlt = 'Dr.Jingle · Michael Cheung',
   publishedTime,
@@ -80,7 +84,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [...baseGraph, ...e
     <meta name="description" content={description} />
     <meta name="keywords" content={tr.siteKeywords} />
     <meta name="author" content="Michael Cheung (Dr.Jingle)" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <link rel="canonical" href={canonicalUrl} />
     {alternateUrl && <link rel="alternate" hreflang={locale === 'en' ? 'zh-Hans' : 'en'} href={alternateUrl} />}
     <link rel="alternate" hreflang={locale === 'en' ? 'en' : 'zh-Hans'} href={canonicalUrl} />
@@ -104,13 +108,15 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [...baseGraph, ...e
     {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
     {pageType === 'article' && <meta property="article:author" content="Michael Cheung" />}
     {tags.map((tag) => <meta property="article:tag" content={tag} />)}
-    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs index" />
+    {articleJson && <link rel="alternate" type="application/json" href={articleJson} title={title} />}
+    <link rel="index" type="application/json" href="/articles.json" title="Dr.Jingle article index" />
+    <link rel="help" type="text/plain" href="/llms.txt" title="Dr.Jingle discovery guide" />
     <link rel="alternate" type="application/rss+xml" href={locale === 'zh' ? '/zh/rss.xml' : '/rss.xml'} title={`Dr.Jingle ${locale === 'zh' ? '中文' : 'English'} RSS`} />
     <link rel="alternate" type="application/feed+json" href={locale === 'zh' ? '/zh/feed.json' : '/feed.json'} title={`Dr.Jingle ${locale === 'zh' ? '中文' : 'English'} JSON Feed`} />
     <link rel="icon" href="/themes/drjingle-mirror/drjingle-logo-icon.png?v=6" type="image/png" />
     <link rel="stylesheet" href="/themes/drjingle-mirror/theme.css?v=44" />
     <title>{siteTitle}</title>
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   </head>
   <body class="dj-body">
     <div class="dj-cosmos-bg" aria-hidden="true">

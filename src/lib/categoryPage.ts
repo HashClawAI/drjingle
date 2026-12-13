@@ -6,7 +6,7 @@ export type CategorySlug = 'insights' | 'research' | 'events' | 'ecosystem';
 
 export function categoryPageHref(slug: CategorySlug, page: number, locale: Locale): string {
   const base =
-    page <= 1 ? `/category/${slug}` : `/category/${slug}/page/${page}`;
+    page <= 1 ? `/category/${slug}/` : `/category/${slug}/page/${page}/`;
   return locale === 'zh' ? `/zh${base}` : base;
 }
 

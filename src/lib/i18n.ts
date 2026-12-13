@@ -195,9 +195,8 @@ export function t(locale: Locale) {
 }
 
 export function localePath(locale: Locale, path: string) {
-  const p = path.startsWith('/') ? path : `/${path}`;
-  if (locale === 'en') return p === '/' ? '/' : p;
-  return p === '/' ? '/zh/' : `/zh${p}`;
+  const route = path.replace(/^\/+|\/+$/g, '');
+  return (locale === 'zh' ? '/zh/' : '/') + (route ? route + '/' : '');
 }
 
 export function localeSwitchPath(locale: Locale, pathname: string): string {

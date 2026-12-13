@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { articleHref, articleSlug, getPublishedArticles } from '@/lib/articles';
+import { topics, topicOf } from '@/lib/topics';
+import type { Locale } from '@/lib/i18n';
+
+const { locale } = Astro.props as { locale: Locale };
+const zh = locale === 'zh';
+const title = zh ? '文章目录' : 'Article archive';
+const description = zh
+  ? '按主题读金狗博士的文章，从 AI 智能体如何花钱，到稳定币怎样流通，再到比特币与数字黄金的争论。每组新文章在前。'
+  : 'Explore Michael Cheung’s writing on AI agents, language models, Bitcoin, stablecoins and tokenized assets. Newest first within each topic.';
+const articles = await getPublishedArticles(locale);
+const groups = topics.map(topic => ({
+  ...topic, entries: articles.filter(a => topicOf(a) === topic),
+})).filter(group => group.entries.length);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const schema = {
+  '@type': 'CollectionPage', url, name: title, description, inLanguage: zh ? 'zh-Hans' : 'en',
+  isPartOf: { '@id': new URL('/#website', url).href },
+  mainEntity: groups.map(group => ({
+    '@type': 'ItemList', name: group[locale], url: url + '#' + group.id,
+    itemListElement: group.entries.map((a, i) => ({
+      '@type': 'ListItem', position: i + 1, name: a.data.title,
+      url: new URL(articleHref(articleSlug(a), locale), url).href,
+    })),
+  })),
+};
+---
+<BaseLayout locale={locale} title={title} description={description} structuredData={schema}>
+  <div class="dj-shell dj-article-shell">
+    <header class="dj-page-head">
+      <p class="dj-section-eyebrow">Dr.Jingle · {articles.length} {zh ? '篇文章' : 'articles'}</p>
+      <h1 class="dj-page-title">{title}</h1>
+      <p class="dj-page-desc">{description}</p>
+      <nav aria-label={zh ? '主题' : 'Topics'}>
+        {groups.map(g => <a href={'#' + g.id}>{g[locale]} <small>{g.entries.length}</small></a>)}
+      </nav>
+    </header>
+    {groups.map(group => (
+      <section id={group.id} class="dj-related">
+        <h2 class="dj-section-title">{group[locale]}</h2>
+        <div class="dj-related-list">
+          {group.entries.map(a => (
+            <a class="dj-related-link" href={articleHref(articleSlug(a), locale)}>
+              <time datetime={a.data.pubDate.toISOString()}>{a.data.pubDate.toISOString().slice(0, 10)}</time>
+              <span class="dj-related-title">{a.data.title}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+<style>
+  nav { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; margin-top: 1.25rem; color: var(--dj-cyan); font-size: .94rem; }
+  small { color: var(--dj-text-muted); }
+  section { scroll-margin-top: 7rem; }
+  h2 { margin-bottom: 1rem; }
+  .dj-related-link { grid-template-columns: 6rem minmax(0,1fr); }
+  .dj-related-link time { display: block; }
+  @media (max-width: 600px) {
+    .dj-related-link { grid-template-columns: 1fr; gap: .3rem; }
+  }
+</style>

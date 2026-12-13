@@ -12,6 +12,24 @@ const index = JSON.parse(read('articles.json'));
 const sitemap = read('sitemap-0.xml');
 const llms = read('llms.txt');
 const full = read('llms-full.txt');
+const listed = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => decodeURI(m[1])));
+for (const url of listed) {
+  const html = readFileSync(localFile(url), 'utf8');
+  const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
+  assert.equal(decodeURI(canonical), url, 'Sitemap URL must be canonical: ' + url);
+  assert.ok(!html.includes('name="robots" content="noindex'), 'Noindex in sitemap: ' + url);
+}
+const archives = new Map();
+for (const [language, prefix] of [['en', ''], ['zh-Hans', 'zh/']]) {
+  const path = '/' + prefix + 'archive/';
+  assert.ok(listed.has(index.site + path) && read(prefix + 'index.html').includes('href="' + path + '"'));
+  const archive = read(prefix + 'archive/index.html');
+  const links = [...archive.matchAll(/<a\b[^>]*href="([^"]*\/article\/[^"]+)"/g)].map(m => new URL(m[1], index.site).href);
+  const expected = index.articles.filter(a => a.language === language).map(a => a.url);
+  assert.deepEqual(links.sort(), expected.sort(), 'Archive must link to every published edition exactly once');
+  archives.set(language, archive);
+}
+let sectionCount = 0;
 assert.equal(new Set(index.articles.map((a) => a.url)).size, index.articles.length);
 for (const article of index.articles) {
   assert.ok(existsSync(localFile(article.url)), `Missing article: ${article.url}`);
@@ -22,6 +40,24 @@ for (const article of index.articles) {
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const posting = graph.find((node) => node['@type'] === 'BlogPosting');
   assert.equal(posting.dateModified, article.modified);
+  assert.equal(posting.url, article.url);
+  assert.equal(posting.inLanguage, article.language);
+  assert.equal(posting.about.name, article.topic);
+  assert.ok(archives.get(article.language).includes('id="' + article.topicId + '"'));
+  assert.ok(html.includes('type="application/json" href="' + article.fullTextUrl + '"'));
+  const text = JSON.parse(readFileSync(localFile(article.fullTextUrl), 'utf8'));
+  const { body, author, sections, format, ...metadata } = text;
+  assert.deepEqual(metadata, article);
+  assert.deepEqual(author, index.author);
+  assert.ok(body.trim() && full.includes(body) && format === 'text/markdown');
+  const other = index.articles.find(a => a.slug === article.slug && a.language !== article.language);
+  assert.equal(article.translationUrl, other?.url ?? null);
+  for (const section of sections) {
+    const anchor = new URL(section.url);
+    assert.equal(section.url.split('#')[0], article.url);
+    assert.ok(html.includes('id="' + decodeURIComponent(anchor.hash.slice(1)) + '"'), 'Missing section: ' + section.url);
+    sectionCount++;
+  }
   const sitemapEntry = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].find((m) => decodeURI(m[1]).includes(`<loc>${decodeURI(article.url)}</loc>`));
   assert.ok(sitemapEntry, `Not in sitemap: ${article.url}`);
   assert.ok(sitemapEntry[1].includes(`<lastmod>${article.modified}</lastmod>`));
@@ -49,4 +85,4 @@ for (const prefix of ['', 'zh/']) {
   assert.ok(html.includes('2026-09-12'));
   assert.ok(html.includes('liang-wenfeng-meeting-essentials/cover.png'));
 }
-console.log(`SEO checks passed: ${index.articles.length} articles, canonical URLs, reciprocal hreflang, images, dates, discovery indexes, feeds, author pages and series.`);
+console.log(`SEO checks passed: ${listed.size} canonical pages, ${index.articles.length} articles and JSON exports, ${sectionCount} section links, archives, hreflang, images, dates, feeds, author pages and series.`);

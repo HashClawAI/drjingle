@@ -102,6 +102,7 @@ const seriesEntries = Object.entries(seriesData);
         <div class="dj-latest-more">
           <a href={localePath(locale, '/category/insights')}>{tr.home.insightsMore}</a>
           <span> · </span><a href={localePath(locale, '/category/research')}>{tr.home.researchMore}</a>
+          <span> · </span><a href={localePath(locale, '/archive/')}>{locale === 'zh' ? '按主题浏览 →' : 'Browse by topic →'}</a>
         </div>
       </section>
     )}

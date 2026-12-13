@@ -45,9 +45,21 @@ export default defineConfig({
   base,
   markdown: { remarkPlugins: [articleHeadings] },
   integrations: [sitemap({
+    // Static tools under public/ are not Astro routes.
+    customPages: [
+      '/2.5d/',
+      ...['', 'en/'].flatMap(lang => [
+        `/labs/transformer-3d/${lang}`, `/labs/transformer-3d/${lang}basic.html`,
+        `/labs/transformer-notes/${lang}`,
+      ]),
+    ].map(p => new URL(p, site).href),
     serialize(item) {
       // Use the rendered article's editorial date, never the deployment date.
       const pathname = decodeURIComponent(new URL(item.url).pathname);
+      if (pathname.includes('/category/')) {
+        const html = readFileSync(path.join(__dirname, 'dist', pathname, 'index.html'), 'utf8');
+        if (html.includes('name="robots" content="noindex')) return undefined;
+      }
       if (pathname.includes('/article/')) {
         const html = readFileSync(path.join(__dirname, 'dist', pathname, 'index.html'), 'utf8');
         const modified = html.match(/"dateModified":"([^"]+)"/);

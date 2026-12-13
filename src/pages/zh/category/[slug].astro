@@ -37,7 +37,7 @@ const pageDesc =
         : tr.category.ecosystemDesc;
 ---
 
-<BaseLayout locale={locale} title={pageTitle} description={pageDesc} navCurrent={navCurrent}>
+<BaseLayout locale={locale} title={pageTitle} description={pageDesc} navCurrent={navCurrent} noindex={cat !== 'ecosystem' && !items.length}>
   <CategoryPage
     locale={locale}
     slug={cat}

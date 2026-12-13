@@ -1,6 +1,9 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { fullTextUrl } from '@/lib/discovery';
+import { categoryLabel } from '@/lib/categoryLabel';
+import { topicOf } from '@/lib/topics';
 import ArticlePage from '@/components/mirror/ArticlePage.astro';
 import type { Locale } from '@/lib/i18n';
 import { getPublishedArticles, articleImage, articleImageAlt, articleSlug, relatedArticles } from '@/lib/articles';
@@ -34,6 +37,10 @@ const articleSchema = [
     dateModified: (entry.data.updatedDate ?? entry.data.pubDate).toISOString(),
     inLanguage: 'zh-Hans',
     mainEntityOfPage: canonicalUrl,
+    url: canonicalUrl,
+    isPartOf: { '@id': new URL('/#website', siteOrigin).href },
+    articleSection: categoryLabel(entry.data.category, locale),
+    about: { '@type': 'Thing', name: topicOf(entry)[locale] },
     image: new URL(image ?? '/themes/drjingle-mirror/avatar-real-crop.jpg', siteOrigin).href,
     author: { '@id': `${siteOrigin}#person` },
     publisher: { '@id': `${siteOrigin}#person` },
@@ -43,7 +50,7 @@ const articleSchema = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: '首页', item: new URL('/zh/', siteOrigin).href },
-      { '@type': 'ListItem', position: 2, name: entry.data.category, item: new URL(`/zh/category/${entry.data.category}`, siteOrigin).href },
+      { '@type': 'ListItem', position: 2, name: categoryLabel(entry.data.category, locale), item: new URL(`/zh/category/${entry.data.category}/`, siteOrigin).href },
       { '@type': 'ListItem', position: 3, name: entry.data.title, item: canonicalUrl },
     ],
   },
@@ -56,6 +63,7 @@ const articleSchema = [
   description={entry.data.description ?? entry.data.title}
   navCurrent={navCurrent}
   pageType="article"
+  articleJson={fullTextUrl(slug, locale)}
   image={image}
   imageAlt={articleImageAlt(entry)}
   publishedTime={entry.data.pubDate.toISOString()}
