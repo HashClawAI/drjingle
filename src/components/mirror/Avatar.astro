@@ -35,6 +35,10 @@ const w = size === 'brand' ? 36 : size === 'author' ? 88 : size === 'feed' ? 40 
     max-width: 100%;
     aspect-ratio: 9 / 16;
   }
+  /* Allow room for outstretched hands without changing the figure's height. */
+  #home-avatar:is([data-pose="present"], [data-pose="shrug"], [data-pose="wave"]) {
+    aspect-ratio: 11 / 16;
+  }
   #home-avatar[data-fallback] {
     background: url('/2.5d/assets/home/portrait.webp?v=2') center / contain no-repeat;
   }

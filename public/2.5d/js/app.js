@@ -1,5 +1,5 @@
-import { HOME_KEY, homeLook } from "./home-look.js?v=2";
-import { Live2DMeshStage, SHIRT_PRESETS } from "./mesh_rig.js?v=16";
+import { HOME_KEY, homeLook } from "./home-look.js?v=18";
+import { Live2DMeshStage, SHIRT_PRESETS } from "./mesh_rig.js?v=18";
 import { catalog } from "./catalog.js?v=10";
 import {
   WebcamFaceTracker,
@@ -140,15 +140,23 @@ async function initApp() {
     });
   }
 
+  // Manual choices update the homepage draft. Storyboard and audio cues only
+  // change the live stage through selectPoseUI, never the saved choice.
+  const homePose = document.getElementById("homePose");
+  const homeStatus = document.getElementById("homeStatus");
+  function previewHomePose(id) {
+    if (director.active) stopStoryboardUI();
+    homePose.value = id;
+    selectPoseUI(id);
+    homeStatus.textContent = `正在预览「${stage.poses[id].label}」。点击应用后，动作和穿搭会一起保存到本浏览器。`;
+  }
   stage.poseOrder.forEach((pDef) => {
     const btn = document.createElement("button");
     btn.className = `expr-btn ${pDef.id === "idle" ? "active" : ""}`;
     btn.dataset.pose = pDef.id;
     btn.innerHTML = `${POSE_ICONS[pDef.id] || "✨"} ${pDef.label}`;
-    btn.addEventListener("click", () => {
-      if (director.active) stopStoryboardUI();
-      selectPoseUI(pDef.id);
-    });
+    homePose.add(new Option(btn.textContent, pDef.id));
+    btn.addEventListener("click", () => previewHomePose(pDef.id));
     bottomDock.appendChild(btn);
   });
 
@@ -309,30 +317,39 @@ async function initApp() {
   pinSelect.addEventListener("change", (e) => applyWardrobeState({ pin: e.target.value }));
   shoesSelect.addEventListener("change", (e) => applyWardrobeState({ shoes: e.target.value }));
 
+  let savedPose;
+  try { savedPose = JSON.parse(localStorage.getItem(HOME_KEY))?.pose; } catch { /* storage unavailable */ }
+  homePose.value = stage.poseOrder.some(p => p.id === savedPose) ? savedPose : "idle";
+  if (urlParams.get("obs") !== "1") selectPoseUI(homePose.value);
+  homePose.addEventListener("change", () => previewHomePose(homePose.value));
+  homePose.disabled = false;
+
   function saveHomeLook(download) {
-    const status = document.getElementById("homeStatus");
     if (wardrobeState.hair === "custom") {
-      status.textContent = "请先选择内置发型。首页不读取本地上传的 PNG。";
+      homeStatus.textContent = "请先选择内置发型。首页不读取本地上传的 PNG。";
       return;
     }
-    const json = JSON.stringify(homeLook(wardrobeState), null, 2);
+    const json = JSON.stringify(homeLook({ ...wardrobeState, pose: homePose.value }), null, 2);
     if (download) {
       const link = document.createElement("a");
       link.download = "home-look.json";
       link.href = "data:application/json;charset=utf-8," + encodeURIComponent(json);
       link.click();
-      status.textContent = "替换站点的 src/data/home-look.json 并重新发布，即可更新全站默认穿搭。";
+      homeStatus.textContent = "已导出动作和穿搭。替换 src/data/home-look.json 并重新发布，即可更新全站默认设置。";
       return;
     }
     try {
       localStorage.setItem(HOME_KEY, json);
-      status.textContent = "已保存。打开或刷新中英文首页即可查看。";
+      homeStatus.textContent = `已保存「${stage.poses[homePose.value].label}」和穿搭。打开或刷新中英文首页即可查看。`;
     } catch {
-      status.textContent = "无法保存，请允许本站使用浏览器存储。";
+      homeStatus.textContent = "无法保存，请允许本站使用浏览器存储。";
     }
   }
-  document.getElementById("applyHome").addEventListener("click", () => saveHomeLook(false));
-  document.getElementById("exportHome").addEventListener("click", () => saveHomeLook(true));
+  const applyHome = document.getElementById("applyHome");
+  const exportHome = document.getElementById("exportHome");
+  applyHome.addEventListener("click", () => saveHomeLook(false));
+  exportHome.addEventListener("click", () => saveHomeLook(true));
+  applyHome.disabled = exportHome.disabled = false;
 
   document.getElementById("resetWardrobeBtn").addEventListener("click", () => {
     applyWardrobeState({ ...DEFAULT_FULL_WARDROBE });

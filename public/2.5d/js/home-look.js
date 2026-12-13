@@ -4,6 +4,7 @@ export const HOME_KEY = "drjingle_home_look_v1";
 
 export function homeLook(saved) {
   const look = {
+    pose: typeof saved?.pose === "string" ? saved.pose : "idle",
     hair: saved?.hair ?? "orig",
     shirt: saved?.shirt ?? "white_tee",
     shirtHex: saved?.shirtHex ?? "",

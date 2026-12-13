@@ -542,7 +542,13 @@ export class Live2DMeshStage {
     }
 
     if (home) {
-      manifest.poses = manifest.poses.filter(p => p.id === "idle");
+      // Resolve against the manifest before constructing any asset paths.
+      const pose = manifest.poses.find(p => p.id === home.pose)
+        ?? manifest.poses.find(p => p.id === "idle");
+      manifest.poses = [pose];
+      // Render this single pose at full opacity, even for a reduced-motion first frame.
+      this.curPoseId = this.prevPoseId = pose.id;
+      this.poseBlend = 1;
       const hair = manifest.hairstyles.find(h => h.id === home.hair)
         ?? manifest.hairstyles.find(h => h.id === "orig");
       manifest.hairstyles = [hair];
@@ -554,7 +560,7 @@ export class Live2DMeshStage {
         const img = new Image();
         img.onload = () => resolve(img);
         img.onerror = () => reject(new Error(`Failed to load ${relPath}`));
-        if (home && (relPath === "head_bald.png" || relPath === "poses/pose_idle.png" || relPath.startsWith("hair/"))) {
+        if (home && (relPath === "head_bald.png" || relPath.startsWith("poses/pose_") || relPath.startsWith("hair/"))) {
           relPath = "home/" + relPath.replace(".png", ".webp");
         }
         img.src = `${basePath}/${relPath}${cacheTag}`;
@@ -573,7 +579,7 @@ export class Live2DMeshStage {
       cantonImg,
     ] = await Promise.all([
       loadImg("neck.png"),
-      home?.pin === "original" ? null : loadImg(home ? "home/poses/lapel_idle.png" : "poses/lapel_repairs.png"),
+      home?.pin === "original" ? null : loadImg(home ? `home/poses/lapel_${this.curPoseId}.png` : "poses/lapel_repairs.png"),
       loadImg("head_bald.png"),
       loadImg("iris_l.png"),
       loadImg("iris_r.png"),
