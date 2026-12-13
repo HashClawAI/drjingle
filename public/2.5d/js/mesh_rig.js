@@ -2,12 +2,14 @@
  * v5 HD Studio WebGL2 Live2D Engine:
  * - Full 2K (1408x2048 wide pose & 1152x2048 facial/hair) Anisotropic-Upscaled + SDF-Smoothed Cel Assets = ZERO毛边!
  * - Premultiplied-alpha texture pipeline (`UNPACK_PREMULTIPLY_ALPHA_WEBGL = true`) + 8px RGB edge-padded assets = ZERO halo!
- * - Layered wardrobe with pose-specific clothing and independent face accessories.
+ * - Complete 7-Category Character Wardrobe:
+ *   1) 10 Suit Jackets (`outfit`)  2) 8+ Custom Inner T-Shirts/Dress Shirts (`shirt`)  3) 7+ Custom PNG Hairstyles (`hair`)
+ *   4) 11 Glasses (`glasses`)      5) 10 Hanging Headphones (`headphones`)             6) 11 Lapel Pins incl. Canton & BTC (`pin`)
+ *   7) 10 Footwear Styles (`shoes`)
  * - 13 Full-Body Uncut Action Poses + Foreground Hand Overlays (`推眼镜`, `思考`) + 26-Param 3D Head & Spine Rig.
  */
-import { foldedHood, hoodieFront, faceMask, maskTints } from "./streetwear.js?v=1";
-import { dressWidePose } from "./wardrobe.js?v=17";
-import { framesTexture } from "./catalog.js?v=17";
+import { dressWidePose } from "./wardrobe.js?v=14";
+import { framesTexture } from "./catalog.js?v=10";
 
 class SpringDamper {
   constructor(stiffness = 140, damping = 22, mass = 1) {
@@ -38,12 +40,6 @@ export const SHIRT_PRESETS = {
   cyan_tee:   { label: "青蓝极客 T恤",    color: [0.16, 0.62, 0.76], mode: 1, collar: false, tie: false },
   grey_tee:   { label: "莫兰迪暖灰 T恤",  color: [0.58, 0.58, 0.61], mode: 1, collar: false, tie: false },
   wine_tee:   { label: "复古酒红 T恤",    color: [0.56, 0.15, 0.22], mode: 1, collar: false, tie: false },
-  sage_tee: { label: "鼠尾草绿 T恤", color: [0.52, 0.72, 0.61], mode: 1 },
-  peach_tee: { label: "蜜桃橙 T恤", color: [1, 0.61, 0.45], mode: 1 },
-  hoodie_ink: { label: "Hoodie · 墨黑", color: [0.19, 0.21, 0.27], mode: 1, hood: true },
-  hoodie_oat: { label: "Hoodie · 燕麦", color: [0.94, 0.86, 0.72], mode: 1, hood: true },
-  hoodie_pine: { label: "Hoodie · 松绿", color: [0.15, 0.51, 0.43], mode: 1, hood: true },
-  hoodie_iris: { label: "Hoodie · 鸢尾紫", color: [0.58, 0.48, 0.87], mode: 1, hood: true },
   blue_shirt: { label: "商务浅蓝衬衣",    color: [0.68, 0.84, 0.98], mode: 1, collar: true,  tie: false },
   white_tie:  { label: "白衬衣 + 领带",   color: [0.97, 0.98, 1.00], mode: 1, collar: true,  tie: true  },
 };
@@ -96,7 +92,7 @@ export class Live2DMeshStage {
     this.shirtStyleId = "white_tee";
     this.customShirtColor = null; // [r, g, b] in 0..1
 
-    // Body and face accessories
+    // Full 6-part Body/Face Wardrobe + Shirt + Hair = 8-Category Complete Wardrobe!
     this.wardrobe = {
       outfit: "original",
       pants: "original",
@@ -104,7 +100,6 @@ export class Live2DMeshStage {
       pin: "original",
       headphones: "original",
       glasses: "original",
-      mask: "original",
     };
     this.wardrobeRev = 0;
     this.glassesCache = {};
@@ -257,8 +252,6 @@ export class Live2DMeshStage {
 
   setShirtStyle(styleId) {
     if (SHIRT_PRESETS[styleId]) {
-      const hoodChanged = !!SHIRT_PRESETS[this.shirtStyleId]?.hood !== !!SHIRT_PRESETS[styleId].hood;
-      if (hoodChanged && this.wardrobe.outfit === "forest") this.wardrobeRev++;
       this.shirtStyleId = styleId;
       this.customShirtColor = null;
     }
@@ -276,9 +269,6 @@ export class Live2DMeshStage {
 
   setWardrobe(partial = {}) {
     let bodyChanged = false;
-    if (partial.mask !== undefined) {
-      this.wardrobe.mask = Object.hasOwn(maskTints, partial.mask) ? partial.mask : "original";
-    }
     let glassesChanged = false;
     for (const key of ["outfit", "pants", "shoes", "pin", "headphones"]) {
       if (partial[key] !== undefined && partial[key] !== this.wardrobe[key]) {
@@ -336,7 +326,7 @@ export class Live2DMeshStage {
     const dressedCanvas = dressWidePose(
       poseObj.rawBodyImg,
       poseObj.rawShirtMaskImg,
-      { ...this.wardrobe, hood: SHIRT_PRESETS[this.shirtStyleId]?.hood },
+      this.wardrobe,
       this.cantonImg,
       this.poseXMin,
       this.lapelRepairs,
@@ -614,9 +604,6 @@ export class Live2DMeshStage {
     this.texMouth = this._createDynamicTexture(this.mouthCanvas.width, this.mouthCanvas.height);
     this.texShadow = this._createNeckShadowTexture();
     this.texBlush = this._createCheekBlushTexture();
-    this.texFaceMask = this._createTextureFromImage(faceMask());
-    this.texHood = this._createTextureFromImage(foldedHood());
-    this.texDrawstrings = this._createTextureFromImage(hoodieFront());
     this.texCollarOnly = this._createDressShirtOverlayTexture(false);
     this.texCollarTie = this._createDressShirtOverlayTexture(true);
 
@@ -672,8 +659,6 @@ export class Live2DMeshStage {
     this.meshBlush = this._buildRectGridMesh(224, 178, 352, 214, 8, 6, true);
     this.meshBrowL = this._buildRectGridMesh(232, 136, 282, 156, 4, 4, false);
     this.meshBrowR = this._buildRectGridMesh(294, 136, 344, 156, 4, 4, false);
-    this.meshMask = this._buildRectGridMesh(196, 154, 380, 282, 5, 5, true);
-    this.meshHood = this._buildRectGridMesh(170, 208, 406, 340, 8, 6, true);
     this.meshGlasses = this._buildRectGridMesh(212, 150, 364, 192, 6, 6, false);
     this.meshHandFg = this._buildWidePoseGridMesh(135, 140, 343, 351, 6, 6);
 
@@ -1682,8 +1667,8 @@ export class Live2DMeshStage {
     const recolorMix = this.customShirtColor ? 1.0 : preset.mode;
     // Forest suit comes with its own silk tie baked behind crossing hands; avoid double-tie overlap
     const hasForestTie = this.wardrobe.outfit === "forest";
-    const overlayOp = preset.collar || preset.hood ? 1.0 : 0.0;
-    const overlayTex = preset.hood ? this.texDrawstrings : preset.tie && !hasForestTie ? this.texCollarTie : this.texCollarOnly;
+    const overlayOp = preset.collar ? 1.0 : 0.0;
+    const overlayTex = preset.tie && !hasForestTie ? this.texCollarTie : this.texCollarOnly;
 
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(this.progPose);
@@ -1818,12 +1803,6 @@ export class Live2DMeshStage {
     else gl.clearColor(0.0, 0.0, 0.0, 0.0);
     gl.clear(gl.COLOR_BUFFER_BIT);
 
-    const shirt = SHIRT_PRESETS[this.shirtStyleId];
-    if (shirt?.hood) {
-      this._updateMeshVertices(this.meshHood, (x, y) => this.deformTorsoPoint(x, y, true));
-      this._drawMesh(this.meshHood, this.texHood, 1, this.customShirtColor || shirt.color);
-    }
-
     // 1. Elastic Neck + Chin Shadow (behind T-shirt collar & headphones!)
     this._drawMesh(this.meshNeck, this.texNeck, 1.0);
     this._drawMesh(this.meshShadow, this.texShadow, 0.85);
@@ -1857,16 +1836,6 @@ export class Live2DMeshStage {
     // 7. 3-Segment Articulated Eyebrows
     this._drawMesh(this.meshBrowL, this.texBrowL, 1.0);
     this._drawMesh(this.meshBrowR, this.texBrowR, 1.0);
-
-    const maskTint = maskTints[this.wardrobe.mask];
-    if (maskTint) {
-      this._updateMeshVertices(this.meshMask, (x, y) => {
-        // Follow the jaw while keeping the fabric continuous over the lip split.
-        const jawWeight = Math.max(0, Math.min(1, (y - 213) / 50));
-        return this.deformHeadPoint(x, y + 5 * jawWeight * p.mouthOpenY, 0, 0.08, true);
-      });
-      this._drawMesh(this.meshMask, this.texFaceMask, 1, maskTint);
-    }
 
     // 8. Independent Swappable Hairstyle Layer!
     if (activeHairTex) {

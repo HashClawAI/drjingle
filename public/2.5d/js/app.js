@@ -1,6 +1,6 @@
 import { HOME_KEY, homeLook } from "./home-look.js?v=18";
 import { Live2DMeshStage, SHIRT_PRESETS } from "./mesh_rig.js?v=18";
-import { catalog } from "./catalog.js?v=17";
+import { catalog } from "./catalog.js?v=10";
 import {
   WebcamFaceTracker,
   MicLipSyncDriver,
@@ -74,7 +74,6 @@ const DEFAULT_FULL_WARDROBE = {
   shirtHex: "",
   hair: "orig",
   glasses: "original",
-  mask: "original",
   headphones: "original",
   pin: "original",
   shoes: "original",
@@ -100,9 +99,9 @@ async function initApp() {
   window.__vtuber = { stage, webcam, mic, voiceFileLip, director, idle };
 
   try {
-    statusText.textContent = "正在加载 13 套 2K 超清原画分层部件、9 类角色衣橱与全器官面捕引擎...";
+    statusText.textContent = "正在加载 13 套 2K 超清原画分层部件、8大类角色衣橱(含10款裤装)与全器官面捕引擎...";
     await stage.loadAssets("./assets");
-    statusText.textContent = "就绪 · 13 套 2K 超清原画分层、9 类角色衣橱与全器官微表情面捕已就绪";
+    statusText.textContent = "就绪 · 13 套 2K 超清原画分层、8大类角色衣橱（含10款高清裤装）与全器官微表情面捕已就绪";
   } catch (err) {
     statusText.textContent = `资源加载失败: ${err.message}`;
     console.error(err);
@@ -171,7 +170,6 @@ async function initApp() {
   const shirtSwatches = document.getElementById("shirtSwatches");
   const hairSelect = document.getElementById("hairSelect");
   const glassesSelect = document.getElementById("glassesSelect");
-  const maskSelect = document.getElementById("maskSelect");
   const headphonesSelect = document.getElementById("headphonesSelect");
   const pinSelect = document.getElementById("pinSelect");
   const shoesSelect = document.getElementById("shoesSelect");
@@ -189,7 +187,6 @@ async function initApp() {
   populateSelect(outfitSelect, catalog.outfit);
   populateSelect(pantsSelect, catalog.pants);
   populateSelect(glassesSelect, catalog.glasses);
-  populateSelect(maskSelect, catalog.mask);
   populateSelect(headphonesSelect, catalog.headphones);
   populateSelect(pinSelect, catalog.pin);
   populateSelect(shoesSelect, catalog.shoes);
@@ -246,7 +243,6 @@ async function initApp() {
     if (SHIRT_PRESETS[wardrobeState.shirt]) shirtSelect.value = wardrobeState.shirt;
     if (hairLabels[wardrobeState.hair]) hairSelect.value = wardrobeState.hair;
     if (catalog.glasses[wardrobeState.glasses]) glassesSelect.value = wardrobeState.glasses;
-    if (catalog.mask[wardrobeState.mask]) maskSelect.value = wardrobeState.mask;
     if (catalog.headphones[wardrobeState.headphones]) headphonesSelect.value = wardrobeState.headphones;
     if (catalog.pin[wardrobeState.pin]) pinSelect.value = wardrobeState.pin;
     if (catalog.shoes[wardrobeState.shoes]) shoesSelect.value = wardrobeState.shoes;
@@ -267,7 +263,6 @@ async function initApp() {
       outfit: catalog.outfit[wardrobeState.outfit] ? wardrobeState.outfit : "original",
       pants: catalog.pants[wardrobeState.pants] ? wardrobeState.pants : "original",
       glasses: catalog.glasses[wardrobeState.glasses] ? wardrobeState.glasses : "original",
-      mask: catalog.mask[wardrobeState.mask] ? wardrobeState.mask : "original",
       headphones: catalog.headphones[wardrobeState.headphones] ? wardrobeState.headphones : "original",
       pin: catalog.pin[wardrobeState.pin] ? wardrobeState.pin : "original",
       shoes: catalog.shoes[wardrobeState.shoes] ? wardrobeState.shoes : "original",
@@ -316,15 +311,11 @@ async function initApp() {
   );
   hairSelect.addEventListener("change", (e) => applyWardrobeState({ hair: e.target.value }));
   glassesSelect.addEventListener("change", (e) => applyWardrobeState({ glasses: e.target.value }));
-  maskSelect.addEventListener("change", (e) => applyWardrobeState({ mask: e.target.value }));
   headphonesSelect.addEventListener("change", (e) =>
     applyWardrobeState({ headphones: e.target.value })
   );
   pinSelect.addEventListener("change", (e) => applyWardrobeState({ pin: e.target.value }));
-  shoesSelect.addEventListener("change", (e) => {
-    applyWardrobeState({ shoes: e.target.value });
-    if (stage.camera.preset !== "full") setFramingUI("full", true);
-  });
+  shoesSelect.addEventListener("change", (e) => applyWardrobeState({ shoes: e.target.value }));
 
   let savedPose;
   try { savedPose = JSON.parse(localStorage.getItem(HOME_KEY))?.pose; } catch { /* storage unavailable */ }
