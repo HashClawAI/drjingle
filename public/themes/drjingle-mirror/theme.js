@@ -127,10 +127,60 @@
     nodes.forEach((node) => observer.observe(node));
   }
 
+  function initGlass() {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const nav = document.querySelector('.dj-nav');
+    const active = nav?.querySelector('.is-active');
+    if (active && 'ResizeObserver' in window) {
+      let target = active;
+      const move = (link) => {
+        target = link;
+        nav.style.setProperty('--lens-x', link.offsetLeft + 'px');
+        nav.style.setProperty('--lens-width', link.offsetWidth + 'px');
+      };
+      const reset = () => move(nav.querySelector(':focus-visible') || active);
+      const resize = new ResizeObserver(() => move(target));
+      nav.querySelectorAll('.dj-nav-item').forEach((link) => {
+        resize.observe(link);
+        link.addEventListener('pointerenter', (event) => {
+          if (event.pointerType !== 'touch' && !motion.matches) move(link);
+        });
+        link.addEventListener('pointerdown', () => {
+          if (!motion.matches) move(link);
+        });
+        link.addEventListener('focus', () => move(link));
+      });
+      nav.addEventListener('pointercancel', reset);
+      nav.addEventListener('pointerleave', reset);
+      nav.addEventListener('focusout', () => move(active));
+      motion.addEventListener?.('change', reset);
+      move(active);
+      nav.classList.add('has-lens');
+    }
+
+    // Batch the specular highlight with painting. Nothing runs while idle.
+    document.querySelectorAll('.dj-header-row, .dj-stat, .dj-hero-links .dj-btn').forEach((surface) => {
+      let frame;
+      surface.addEventListener('pointermove', (event) => {
+        if (event.pointerType === 'touch' || motion.matches) return;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const x = event.clientX - surface.getBoundingClientRect().left;
+          surface.style.setProperty('--glint-x', x + 'px');
+        });
+      });
+      surface.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(frame);
+        surface.style.removeProperty('--glint-x');
+      });
+    });
+  }
+
   function boot() {
     const canvas = document.getElementById('dj-cosmos');
     if (canvas && !prefersReduced) new SignalField(canvas);
     initReadProgress();
+    initGlass();
     initReveal();
     initShareBar();
   }
