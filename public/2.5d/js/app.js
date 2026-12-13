@@ -1,4 +1,5 @@
-import { Live2DMeshStage, SHIRT_PRESETS } from "./mesh_rig.js?v=14";
+import { HOME_KEY, homeLook } from "./home-look.js?v=2";
+import { Live2DMeshStage, SHIRT_PRESETS } from "./mesh_rig.js?v=16";
 import { catalog } from "./catalog.js?v=10";
 import {
   WebcamFaceTracker,
@@ -307,6 +308,31 @@ async function initApp() {
   );
   pinSelect.addEventListener("change", (e) => applyWardrobeState({ pin: e.target.value }));
   shoesSelect.addEventListener("change", (e) => applyWardrobeState({ shoes: e.target.value }));
+
+  function saveHomeLook(download) {
+    const status = document.getElementById("homeStatus");
+    if (wardrobeState.hair === "custom") {
+      status.textContent = "请先选择内置发型。首页不读取本地上传的 PNG。";
+      return;
+    }
+    const json = JSON.stringify(homeLook(wardrobeState), null, 2);
+    if (download) {
+      const link = document.createElement("a");
+      link.download = "home-look.json";
+      link.href = "data:application/json;charset=utf-8," + encodeURIComponent(json);
+      link.click();
+      status.textContent = "替换站点的 src/data/home-look.json 并重新发布，即可更新全站默认穿搭。";
+      return;
+    }
+    try {
+      localStorage.setItem(HOME_KEY, json);
+      status.textContent = "已保存。打开或刷新中英文首页即可查看。";
+    } catch {
+      status.textContent = "无法保存，请允许本站使用浏览器存储。";
+    }
+  }
+  document.getElementById("applyHome").addEventListener("click", () => saveHomeLook(false));
+  document.getElementById("exportHome").addEventListener("click", () => saveHomeLook(true));
 
   document.getElementById("resetWardrobeBtn").addEventListener("click", () => {
     applyWardrobeState({ ...DEFAULT_FULL_WARDROBE });

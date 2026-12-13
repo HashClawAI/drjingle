@@ -1,27 +1,47 @@
 ---
+import homeLook from '@/data/home-look.json';
+
 interface Props {
   size?: 'hero' | 'brand' | 'author' | 'feed';
   withRing?: boolean;
 }
 
-const { size = 'hero', withRing = size === 'hero' } = Astro.props;
+const { size = 'hero', withRing = false } = Astro.props;
 const w = size === 'brand' ? 36 : size === 'author' ? 88 : size === 'feed' ? 40 : 96;
 ---
 
-<div class={`dj-avatar-wrap dj-avatar-${size} ${withRing ? 'dj-avatar-ring' : ''}`}>
-  {withRing && (
-    <>
-      <span class="dj-avatar-glow" aria-hidden="true"></span>
-      <span class="dj-avatar-orbit" aria-hidden="true"></span>
-    </>
-  )}
-  <img
-    src="/themes/drjingle-mirror/avatar-real-crop.jpg?v=2"
-    alt="Dr.Jingle"
-    class="dj-avatar-img"
-    width={w}
-    height={w}
-    loading={size === 'hero' ? 'eager' : 'lazy'}
-    decoding="async"
-  />
-</div>
+{size === 'hero' ? (
+  <canvas id="home-avatar" data-look={JSON.stringify(homeLook)} role="img" aria-label="Dr.Jingle" width="576" height="1024"></canvas>
+) : (
+  <div class={`dj-avatar-wrap dj-avatar-${size} ${withRing ? 'dj-avatar-ring' : ''}`}>
+    <img
+      src="/themes/drjingle-mirror/avatar-real-crop.jpg?v=2"
+      alt="Dr.Jingle"
+      class="dj-avatar-img"
+      width={w}
+      height={w}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+)}
+
+<style>
+  #home-avatar {
+    display: block;
+    justify-self: center;
+    height: clamp(510px, 72svh, 720px);
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 9 / 16;
+  }
+  #home-avatar[data-fallback] {
+    background: url('/2.5d/assets/home/portrait.webp?v=2') center / contain no-repeat;
+  }
+  @media (max-width: 980px) {
+    #home-avatar {
+      order: -1;
+      height: clamp(340px, 52svh, 510px);
+    }
+  }
+</style>

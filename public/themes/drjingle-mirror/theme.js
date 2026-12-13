@@ -127,95 +127,11 @@
     nodes.forEach((node) => observer.observe(node));
   }
 
-  function initQuantumOrbit() {
-    const orbit = document.querySelector('.dj-avatar-hero .dj-avatar-orbit');
-    if (!orbit || prefersReduced) return;
-
-    let angle = Math.random() * 360;
-    let radius = 154;
-    let scale = 1;
-    let timer = 0;
-    let raf = 0;
-    let lastFrame = 0;
-    let rotateUntil = 0;
-    let speed = 22;
-    const radii = [112, 128, 146, 164, 184];
-    const randomBetween = (min, max) => min + Math.random() * (max - min);
-    const choose = (items) => items[Math.floor(Math.random() * items.length)];
-
-    const applyState = ({ duration = 80, jumping = false } = {}) => {
-      orbit.style.setProperty('--q-angle', `${angle}deg`);
-      orbit.style.setProperty('--q-radius', `${radius}px`);
-      orbit.style.setProperty('--q-scale', scale.toFixed(2));
-      orbit.style.setProperty('--q-duration', `${Math.round(duration)}ms`);
-      orbit.classList.toggle('is-jumping', jumping);
-    };
-
-    const flash = () => {
-      orbit.classList.add('is-flashing');
-      window.setTimeout(() => orbit.classList.remove('is-flashing'), 220);
-    };
-
-    const rotate = (timestamp) => {
-      if (!lastFrame) lastFrame = timestamp;
-      const delta = Math.min(timestamp - lastFrame, 48);
-      lastFrame = timestamp;
-      angle += (delta / 1000) * speed;
-      applyState({ duration: 70, jumping: false });
-
-      if (timestamp < rotateUntil) {
-        raf = window.requestAnimationFrame(rotate);
-        return;
-      }
-
-      raf = 0;
-      timer = window.setTimeout(jump, randomBetween(120, 460));
-    };
-
-    const startRotate = () => {
-      lastFrame = 0;
-      speed = randomBetween(18, 34) * (Math.random() > 0.22 ? 1 : -1);
-      rotateUntil = performance.now() + randomBetween(2400, 4800);
-      raf = window.requestAnimationFrame(rotate);
-    };
-
-    const jump = () => {
-      const longHop = Math.random() > 0.66;
-      const direction = Math.random() > 0.5 ? 1 : -1;
-      window.cancelAnimationFrame(raf);
-      raf = 0;
-
-      angle += direction * randomBetween(longHop ? 128 : 38, longHop ? 252 : 118);
-      radius = choose(radii) + randomBetween(-8, 8);
-      scale = randomBetween(0.72, 0.92);
-      applyState({ duration: randomBetween(120, 230), jumping: true });
-
-      window.setTimeout(() => {
-        orbit.classList.remove('is-jumping');
-        scale = randomBetween(0.96, 1.16);
-        applyState({ duration: randomBetween(240, 520), jumping: false });
-        flash();
-        timer = window.setTimeout(startRotate, randomBetween(260, 820));
-      }, randomBetween(90, 180));
-    };
-
-    orbit.classList.add('is-quantum-random');
-    radius = choose(radii) + randomBetween(-8, 8);
-    applyState({ duration: 0, jumping: false });
-    timer = window.setTimeout(startRotate, randomBetween(180, 520));
-
-    window.addEventListener('pagehide', () => {
-      window.clearTimeout(timer);
-      window.cancelAnimationFrame(raf);
-    }, { once: true });
-  }
-
   function boot() {
     const canvas = document.getElementById('dj-cosmos');
     if (canvas && !prefersReduced) new SignalField(canvas);
     initReadProgress();
     initReveal();
-    initQuantumOrbit();
     initShareBar();
   }
 

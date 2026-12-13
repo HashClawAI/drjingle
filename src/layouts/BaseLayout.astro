@@ -9,6 +9,7 @@ interface Props {
   title: string;
   searchTitle?: string;
   description: string;
+  plainBackground?: boolean;
   navCurrent?: NavKey;
   pageType?: 'website' | 'article';
   noindex?: boolean;
@@ -27,6 +28,7 @@ const {
   title,
   searchTitle,
   description,
+  plainBackground = false,
   navCurrent = 'home',
   pageType = 'website',
   noindex = false,
@@ -116,18 +118,20 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [...baseGraph, ...e
     <link rel="alternate" type="application/rss+xml" href={locale === 'zh' ? '/zh/rss.xml' : '/rss.xml'} title={`Dr.Jingle ${locale === 'zh' ? '中文' : 'English'} RSS`} />
     <link rel="alternate" type="application/feed+json" href={locale === 'zh' ? '/zh/feed.json' : '/feed.json'} title={`Dr.Jingle ${locale === 'zh' ? '中文' : 'English'} JSON Feed`} />
     <link rel="icon" href="/themes/drjingle-mirror/drjingle-logo-icon.png?v=6" type="image/png" />
-    <link rel="stylesheet" href="/themes/drjingle-mirror/theme.css?v=44" />
+    <link rel="stylesheet" href="/themes/drjingle-mirror/theme.css?v=45" />
     <title>{searchTitle ? `${searchTitle} · ${tr.siteName}` : siteTitle}</title>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   </head>
   <body class="dj-body">
     <div class="dj-cosmos-bg" aria-hidden="true">
-      <canvas id="dj-cosmos" class="dj-cosmos-canvas"></canvas>
-      <div class="dj-aurora dj-aurora-a"></div>
-      <div class="dj-aurora dj-aurora-b"></div>
-      <div class="dj-grid-plane"></div>
-      <div class="dj-orbital dj-orbital-a"></div>
-      <div class="dj-orbital dj-orbital-b"></div>
+      {!plainBackground && (<>
+        <canvas id="dj-cosmos" class="dj-cosmos-canvas"></canvas>
+        <div class="dj-aurora dj-aurora-a"></div>
+        <div class="dj-aurora dj-aurora-b"></div>
+        <div class="dj-grid-plane"></div>
+        <div class="dj-orbital dj-orbital-a"></div>
+        <div class="dj-orbital dj-orbital-b"></div>
+      </>)}
     </div>
     <div class="dj-grain" aria-hidden="true"></div>
     <div id="dj-read-progress" class="dj-read-progress" role="presentation"></div>
@@ -138,6 +142,6 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [...baseGraph, ...e
     </main>
     <SiteFooter locale={locale} year={year} />
 
-    <script src="/themes/drjingle-mirror/theme.js?v=24" defer></script>
+    <script src="/themes/drjingle-mirror/theme.js?v=25" defer></script>
   </body>
 </html>

@@ -23,13 +23,12 @@ const featured = await getFeaturedArticles(locale);
 const seriesEntries = Object.entries(seriesData);
 ---
 
-<BaseLayout locale={locale} title={locale === 'zh' ? '金狗博士：AI 智能体、RWA 与区块链研究' : 'Michael Cheung: AI Agents, RWA & Blockchain Research'} description={tr.siteDesc} navCurrent="home">
+<BaseLayout plainBackground locale={locale} title={locale === 'zh' ? '金狗博士：AI 智能体、RWA 与区块链研究' : 'Michael Cheung: AI Agents, RWA & Blockchain Research'} description={tr.siteDesc} navCurrent="home">
   <div class="dj-shell">
     <section class="dj-hero">
       <div class="dj-hero-inner">
         <div class="dj-hero-content">
           <div class="dj-hero-kicker">
-            <span class="dj-live-dot"></span>
             {tr.home.kicker}
           </div>
           <h1 class="dj-hero-title">
@@ -72,19 +71,8 @@ const seriesEntries = Object.entries(seriesData);
           </div>
         </div>
 
-        <aside class="dj-hero-panel" aria-label="Dr.Jingle signal panel">
-          <div class="dj-avatar-stage">
-            <Avatar size="hero" withRing={true} />
-            <div class="dj-signal-ring dj-signal-ring-a"></div>
-            <div class="dj-signal-ring dj-signal-ring-b"></div>
-          </div>
-          <div class="dj-orbit-label dj-orbit-label-a">AI Agent</div>
-          <div class="dj-orbit-label dj-orbit-label-b">RWA</div>
-          <div class="dj-orbit-label dj-orbit-label-c">Canton</div>
-          <div class="dj-orbit-label dj-orbit-label-d">BTC</div>
-          <div class="dj-orbit-label dj-orbit-label-e">Canpay</div>
-          <div class="dj-orbit-label dj-orbit-label-f">DAO</div>
-        </aside>
+        <Avatar size="hero" />
+        <script is:inline type="module" src="/2.5d/js/home-avatar.js?v=2"></script>
       </div>
     </section>
 

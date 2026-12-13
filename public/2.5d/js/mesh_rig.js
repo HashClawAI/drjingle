@@ -533,12 +533,20 @@ export class Live2DMeshStage {
     return p;
   }
 
-  async loadAssets(basePath = "./assets") {
-    const cacheTag = "?v=13";
+  async loadAssets(basePath = "./assets", home = null) {
+    const cacheTag = home ? "?v=14" : "?v=13";
     const manifest = await (await fetch(`${basePath}/manifest_v4.json${cacheTag}`)).json();
     if (manifest.poseXRange) {
       this.poseXMin = manifest.poseXRange[0];
       this.poseXMax = manifest.poseXRange[1];
+    }
+
+    if (home) {
+      manifest.poses = manifest.poses.filter(p => p.id === "idle");
+      const hair = manifest.hairstyles.find(h => h.id === home.hair)
+        ?? manifest.hairstyles.find(h => h.id === "orig");
+      manifest.hairstyles = [hair];
+      this.setHairstyle(hair.id);
     }
 
     const loadImg = (relPath) =>
@@ -546,6 +554,9 @@ export class Live2DMeshStage {
         const img = new Image();
         img.onload = () => resolve(img);
         img.onerror = () => reject(new Error(`Failed to load ${relPath}`));
+        if (home && (relPath === "head_bald.png" || relPath === "poses/pose_idle.png" || relPath.startsWith("hair/"))) {
+          relPath = "home/" + relPath.replace(".png", ".webp");
+        }
         img.src = `${basePath}/${relPath}${cacheTag}`;
       });
 
@@ -562,14 +573,14 @@ export class Live2DMeshStage {
       cantonImg,
     ] = await Promise.all([
       loadImg("neck.png"),
-      loadImg("poses/lapel_repairs.png"),
+      home?.pin === "original" ? null : loadImg(home ? "home/poses/lapel_idle.png" : "poses/lapel_repairs.png"),
       loadImg("head_bald.png"),
       loadImg("iris_l.png"),
       loadImg("iris_r.png"),
       loadImg("brow_l.png"),
       loadImg("brow_r.png"),
-      loadImg("glasses.png"),
-      loadImg("canton.png").catch(() => null),
+      home && home.glasses !== "original" ? null : loadImg("glasses.png"),
+      home && home.pin !== "canton" ? null : loadImg("canton.png").catch(() => null),
     ]);
 
     this.cantonImg = cantonImg;
@@ -579,7 +590,7 @@ export class Live2DMeshStage {
     this.texHead = this._createTextureFromImage(headBaldImg);
     this.texBrowL = this._createTextureFromImage(browLImg);
     this.texBrowR = this._createTextureFromImage(browRImg);
-    this.texGlassesOrig = this._createTextureFromImage(glassesImg);
+    this.texGlassesOrig = glassesImg ? this._createTextureFromImage(glassesImg) : null;
     this.texGlasses = this.texGlassesOrig;
     this.glassesCache = { original: this.texGlassesOrig, none: null };
 
@@ -590,7 +601,7 @@ export class Live2DMeshStage {
     this.texCollarOnly = this._createDressShirtOverlayTexture(false);
     this.texCollarTie = this._createDressShirtOverlayTexture(true);
 
-    // 2. Load All Swappable Hairstyles
+    // 2. Load selected hairstyles
     this.hairList = manifest.hairstyles;
     await Promise.all(
       manifest.hairstyles.map(async (h) => {
@@ -603,7 +614,7 @@ export class Live2DMeshStage {
       })
     );
 
-    // 3. Load All 13 2K HD Poses + Per-Pose Exact Shirt Masks + Foreground Hands!
+    // 3. Load selected poses + Per-Pose Exact Shirt Masks + Foreground Hands!
     this.poseOrder = manifest.poses;
     await Promise.all(
       manifest.poses.map(async (pDef, repairIndex) => {

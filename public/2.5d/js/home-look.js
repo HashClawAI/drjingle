@@ -1,0 +1,15 @@
+import { catalog } from "./catalog.js?v=10";
+
+export const HOME_KEY = "drjingle_home_look_v1";
+
+export function homeLook(saved) {
+  const look = {
+    hair: saved?.hair ?? "orig",
+    shirt: saved?.shirt ?? "white_tee",
+    shirtHex: saved?.shirtHex ?? "",
+  };
+  for (const key of ["outfit", "glasses", "headphones", "pin", "pants", "shoes"]) {
+    look[key] = Object.hasOwn(catalog[key], saved?.[key]) ? saved[key] : "original";
+  }
+  return look;
+}
