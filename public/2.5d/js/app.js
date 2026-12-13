@@ -80,6 +80,23 @@ const DEFAULT_FULL_WARDROBE = {
 };
 
 async function initApp() {
+  // The shared header wraps on narrow screens. Keep the studio below both bars.
+  const header = document.querySelector(".dj-header");
+  const topBar = document.getElementById("topBar");
+  const layout = new ResizeObserver(() => {
+    document.body.style.setProperty("--nav-height", (header?.offsetHeight ?? 0) + "px");
+    document.body.style.setProperty("--bar-height", topBar.offsetHeight + "px");
+  });
+  if (header) layout.observe(header);
+  layout.observe(topBar);
+
+  const dockToggle = document.getElementById("dockToggle");
+  dockToggle.addEventListener("click", () => {
+    const open = document.body.classList.toggle("dock-open");
+    dockToggle.setAttribute("aria-expanded", String(open));
+    dockToggle.textContent = open ? "收起" : "控制";
+  });
+
   const canvas = document.getElementById("stageCanvas");
   const statusText = document.getElementById("statusText");
 
@@ -543,7 +560,8 @@ async function initApp() {
 
   window.addEventListener("pointermove", (e) => {
     pointer.nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
-    pointer.ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+    const bounds = canvas.getBoundingClientRect();
+    pointer.ny = Math.max(-1, ((e.clientY - bounds.top) / Math.max(1, bounds.height)) * 2 - 1);
     if (isDragging) {
       stage.cameraTweenEnabled = false;
       const scale = Math.max(0.1, stage.charScale * stage.camera.zoom);

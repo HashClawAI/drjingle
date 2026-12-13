@@ -1,4 +1,6 @@
 :root {
+  --nav-height: 0px;
+  --bar-height: 50px;
   --glass-bg: rgba(16, 20, 32, 0.78);
   --glass-border: rgba(120, 180, 255, 0.18);
   --accent: #36d6ff;
@@ -61,11 +63,34 @@ body.obs-clean.bg-transparent {
   background-image: none !important;
 }
 
+.dj-header {
+  font-family: var(--dj-font);
+  line-height: 1.65;
+}
+
+.dj-header a {
+  text-decoration: none;
+}
+
+.dj-header [aria-current="page"] {
+  color: var(--dj-cyan);
+  border-color: var(--dj-cyan);
+  background: rgba(103, 232, 249, 0.12);
+}
+
+body.obs-clean .dj-header {
+  display: none;
+}
+
+body.obs-clean {
+  --nav-height: 0px !important;
+}
+
 #stageCanvas {
   position: fixed;
-  inset: 0;
+  inset: var(--nav-height) 0 0;
   width: 100vw;
-  height: 100vh;
+  height: calc(100% - var(--nav-height));
   display: block;
   cursor: grab;
 }
@@ -120,7 +145,7 @@ body.obs-clean:hover .restore-ui-btn {
 
 .top-bar {
   position: fixed;
-  top: 12px;
+  top: calc(var(--nav-height) + 8px);
   left: 14px;
   right: 14px;
   z-index: 30;
@@ -189,10 +214,10 @@ body.obs-clean:hover .restore-ui-btn {
 /* Left Dock */
 .left-dock {
   position: fixed;
-  top: 74px;
+  top: calc(var(--nav-height) + var(--bar-height) + 16px);
   left: 14px;
   width: 286px;
-  max-height: calc(100vh - 150px);
+  max-height: calc(100% - var(--nav-height) - var(--bar-height) - 92px);
   overflow-y: auto;
   z-index: 25;
   border-radius: var(--radius);
@@ -480,14 +505,14 @@ body.obs-clean:hover .restore-ui-btn {
 /* Right Dock: Webcam PiP + Parameter Inspector */
 .right-dock {
   position: fixed;
-  top: 74px;
+  top: calc(var(--nav-height) + var(--bar-height) + 16px);
   right: 14px;
   width: 268px;
   z-index: 25;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-height: calc(100vh - 150px);
+  max-height: calc(100% - var(--nav-height) - var(--bar-height) - 92px);
 }
 
 .pip-box {
@@ -703,14 +728,30 @@ body.obs-clean:hover .restore-ui-btn {
   user-select: all;
 }
 
+@media (max-width: 1050px) {
+  .top-bar .brand-sub { display: none; }
+
+  .bottom-dock { max-width: 95vw; overflow-x: auto; }
+}
+
+#dockToggle { display: none; }
+
 @media (max-width: 900px) {
-  .right-dock {
-    display: none;
-  }
-  .bottom-dock {
-    max-width: 95vw;
-    overflow-x: auto;
-  }
+  #dockToggle { display: inline-flex; }
+  body:not(.dock-open) .left-dock { display: none; }
+  .top-bar .metric-pill { display: none; }
+  .right-dock { display: none; }
+}
+
+@media (max-width: 680px) {
+  .top-bar .brand-group { display: none; }
+  .top-metrics { width: 100%; justify-content: space-between; }
+  .dj-header .dj-link-out-soft { display: none; }
+  .dj-header .dj-nav-item { flex-direction: column; gap: 3px; padding: 0 2px; }
+  .dj-header .dj-nav-label { display: block; font-size: 10px; }
+  .top-bar { padding: 7px; }
+  .top-metrics { gap: 4px; }
+  .top-metrics .btn { padding-inline: 6px; }
 }
 
 .wardrobe { display: grid; gap: 8px; }

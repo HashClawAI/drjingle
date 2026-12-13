@@ -12,6 +12,17 @@ for (const english of [false,true]) {
   };
   const theme=part(/<link[^>]+href="[^"]*drjingle-mirror\/theme\.css[^"]*"[^>]*>/);
   const header=part(/<header class="dj-header[^"]*"[^>]*>[\s\S]*?<\/header>/);
+  if (!english) {
+    const file = 'dist/2.5d/index.html';
+    const studioHeader = header
+      .replace(/dj-nav-item is-active/g, 'dj-nav-item')
+      .replace('href="/2.5d/"', 'href="/2.5d/" aria-current="page"');
+    assert.ok(studioHeader.includes('aria-current="page"'));
+    const studio = readFileSync(file, 'utf8');
+    assert.ok(studio.includes('<!-- site-navigation -->'));
+    writeFileSync(file, studio.replace('<head>', '<head>' + theme)
+      .replace('<!-- site-navigation -->', studioHeader));
+  }
   const footer=part(/<footer class="dj-footer"[^>]*>[\s\S]*?<\/footer>/);
   for (const [resource,page] of [['transformer-3d','index.html'],['transformer-3d','basic.html'],['transformer-notes','index.html']]) {
     const base='/labs/'+resource+'/';

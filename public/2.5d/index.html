@@ -7,9 +7,15 @@
   <meta name="description" content="在浏览器里试用 Dr.Jingle 的 2.5D 虚拟主播演播室。用摄像头驱动面部表情，用麦克风同步口型，切换角色服装、动作和分镜，再通过 OBS 采集纯净画面。" />
   <link rel="canonical" href="https://drjingle.com/2.5d/" />
   <link rel="icon" href="/themes/drjingle-mirror/drjingle-logo-icon.png?v=6" type="image/png" />
-  <link rel="stylesheet" href="./styles.css?v=18" />
+  <link rel="stylesheet" href="./styles.css?v=19" />
 </head>
 <body class="bg-studio">
+  <script>
+    if (new URLSearchParams(location.search).get("obs") === "1") {
+      document.body.classList.add("obs-clean");
+    }
+  </script>
+  <!-- site-navigation -->
   <!-- Main WebGL2 Stage Canvas -->
   <canvas id="stageCanvas"></canvas>
 
@@ -35,6 +41,7 @@
     </div>
 
     <div class="top-metrics">
+      <button id="dockToggle" class="btn btn-ghost btn-sm" aria-controls="leftDock" aria-expanded="false">控制</button>
       <div class="metric-pill" id="camStatusPill">📷 面捕: 未开启</div>
       <div class="metric-pill" id="micStatusPill">🎙️ 口型: 未开启</div>
       <div class="metric-pill" id="fpsPill">60 FPS</div>
@@ -292,6 +299,6 @@
     </div>
   </div>
 
-  <script type="module" src="./js/app.js?v=18"></script>
+  <script type="module" src="./js/app.js?v=19"></script>
 </body>
 </html>
