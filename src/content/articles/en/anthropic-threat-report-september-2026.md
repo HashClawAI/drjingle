@@ -1,6 +1,6 @@
 ---
 title: "You no longer need a hacker team: what Anthropic’s September threat report actually says"
-description: "Anthropic’s September 2026 report covers eight months and seven harm areas. It says Claude was used for cyber ops, influence, surveillance, weapons software, and illicit distillation. The shift is cost, not new tricks. These are the company’s findings, not verdicts."
+description: "Anthropic’s September 2026 threat report describes how small groups used Claude. What did the company observe, and what can its evidence establish?"
 pubDate: 2026-09-12
 category: research
 locale: en

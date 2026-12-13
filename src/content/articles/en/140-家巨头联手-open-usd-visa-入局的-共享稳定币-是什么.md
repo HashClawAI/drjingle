@@ -1,6 +1,6 @@
 ---
 title: "Open USD: 140 Institutions, Visa, and the Push for a Shared Dollar Stablecoin"
-description: "On June 30, 2026, Visa joined Open Standard to help issue Open USD (OUSD) — a interoperable dollar stablecoin for global finance. Who's in, how it differs from USDC/USDT, and why it matters for RWA…"
+description: "Visa joined Open Standard alongside other payments firms. How would its shared dollar stablecoin, Open USD, work, and how does it differ from USDC?"
 pubDate: 2026-07-06
 category: insights
 series: stablecoin-2026
@@ -9,11 +9,10 @@ articleSlug: "140-家巨头联手-open-usd-visa-入局的-共享稳定币-是什
 locale: en
 draft: false
 ---
-# Open USD: 140 Institutions and Visa's Shared Stablecoin Bet
 
 ## What happened
 
-June 30, 2026 — Visa crypto lead Cuy Sheffield announced Visa is joining Open Standard to participate in Open USD (OUSD), described as a shared stablecoin designed for the global financial stack.
+June 30, 2026 — Visa crypto lead Cuy Sheffield announced Visa is joining Open Standard to participate in Open USD (OUSD), described as a shared [stablecoin](/article/稳定币无法成为未来货币体系的支柱/) designed for the global financial stack.
 **Line-up cited:** Stripe, Coinbase, Mastercard, AmEx, BlackRock, and dozens more — **140+ institutions** in the coalition narrative.
 ## One-line definition
 

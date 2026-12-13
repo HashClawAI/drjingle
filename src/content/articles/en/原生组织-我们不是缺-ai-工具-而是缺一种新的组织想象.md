@@ -1,6 +1,7 @@
 ---
 title: "Native Organization — We Don't Lack AI Tools, We Lack a New Organizational Imagination"
-description: "Giving everyone AI tools ≠ an AI-native company. Kong Jianping's book asks whether workflows were rewritten, wait time cut, agents orchestrated, and who catches exceptions—not which model you bought."
+description: "Everyone can draft a report with AI. Why does approval still take days? A reading of Kong Jianping’s book on redesigning handoffs around people and agents."
+searchTitle: "What Is an AI-Native Organization? Rethinking Workflows"
 pubDate: 2026-07-05
 category: insights
 articleSlug: "原生组织-我们不是缺-ai-工具-而是缺一种新的组织想象"
@@ -9,16 +10,8 @@ draft: false
 ---
 ## Key Takeaways
 
-- Company-wide AI adoption does not mean the organization has entered the AI era.
-- *Native Organization*'s value is pulling the question from models, prompts, and tool lists back to the company itself: Were workflows rewritten? Was wait time reduced? Who orchestrates agents? Who catches exceptions?
 - Over the past year nearly every company talks AI—ChatGPT, Claude, Copilot for all; internal knowledge bases; AI for reports, images, code, meeting notes; some teams try agents, automation, multi-model collaboration.
-- A sharper question: Did customer response cycles shorten? Did idea-to-launch speed up? Fewer meetings? Shorter decision chains? Was org structure redesigned—or did we just insert AI into old flows and keep meeting, approving, reporting, waiting the old way?
 - Kong Jianping's *Native Organization* is worth reading because it does not stop at "AI matters"—a judgment with no information left.
-- It asks: When AI is a new factor of production, must the company itself be reinvented?
-## One-Sentence Definition
-
-Company-wide AI adoption does not mean the organization has entered the AI era.
-
 ---
 
 ## Main Text
@@ -26,7 +19,7 @@ Company-wide AI adoption does not mean the organization has entered the AI era.
 > Original WeChat article: https://mp.weixin.qq.com/s/2r_pp2zC21g4WEcfiT-qLA
 Book review
 Company-wide AI adoption does not mean the organization has entered the AI era.
-*Native Organization*'s value is pulling the question from models, prompts, and tool lists back to the company itself: Were workflows rewritten? Was wait time reduced? Who orchestrates agents? Who catches exceptions?
+*Native Organization*'s value is pulling the question from models, prompts, and tool lists back to the company itself: Were workflows rewritten? Was wait time reduced? Who orchestrates [agents](/article/我是怎么既当董事长又当总经理的/)? Who catches exceptions?
 Over the past year nearly every company talks AI. Some rolled out ChatGPT, Claude, Copilot; built knowledge bases; departments use AI for reports, images, code, meeting notes. Further along, teams try agents, automation, multi-model collaboration.
 A sharper question: Did customer response cycles shorten? Did idea-to-launch speed up? Fewer meetings? Shorter decision chains? Was org structure redesigned—or did we just insert AI into old flows and keep meeting, approving, reporting, waiting the old way?
 Kong Jianping's *Native Organization* is worth reading because it does not stop at "AI matters."
@@ -108,40 +101,10 @@ Title: *Native Organization: The Fourth Organizational Revolution in the AI Era*
 Author: Kong Jianping (Jack) | Nano Labs
 HashClaw book review. Illustrations AI-generated originals.
 Reply to get PDF download link.
-## Conclusion
-
-Company-wide AI adoption does not mean the organization has entered the AI era.
-## FAQ
-
-**What is this article mainly about?**
-
-A: It covers "Native Organization — We Don't Lack AI Tools, We Lack a New Organizational Imagination," summarizing background, key shifts, and the author's core views.
-
-What are the key points of "Many AI Transformations Stop at Buzz"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-What are the key points of "The Book Pulls AI from a Tech Problem to an Org Problem"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-What are the key points of "Task × Agent + Human Is a New Management Grammar"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-What are the key points of "The Underestimated Cost Is Wait"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-**Does this article constitute investment advice?**
-
-A: No. It is informational commentary and opinion. Consult primary sources and professional advisors for decisions.
-
 ---
 
 **Last updated**: 2026-06-29
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))
-**Evidence boundary**: Structural GEO adaptation; facts and views are from the original article with no unverified new data.
 *This article reflects the author's views and information compilation. It does not constitute investment, legal, or medical advice.*
 
 ---

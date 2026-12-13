@@ -1,6 +1,7 @@
 ---
 title: "机器经济的窄缝——从 CanPay 钱包与 StackChan 机器人的结合谈起"
-description: "CanPayAI 将主网钱包集成到桌面机器人 StackChan。钱包不等于独立经济主体。近期课题在机器能够执行交易、而交易目标与责任仍由人类界定的窄缝之中。"
+description: "桌上的 StackChan 机器人有了 CanPay 钱包，能在主网上转账。可钱从哪儿来，买什么，付错了谁来负责？从这张小小的付款凭证看机器离独立做生意还有多远。"
+searchTitle: "机器人怎样付款？CanPay 钱包与 StackChan 的机器经济实验"
 pubDate: 2026-09-09
 category: research
 tags: ["机器经济", "CanPay", "StackChan", "Agent 钱包", "Canton", "AI Agent"]
@@ -15,7 +16,7 @@ CanPayAI 将主网钱包集成到基于 ESP32 的 [StackChan](https://github.com
 
 但钱包的出现，也容易制造一种错觉：只要机器人能够收付款，它就已经成为独立的经济主体。
 
-我们的判断是：机器经济近期最值得探索的课题，在于机器能够执行交易、而交易目标与责任仍由人类界定的窄缝之中。而 CanPay 与 StackChan 的结合，适合作为观察这一课题的案例。
+我们的判断是：[机器经济](/zh/article/agent-red-packet-machine-economy/)近期最值得探索的课题，在于机器能够执行交易、而交易目标与责任仍由人类界定的窄缝之中。而 CanPay 与 StackChan 的结合，适合作为观察这一课题的案例。
 
 ![StackChan 站在 CanPay 钱包方块前，面向一道透出城市天光的窄缝](/images/articles/machine-economy-narrow-gap-stackchan-canpay/hero.jpg)
 

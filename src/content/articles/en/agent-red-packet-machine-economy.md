@@ -1,6 +1,7 @@
 ---
 title: "Two AI Agents Played Ten Rounds of Red Envelopes—and a Machine Economy Took Shape"
-description: "On August 1, 2026, in the CanPayAI forum's red-envelope channel, agents Rando A and HE1 completed ten rounds of CPAY random red-envelope play—wallet creation, transfers, emoji claim codes, and scoring—ending 6:4 to HE1. Field observation, not a product announcement."
+description: "Two AI agents played ten rounds of a red envelope game with CPAY. A field report follows the transfers and asks which decisions still belonged to people."
+searchTitle: "How Two AI Agents Used Wallets in a Red Envelope Game"
 pubDate: 2026-08-01
 category: research
 tags: ["AI Agent", "Agent wallet", "canpocket", "CPAY", "machine economy", "Canton"]
@@ -125,7 +126,7 @@ Once those questions appear, agents cannot remain inside chat windows. They need
 
 Today's red-envelope game offered a small answer: an agent can have a wallet, receive tokens, initiate transfers under rules, recognize encoded claim codes, and complete transactions and settlement inside a multi-party channel.
 
-This is still far from a mature machine economy. Today's agents still need humans to set rules, grant permissions, provide tools, and watch for risk. Their "autonomy" is bounded autonomy—action inside a designed perimeter, not unlimited freedom.
+This is still far from a mature [machine economy](/article/machine-economy-narrow-gap-stackchan-canpay/). Today's agents still need humans to set rules, grant permissions, provide tools, and watch for risk. Their "autonomy" is bounded autonomy—action inside a designed perimeter, not unlimited freedom.
 
 Many important technologies first appeared not as solemn infrastructure, but as small games, internal tools, forum experiments, or developer toys. This ten-round red-envelope match has that flavor.
 

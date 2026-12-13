@@ -1,6 +1,7 @@
 ---
 title: "The Twilight of the Token: From Metering Unit to Latent Intent"
-description: "Tokens may fade like early internet KB billing: unit prices crash, tokenizers get bypassed, and agents begin exchanging latent intents while language stays the human interface."
+description: "Why turn an idea into words if only another model will read it? Experiments in latent communication test whether agents can skip that step."
+searchTitle: "Do AI Agents Need Tokens? From Token Pricing to Latent Communication"
 pubDate: 2026-07-27
 category: research
 tags: ["token", "latent space", "multi-agent", "LLMflation", "Coconut", "intent-centric"]
@@ -11,7 +12,7 @@ draft: false
 
 When early internet traffic was billed by the kilobyte, KB felt like hard currency. Once bandwidth got cheap, nobody talked about “a few KB” anymore. Billing shifted toward content, services, and subscriptions; traffic sank into an invisible implementation detail.
 
-Over the past three years, generative AI has pushed the “token” into a similar role: an engineering segmentation unit, a line item on price sheets, and often the narrative protagonist. The open question is whether tokens will recede like KB—or remain center stage for a long time.
+Over the past three years, generative AI has pushed the “token” into a similar role: an engineering segmentation unit, a line item on price sheets, and often the narrative protagonist. The open question is whether [tokens](/article/中国-token-出海-玩家-竞争与机会/) will recede like KB—or remain center stage for a long time.
 
 A more radical thread has appeared alongside that question. Some research argues that natural language—and even token-mediated reasoning—may not be necessary for agents to operate. What machines truly exchange and settle might be “intent” in latent space; language would be only the occasional surface interface.
 

@@ -1,6 +1,6 @@
 ---
 title: "The SEC’s Innovation Exemption: a five-year pass for tokenized U.S. stocks"
-description: "On 17 September 2026 the SEC issued a five-year Innovation Exemption: permissioned venues may trade tokenized NMS stocks in AMM pools. It is not a new law, and it does not legalize synthetics or open DEXs."
+description: "Which tokenized stocks and trading venues does the SEC’s five-year exemption cover? A look at its conditions and why synthetic shares are different."
 pubDate: 2026-09-18
 category: insights
 locale: en
@@ -40,7 +40,7 @@ For several years, the part of real-world asset tokenization (RWA) that could sc
 
 For venues, the scarce asset is the right to run a permissioned AMM as a TSV inside the United States for five years. Fills, outages, complaints, and audit trails in that window will feed the next round of rules. Miss the window and you wait for formal rulemaking, or stay offshore.
 
-For market-making and custody, the dealer relief covers supplying proprietary capital of tokenized NMS stock into an AMM. It does not automatically reclassify every on-chain market-making book. Quoting to customers and committing capital are named as dealer indicators. Banks, brokers, and stablecoin issuers will still ask the unglamorous questions: where settlement finality sits, who stands in default, and how on-chain interests reconcile to DTC books. Those are institutional frictions the exemption does not answer.
+For market-making and custody, the dealer relief covers supplying proprietary capital of tokenized NMS stock into an AMM. It does not automatically reclassify every on-chain market-making book. Quoting to customers and committing capital are named as dealer indicators. Banks, brokers, and [stablecoin](/article/web2-5春秋-usdc下场做arc-rwa公链群雄逐鹿/) issuers will still ask the unglamorous questions: where settlement finality sits, who stands in default, and how on-chain interests reconcile to DTC books. Those are institutional frictions the exemption does not answer.
 
 For listed companies, the 30-day objection period turns issuers from bystanders into gatekeepers. Some may treat tokenization as an investor-relations tool. Others will veto. That will cap how rich the on-chain name set can become, especially where management worries about voting, shorting, or brand risk.
 

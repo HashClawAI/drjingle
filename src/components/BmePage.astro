@@ -6,7 +6,8 @@ const zh=locale==='zh';
 const title=zh?'BME · Canton 经济研究终端':'BME · Canton Observatory';
 const description=zh?'跟踪 Canton Coin 铸造、销毁、供应量对账与市场流动性，探索政策和价格情景。':'Explore Canton Coin issuance, burn, supply reconciliation, liquidity and conditional price scenarios.';
 ---
-<BaseLayout {locale} {title} {description} navCurrent="bme">
+<BaseLayout {locale} {title} {description} navCurrent="bme"
+  searchTitle={zh ? 'Canton Coin 数据：CC 铸造、销毁与供应量 | BME' : 'Canton Coin Supply, Minting and Burn Dashboard | BME'}>
   <div class="dj-shell bme-wrap">
     <div class="bme-head"><h1>{title}</h1><p>{description}</p></div>
     <div id="bme-terminal"><p role="status">{zh?'正在读取主网研究数据…':'Loading mainnet research data…'}</p></div>

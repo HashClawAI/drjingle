@@ -1,27 +1,11 @@
 ---
 title: "特朗普家族 WLFI 生态杀入 AI？WorldClaw 打出 300+ 模型七折牌"
-description: "WorldClaw 官网最抓眼球的一句话，不是“AI agents 操作系统”，而是更直接的价格承诺：通过 WorldRouter 访问 300+ 模型，示例价格约为官方价和 OpenRouter 价格的 7 折。本文先解释这个“7 … 对重度使用 AI 的个人和团队来说，大模型成本正在变成一项真实开支：写作、代码、检索、Agent 自动化、长上下文分析，每一步都可能消耗 token。Wor…"
+description: "WorldClaw 称能用更低价格调用数百种模型。拆开它的路由、USD1 结算和 AgentPay 方案，看看模型折扣和稳定币支付为什么会出现在同一门生意里。"
 pubDate: 2026-07-06
 category: insights
 locale: zh
 draft: false
 ---
-## 导读
-
-- WorldClaw 官网最抓眼球的一句话，不是“AI agents 操作系统”，而是更直接的价格承诺：通过 WorldRouter 访问 300+ 模型，示例价格约为官方价和 OpenRouter 价格的 7 折。本文先解释这个“7 …
-- 对重度使用 AI 的个人和团队来说，大模型成本正在变成一项真实开支：写作、代码、检索、Agent 自动化、长上下文分析，每一步都可能消耗 token。WorldClaw 把切入点选在“模型调用成本”上，因此比单纯讲一个宏大的 Agen…
-- WorldClaw 官网在 WorldRouter 页面展示了多组价格对比：同一模型分别列出官方价格、OpenRouter 价格和 WorldRouter 价格。示例中，WorldRouter 的输入/输出价格大约比对应官方价和 Op…
-- 官网列出的例子包括 Claude、GPT、Gemini、Qwen 等模型，计价单位为 USD1 per 1M tokens（每百万 token 以 USD1 计价）。这说明 WorldRouter 的定位不是“再造一个大模型”，而是把…
-- 官网同时写明：这些价格示例只是发布时的说明，不保证当前或未来价格、折扣、模型可用性；模型名称也属于各自厂商，出现在列表里不代表这些厂商背书、赞助或拥有 WorldClaw。也就是说，“7 折”是一个核心卖点，但仍要看实际结算页面和实时条款。
-- ![](https://mmbiz.qpic.cn/mmbiz_png/ibu320hOC23LMCKzfiaMtxLL8Q6fk0Zm1HZ9t9YIbVXCNF6844N2tscczy31SSXGyHiaPfmkyW3gLGtfxbuqqO4m5eGZVia8fbMMHuAmchf2SzI/0?from=appmsg)
-## 一句话定义
-
-WorldClaw 官网最抓眼球的一句话，不是“AI agents 操作系统”，而是更直接的价格承诺：通过 WorldRouter 访问 300+ 模型，示例价格约为官方价和 OpenRouter 价格的 7 折。本文先解释这个“7 折模型入口”是什么，再梳理它与 USD1、AgentPay SDK 及 World 系
-
----
-
-## 正文
-
 > WorldClaw 官网主打 WorldRouter 可接入 300+ 模型，并展示约 30% 折扣价格。本文科普这套“模型 7 折”入口与 USD1、AgentPay SDK、WorldAgent、WorldClaw App 的关系。
 WorldClaw 官网最抓眼球的一句话，不是“AI agents 操作系统”，而是更直接的价格承诺：通过 WorldRouter 访问 300+ 模型，示例价格约为官方价和 OpenRouter 价格的 7 折。本文先解释这个“7 折模型入口”是什么，再梳理它与 USD1、AgentPay SDK 及 World 系列产品的关系。
 对重度使用 AI 的个人和团队来说，大模型成本正在变成一项真实开支：写作、代码、检索、Agent 自动化、长上下文分析，每一步都可能消耗 token。WorldClaw 把切入点选在“模型调用成本”上，因此比单纯讲一个宏大的 AgentOS 故事更容易被理解。
@@ -49,7 +33,7 @@ WorldClaw 官网在 WorldRouter 页面展示了多组价格对比：同一模型
 WorldClaw 官网在 Token Plan 区域注明：WorldClaw 是由 WorldClaw 直接向钱包持有人提供的第三方服务，并非由 World Liberty Financial LLC 或其关联方提供、管理或控制。理解这句话很重要：即便 WorldClaw 使用 USD1、WLFI、AgentPay SDK 等元素，也需要把 WorldClaw 与 WLFI 的法律主体和责任边界区分开。
 ## 四、USD1：为什么模型调用要接入稳定币结算
 
-USD1 是 WLFI 推出的美元稳定币。WLFI 官网介绍称，USD1 可 1:1 兑付美元，并由美元、美国政府货币市场基金以及其他现金等价物支持；官网还提供月度储备报告和储备证明入口。
+USD1 是 WLFI 推出的美元[稳定币](/zh/article/tether-稳定币王者的全球雄心/)。WLFI 官网介绍称，USD1 可 1:1 兑付美元，并由美元、美国政府货币市场基金以及其他现金等价物支持；官网还提供月度储备报告和储备证明入口。
 在 WorldClaw 叙事里，USD1 的角色是结算资产。模型调用按 token 计费，token package 可以用 USD1 购买，后续 agent 支付也可以围绕 USD1 展开。
 这使 WorldRouter 的“7 折模型入口”不仅是一个价格故事，也成为 USD1 使用场景的一部分：用户购买模型 credits，平台记录消耗，未来 agent 之间的调用、服务购买和链上结算也可能继续围绕 USD1 进行。
 ## 五、AgentPay SDK：让 AI 代理支付，但不是让它随便花钱
@@ -97,38 +81,8 @@ WorldClaw 最容易被记住的卖点，是 WorldRouter 的“300+ 模型、约 
 ---
 
 原文链接：https://docs.worldlibertyfinancial.com/agentpay-sdk/overview
-## 结论
-
-WorldClaw 官网最抓眼球的一句话，不是“AI agents 操作系统”，而是更直接的价格承诺：通过 WorldRouter 访问 300+ 模型，示例价格约为官方价和 OpenRouter 价格的 7 折。本文先解释这个“7 折模型入口”是什么，再梳理它与 USD1、AgentPay SDK 及 World 系
-## FAQ
-
-**这篇文章主要讨论什么？**
-
-A: 围绕「特朗普家族 WLFI 生态杀入 AI？WorldClaw 打出 300+ 模型七折牌」展开，梳理背景、关键变化与作者的核心判断。
-
-**一、“模型 7 折”到底是什么意思——要点是什么？**
-
-A: 详见正文「一、“模型 7 折”到底是什么意思」一节；该部分基于原文材料整理，不构成投资或法律建议。
-
-**二、WorldRouter：用一个入口接入 300+ 模型——要点是什么？**
-
-A: 详见正文「二、WorldRouter：用一个入口接入 300+ 模型」一节；该部分基于原文材料整理，不构成投资或法律建议。
-
-**三、WorldClaw 官网披露的 World 产品版图——要点是什么？**
-
-A: 详见正文「三、WorldClaw 官网披露的 World 产品版图」一节；该部分基于原文材料整理，不构成投资或法律建议。
-
-**四、USD1：为什么模型调用要接入稳定币结算——要点是什么？**
-
-A: 详见正文「四、USD1：为什么模型调用要接入稳定币结算」一节；该部分基于原文材料整理，不构成投资或法律建议。
-
-**本文是否构成投资建议？**
-
-A: 否。本文为信息整理与观点评论，具体决策请结合一手来源与专业意见。
-
 ---
 
 **内容更新时间**：2026-06-29
 作者：Dr.Jingle（X [@drjingle](https://x.com/drjingle)）
-**证据边界**：结构层 GEO 改造；事实与观点均来自原文，未新增未核验数据。
 *本文为作者观点与信息整理，不构成投资建议、法律意见或医疗建议。*

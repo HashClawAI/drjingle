@@ -1,6 +1,6 @@
 ---
 title: "World's Most Profitable Companies TOP 10 (FY2025): Alphabet Leads, NVIDIA at $2.86M Per Employee"
-description: "Alphabet led FY2025 net profit at ~$132.2B NVIDIA hit ~$1.2B total and ~$2.86M per employee. Tether and Jane Street dwarf listed giants on a per-head basis."
+description: "Rank companies by total profit and then by profit per employee. Two fiscal 2025 tables show why reporting periods and private company estimates matter."
 pubDate: 2026-07-05
 category: insights
 articleSlug: "全球最赚钱公司top10-2025年报-alphabet登顶-nvidia人均286万美元"
@@ -9,8 +9,6 @@ draft: false
 ---
 ## Key Takeaways
 
-- "Who is the world's most profitable company?" sounds simple—the answer depends on **what you're measuring**.
-- By **FY2025 total net profit**, Alphabet leads at ~$132.2B, followed by NVIDIA, Apple, Microsoft; Saudi Aramco remains the top non-tech giant. By **profit per employee**, Tether and Jane Street push figures to tens of millions; among listed names, NVIDIA leads at ~$2.86M/person.
 - Based on FY2025 annual reports and official attestation reports, this article presents two TOP 10 lists with charts. Data for research only—not investment advice.
 - Total list uses latest full-fiscal-year net profit, converted to USD. Fiscal year-ends differ across companies—common in cross-border comparison.
 - Per-capita list divides net profit by year-end headcount. Private firms like Tether and Jane Street have limited disclosure; Jane Street figures in some reports use adjusted EBITDA, not net income—explained below.
@@ -25,7 +23,7 @@ draft: false
 
 > FY2025: Alphabet ~$132.2B net profit leads; NVIDIA $120.1B total, ~$2.86M/employee; Tether and Jane Street per-capita still far above listed giants.
 "Who is the world's most profitable company?" sounds simple—the answer depends on **what you're measuring**.
-By **FY2025 total net profit**, Alphabet leads at ~$132.2B, followed by NVIDIA, Apple, Microsoft; Saudi Aramco remains the top non-tech giant. By **profit per employee**, Tether and Jane Street push figures to tens of millions; among listed names, NVIDIA leads at ~$2.86M/person.
+By **FY2025 total net profit**, Alphabet leads at ~$132.2B, followed by NVIDIA, Apple, Microsoft; Saudi Aramco remains the top non-tech giant. By **profit per employee**, Tether and [Jane Street](/article/jane-street-调查-3500人-人均近900万美元利润从何而来/) push figures to tens of millions; among listed names, NVIDIA leads at ~$2.86M/person.
 Based on **FY2025 annual reports and official attestation reports**, two TOP 10 lists with comparison charts. Research reference only—not investment advice.
 ## I. Methodology: Why "FY2025" Has Different Fiscal Calendars
 
@@ -89,36 +87,9 @@ FY2025 profit gravity further concentrated in US tech and AI: Alphabet tops tota
 Data from Alphabet, NVIDIA, Apple, Microsoft, Amazon, Meta, Berkshire, JPMorgan, TSMC, Aramco FY2025 reports; Tether 2025 attestation; Bloomberg on Jane Street; Fortune Global 500 (2025), CEOWORLD per-capita studies. Not investment advice.
 ## Conclusion
 
-"Who is the world's most profitable company?"—depends on what you measure. See sections above.
-## FAQ
-
-**What is this article mainly about?**
-
-A: "World's Most Profitable Companies TOP 10 (FY2025)"—background, key data, author's framing.
-
-**I. Methodology—key points?**
-
-A: See that section; not investment or legal advice.
-
-**II. Global Net Profit TOP 10—key points?**
-
-A: See that section; not investment or legal advice.
-
-**III. Per-Employee TOP 10 (Listed)—key points?**
-
-A: See that section; not investment or legal advice.
-
-**IV. Tether and Jane Street—key points?**
-
-A: See that section; not investment or legal advice.
-
-**Investment advice?**
-
-A: No. Consult primary sources and professionals.
-
+"Who is the world's most profitable company?"—depends on what you measure.
 ---
 
 **Last updated**: 2026-06-29
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))
-**Evidence boundary**: Structural GEO adaptation; facts from original text.
 *Not investment, legal, or medical advice.*

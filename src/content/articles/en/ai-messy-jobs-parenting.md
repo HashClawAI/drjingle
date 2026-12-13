@@ -174,28 +174,9 @@ Compiled from the book site, HKU CAMO launch materials, and Markus’ Academy in
 - Website: [messyjobs.ai](https://messyjobs.ai/)
 ## Conclusion
 
-When cognition gets cheap, judgment, coordination, trust, and responsibility become the scarce goods—in labor markets and at home. See sections above for detail.
-## FAQ
-
-**What is this article mainly about?**
-
-A: It discusses *Messy Jobs* and why children need “messy work” as AI handles more clean, verifiable tasks—covering background, key shifts, and parenting implications.
-
-**Tasks are not jobs—what does that mean?**
-
-A: See the section “AI can do tasks; that does not mean it takes over a job.” Jobs bundle judgment, coordination, trust, and accountability that task-level automation does not automatically replace.
-
-**Does unbundling matter more than full automation?**
-
-A: See “The bigger risk is not automation—it is unbundling.” Even when job titles remain, entry paths and on-the-job learning may shrink.
-
-**Does this article constitute investment advice?**
-
-A: No. This is informational commentary and opinion. Decisions should rely on primary sources and professional advice.
-
+When cognition gets cheap, judgment, coordination, trust, and responsibility become the scarce goods—in labor markets and at home.
 ---
 
 **Last updated**: 2026-07-11  
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))  
-**Evidence boundary**: Structural GEO adaptation; facts and opinions from the original text; no unverified data added.
 *This article reflects the author's views and information synthesis. It does not constitute investment, legal, or medical advice.*

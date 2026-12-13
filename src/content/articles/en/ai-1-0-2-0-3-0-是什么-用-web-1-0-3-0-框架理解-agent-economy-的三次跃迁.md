@@ -1,6 +1,6 @@
 ---
 title: "AI 1.0 / 2.0 / 3.0: Mapping the Agent Economy with the Web 1.0 → 3.0 Framework"
-description: "Agent Economy: when agents gain memory and multi-step autonomy, humans, firms, and agents all become economic actors. This piece maps AI 1.0/2.0/3.0 to Web 1.0/2.0/3.0 — from Transformer (2017) to…"
+description: "What changes when software can finish a task instead of answering a question? The three eras of the web offer a loose analogy for the agent economy."
 pubDate: 2026-07-05
 category: insights
 series: ai-agent-pitfalls
@@ -9,9 +9,8 @@ articleSlug: "ai-1-0-2-0-3-0-是什么-用-web-1-0-3-0-框架理解-agent-econom
 locale: en
 draft: false
 ---
-# From Web 1.0 to Agent Economy: Three AI Eras
 
-In 2017, the Transformer paper landed. In 2022, ChatGPT put large models on every desktop.
+In 2017, the [Transformer](/labs/transformer-notes/en/) paper landed. In 2022, ChatGPT put large models on every desktop.
 If you only watch model leaderboards, AI looks like software that ships a new version every few months. Zoom out — **using the Web 1.0, 2.0, and 3.0 arc as a lens** — and a structural line appears:
 Technology breakthrough → new infrastructure → new property and governance rules.
 ## The recurring pattern
@@ -43,7 +42,7 @@ Users are no longer just readers — every chat and agent call retrains the plat
 **2025–2026 flashpoints:** agent identity, cross-platform memory, export controls, copyright, safety liability.
 ## AI 3.0 (next): Agent Economy needs new institutions
 
-**Agent Economy** = when agents hold persistent memory, pursue multi-step goals, and transact on behalf of principals, **agents become first-class economic actors** alongside people and firms.
+**[Agent Economy](/article/ai-agent-才是加密的终极用户/)** = when agents hold persistent memory, pursue multi-step goals, and transact on behalf of principals, **agents become first-class economic actors** alongside people and firms.
 That requires inventions Web 2.0 never needed:
 - **Agent identity & delegation** (who authorized this action?)
 - **Memory ownership** (portable context vs walled gardens)

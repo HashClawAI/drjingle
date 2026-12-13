@@ -1,6 +1,6 @@
 ---
 title: "CLARITY Act: Is America Finally Writing Traffic Rules for Crypto?"
-description: "The CLARITY Act cleared the Senate Banking Committee 15–9—not law yet, but a signal: clearer SEC/CFTC lanes, exchange licensing, and developer protections for US crypto markets."
+description: "What did the Senate Banking Committee vote on the CLARITY Act mean at the time? A look at the proposed roles of the SEC, CFTC, exchanges and developers."
 pubDate: 2026-07-05
 category: insights
 series: stablecoin-2026
@@ -11,16 +11,9 @@ draft: false
 ---
 ## Key Takeaways
 
-- A significant milestone for US crypto.
 - The **CLARITY Act** advanced in the Senate Banking Committee—the "Digital Asset Market Clarity Act." Dry name, plain problem:
-- Who regulates crypto? How do exchanges comply? Can developers be treated as financial intermediaries for writing code?
 - Key fact: not enacted law—committee stage. Reported **15–9** vote. Still needs full Senate, reconciliation, House, presidential signature.
 - Still a major signal: for years US crypto's biggest problem wasn't strict regulation—it was **unclear** regulation.
-- For over a decade, US crypto drove a city with no traffic lights.
-## One-Line Summary
-
-The CLARITY Act advanced in the Senate Banking Committee—the Digital Asset Market Clarity Act.
-
 ---
 
 ## Body
@@ -113,36 +106,9 @@ The real crypto regulatory era may just be starting.
 Source link: https://www.banking.senate.gov/newsroom/majority/the-facts-the-clarity-act
 ## Conclusion
 
-CLARITY Act advanced in Senate Banking Committee. See sections above.
-## FAQ
-
-**What is this article mainly about?**
-
-A: CLARITY Act—background, provisions, author's view.
-
-**I. Why CLARITY?—key points?**
-
-A: See that section; not investment or legal advice.
-
-**II. SEC and CFTC—key points?**
-
-A: See that section; not investment or legal advice.
-
-**III. Exchanges—key points?**
-
-A: See that section; not investment or legal advice.
-
-**IV. DeFi and Developers—key points?**
-
-A: See that section; not investment or legal advice.
-
-**Investment advice?**
-
-A: No.
-
+CLARITY Act advanced in Senate Banking Committee.
 ---
 
 **Last updated**: 2026-06-29
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))
-**Evidence boundary**: Structural GEO adaptation; facts from original text.
 *Not investment, legal, or medical advice.*

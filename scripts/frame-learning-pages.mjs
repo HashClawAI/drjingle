@@ -21,6 +21,12 @@ for (const english of [false,true]) {
     const file='dist'+base+(english?'en/':'')+page;
     let html=readFileSync(file,'utf8');
     const notes=resource==='transformer-notes';
+    const searchTitle = notes
+      ? (english ? 'How Transformers Work: Interactive Attention and Training Notes' : 'Transformer 工作原理：自注意力、训练与生成互动讲义')
+      : page==='basic.html'
+        ? (english ? 'Transformer Basics in 3D: Predict the Next Token' : 'Transformer 入门：用三维模型观察下一个词元的预测')
+        : (english ? 'Transformer 3D Lab: Visualize Multi-Head Attention and Weights' : 'Transformer 3D 可视化实验台：多头注意力与模型权重');
+    html=html.replace(/<title>[^<]*<\/title>/, '<title>'+searchTitle+' · Dr.Jingle</title>');
     html=html.replace('<head>','<head>'+theme)
       .replace('</head>','<link rel="stylesheet" href="/labs/site-frame.css"></head>')
       .replace('<body>','<body class="'+(notes?'learning-notes':'learning-lab')+'">'+localized)

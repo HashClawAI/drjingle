@@ -1,6 +1,7 @@
 ---
 title: "Stay Unhurried, Slow Down"
-description: "In an era where news races in milliseconds and trading is handed over to algorithms, speed itself has become a systemic fragility. Looking back at Y2K and today's anxiety over quantum computing breaking Bitcoin, what protects a system is never faster panic, but the deliberate latency that lets engineering land."
+description: "Could quantum computing catch Bitcoin off guard? The quieter story behind Y2K shows how years of engineering can change the ending of a crisis."
+searchTitle: "From Y2K to Bitcoin’s Quantum Risk: The Case for Slowing Down"
 pubDate: 2026-12-06
 category: insights
 locale: en

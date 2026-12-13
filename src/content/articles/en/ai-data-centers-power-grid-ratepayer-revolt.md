@@ -1,6 +1,6 @@
 ---
 title: "Unbuilt AI Data Centers Are Already Raising Power Bills for 65 Million Americans"
-description: "PJM Interconnection capacity prices surged from $28.92 to $329.17/MW-day in two years as speculative AI data center interconnection requests shifted $14.7 billion in standby grid costs onto residen…"
+description: "Why do unbuilt AI data centers affect household power bills? Look inside PJM’s capacity auctions and see who pays to keep spare generation ready."
 pubDate: 2026-11-07
 updatedDate: 2026-11-07
 category: insights

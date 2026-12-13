@@ -1,6 +1,7 @@
 ---
 title: "问AI一个简单问题，就能知道它是谁吗？一篇论文发现了大模型的“行为指纹”"
 description: "同样被要求随机说一个数字，GPT-4o偏爱42、37和57，Claude Sonnet 5偏爱47，Llama 3.3偏爱53，Qwen3-Max甚至30次都回答42。一项覆盖165个模型、32万次请求的研究发现，单词级回答分布可能成为审计大模型API的低成本行为指纹。"
+searchTitle: "如何识别 AI 模型？单词元行为指纹研究及其局限"
 pubDate: 2026-07-22
 category: research
 locale: zh

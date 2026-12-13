@@ -1,24 +1,12 @@
 ---
 title: "金融市场：AI的“终极训练场”"
-description: "- 在人工智能（AI）迅猛发展的时代，我们常常看到AI在棋类游戏、围棋甚至视频游戏中大放异彩，比如DeepMind的AlphaZero通过自学击败了人类顶尖高手。这些成就令人惊叹，但AI研究者们很快意识到：游戏环境虽严谨，却终究是“人造沙…"
+description: "让六个模型各带一笔钱走进真实市场，和让它们下棋有什么不同？从 Alpha Arena 的实验设计看，手续费、行情和短期运气为什么会让成绩单很难解释。"
+searchTitle: "Alpha Arena 是什么？用真实金融市场测试 AI 模型"
 pubDate: 2026-07-05
 category: insights
 locale: zh
 draft: false
 ---
-## 导读
-
-- ![](https://mmbiz.qpic.cn/mmbiz_png/Q6r8uQ3Lf8JuschUDROREgZDVibEVqQPoBVloCb5panJa6yk0jOUgeMm6UibHiaRHxjgcdDA6mpA1Ypz0RScQ4XDA/0?wx_fmt=png&from=appmsg)
-- [Trading Agent ]
-- 在人工智能（AI）迅猛发展的时代，我们常常看到AI在棋类游戏、围棋甚至视频游戏中大放异彩，比如DeepMind的AlphaZero通过自学击败了人类顶尖高手。这些成就令人惊叹，但AI研究者们很快意识到：游戏环境虽严谨，却终究是“人造沙…
-- 那么，哪里才是AI通往“超级智能”的最佳练兵场？答案或许就藏在全球金融市场的脉动之中。
-- 今天，我们来聊聊Nof1 Intelligence（简称Nof1），一家将金融市场视为AI“终极训练场”的前沿公司，以及它如何通过这项大胆创新，推动AI向更智能、更实用的方向进化。
-## 一句话定义
-
----
-
-## 正文
-
 > 微信公众号原文：https://mp.weixin.qq.com/s/Twg1rpX0qF0ax3iG01hbhA
 真正的钱
 ![](https://mmbiz.qpic.cn/mmbiz_png/Q6r8uQ3Lf8JuschUDROREgZDVibEVqQPoBVloCb5panJa6yk0jOUgeMm6UibHiaRHxjgcdDA6mpA1Ypz0RScQ4XDA/0?wx_fmt=png&from=appmsg)
@@ -61,21 +49,10 @@ Grok 4 模型排名第二，表现出了稳定的性能与较低的风险偏好�
 [  real world agent ]
 -END-
 ‍
-## FAQ
-
-**这篇文章主要讨论什么？**
-
-A: 围绕「金融市场：AI的“终极训练场”」展开，梳理背景、关键变化与作者的核心判断。
-
-**本文是否构成投资建议？**
-
-A: 否。本文为信息整理与观点评论，具体决策请结合一手来源与专业意见。
-
 ---
 
 **内容更新时间**：2026-06-30
 作者：Dr.Jingle（X [@drjingle](https://x.com/drjingle)）
-**证据边界**：结构层 GEO 改造；事实与观点均来自原文，未新增未核验数据。
 *本文为作者观点与信息整理，不构成投资建议、法律意见或医疗建议。*
 
 ---

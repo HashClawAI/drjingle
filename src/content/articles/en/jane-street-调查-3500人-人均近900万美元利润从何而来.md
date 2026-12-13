@@ -1,6 +1,6 @@
 ---
 title: "Jane Street Investigation: 3,500 People, ~$9M Profit Each—Where Does It Come From?"
-description: "In 2025 Jane Street's ~$39.6B net trading revenue topped JPMorgan with ~3,500 staff—~$9M company profit per head. ETF market making, OCaml, FPGA, and microwave links—not GPU walls—explain the stack."
+description: "Jane Street’s profit per employee is not a trader’s salary. Follow an ETF trade to see how pricing, software and inventory management fit together."
 pubDate: 2026-07-06
 category: insights
 articleSlug: "jane-street-调查-3500人-人均近900万美元利润从何而来"
@@ -139,36 +139,9 @@ Public-source compilation—not investment or trading advice. India regulatory c
 Original link: https://www.bloomberg.com/news/articles/2026-04-24/jane-street-snatches-wall-street-crown-with-record-39-6-billion-trading-haul
 ## Conclusion
 
-In 2025 a private trading firm with under 4,000 employees reported ~$39.6B net trading revenue. Adjusted EBITDA ~$31.2B and ~3,500 staff imply ~$9M company-level profit per person. See sections above for detail.
-## FAQ
-
-**What is this article mainly about?**
-
-A: It covers "Jane Street Investigation: 3,500 People, ~$9M Profit Each—Where Does It Come From?," summarizing background, key shifts, and the author's core views.
-
-What are the key points of "I. Four Who Left Susquehanna"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-What are the key points of "II. Financial Numbers: 2024 Doubling and 2025 Leap"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-**What are the key points of "Key disclosed metrics"?**
-
-A: See that section; based on source materials, not investment or legal advice.
-
-What are the key points of "What ~$9M per person means"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-**Does this article constitute investment advice?**
-
-A: No. It is informational commentary and opinion. Consult primary sources and professional advisors for decisions.
-
+In 2025 a private trading firm with under 4,000 employees reported ~$39.6B net trading revenue. Adjusted EBITDA ~$31.2B and ~3,500 staff imply ~$9M company-level profit per person.
 ---
 
 **Last updated**: 2026-06-29
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))
-**Evidence boundary**: Structural GEO adaptation; facts and views are from the original article with no unverified new data.
 *This article reflects the author's views and information compilation. It does not constitute investment, legal, or medical advice.*

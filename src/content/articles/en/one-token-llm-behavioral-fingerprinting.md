@@ -1,6 +1,7 @@
 ---
 title: "Can One Simple Question Reveal Which AI Model You Are Using?"
 description: "A study of 165 models and 326,047 API requests finds that single-token answer distributions can act as low-cost behavioral fingerprints—with important caveats."
+searchTitle: "Can You Identify an AI Model by Its Single-Token Fingerprint?"
 pubDate: 2026-07-22
 category: research
 locale: en

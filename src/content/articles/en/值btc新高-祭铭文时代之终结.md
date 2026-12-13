@@ -1,6 +1,6 @@
 ---
 title: "At BTC's New High, Marking the End of the Inscription Era"
-description: "From Ordinals and BRC-20 to Runes, Atomicals, CAT20, RGB++, and Alkanes—a builder's autopsy of Bitcoin inscription protocols: innovation, structural limits, and why the era is closing as RWA rises."
+description: "A builder looks back at Ordinals, BRC-20 and Runes, tracing how fees and the experience of minting shaped Bitcoin’s inscription boom."
 pubDate: 2026-07-06
 category: insights
 articleSlug: "值btc新高-祭铭文时代之终结"
@@ -9,16 +9,7 @@ draft: false
 ---
 ## Key Takeaways
 
-- "The Times 03/Jan/2009 Chancellor on brink of second bailout for banks."—carved in Bitcoin's genesis block, witnessing one era's beginning.
-- Now, as Bitcoin hits new highs, we witness another once-glorious era's end—inscriptions and runes.
-- From Ordinals' 2023 debut, BRC-20 mania, to Runes, Atomicals, CAT20, RGB++, Alkanes—Bitcoin ecosystem experienced an unprecedented "inscription revolution."
-- All tried to make Bitcoin more than value storage—a platform carrying diverse asset protocols.
-- When the party ends and reality shows, we face a harsh truth: inscription protocols' fundamental limits destined this beautiful tulip bubble.
 - As a builder who hand-implemented each protocol's low-level implementation, I witnessed the ecosystem from sprout to explosion to today's rational return.
-## One-Sentence Definition
-
-"The Times 03/Jan/2009 Chancellor on brink of second bailout for banks."—carved in Bitcoin's genesis block, witnessing one era's beginning.
-
 ---
 
 ## Body
@@ -27,7 +18,7 @@ draft: false
 **Preface**
 "The Times 03/Jan/2009 Chancellor on brink of second bailout for banks."—carved in Bitcoin's genesis block, witnessing one era's beginning.
 Now, as Bitcoin hits new highs, we witness another once-glorious era's end—inscriptions and runes.
-From Ordinals' 2023 debut, BRC-20 mania, to Runes, Atomicals, CAT20, RGB++, Alkanes—Bitcoin ecosystem experienced an unprecedented "inscription revolution."
+From [Ordinals](/article/比特币生态的零星思考/)' 2023 debut, BRC-20 mania, to Runes, Atomicals, CAT20, RGB++, Alkanes—Bitcoin ecosystem experienced an unprecedented "inscription revolution."
 All tried to make Bitcoin more than value storage—a platform carrying diverse asset protocols.
 When the party ends and reality shows, we face a harsh truth: inscription protocols' fundamental limits destined this beautiful tulip bubble.
 As a builder who deeply participated in inscription protocol development, hand-implementing each protocol's low-level implementation, I witnessed the ecosystem from sprout to explosion to today's rational return.
@@ -141,38 +132,11 @@ Like and follow—Shí Sì brings value from a technical perspective.
 Weekly blogger—star to avoid missing latest original views!
 ## Conclusion
 
-"The Times 03/Jan/2009 Chancellor on brink of second bailout for banks."—genesis block witness to one era's beginning. See sections above.
-## FAQ
-
-**What is this article mainly about?**
-
-A: Inscription era end at BTC new highs—protocol evolution and limits.
-
-**Ordinals section—Key points?**
-
-A: See "1.1 Ordinals"; based on source material—not investment or legal advice.
-
-**BRC-20 section—Key points?**
-
-A: See "1.2 BRC-20"; based on source material—not investment or legal advice.
-
-**Atomicals section—Key points?**
-
-A: See "1.3 Atomicals"; based on source material—not investment or legal advice.
-
-**Runes section—Key points?**
-
-A: See "1.4 Runes"; based on source material—not investment or legal advice.
-
-**Does this constitute investment advice?**
-
-A: No. Information synthesis and commentary—consult primary sources and professionals.
-
+"The Times 03/Jan/2009 Chancellor on brink of second bailout for banks."—genesis block witness to one era's beginning.
 ---
 
 **Last updated**: 2026-06-30
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))
-**Evidence boundary**: Structural GEO adaptation; facts and views from the original text only.
 *Author views and information synthesis only—not investment, legal, or medical advice.*
 
 ---

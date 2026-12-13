@@ -1,6 +1,7 @@
 ---
 title: "AI Agent Builders Are Falling Into a New Kind of Vanity Trap"
-description: "MIT NANDA finds 95% of enterprise GenAI spend shows no measurable ROI. Agent demos look like digital employees—but mistaking \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"I can build it\\\\\\\\\\\\\\\\\\\\…"
+description: "Another framework, another demo. How much work did the agent actually save? A builder’s look at the difference between tinkering and solving a customer’s problem."
+searchTitle: "Why AI Agent Demos Don’t Always Turn into Paying Customers"
 pubDate: 2026-07-05
 category: insights
 series: ai-agent-pitfalls
@@ -9,22 +10,6 @@ articleSlug: "ai-agent-玩家-正在掉进一种新的自嗨陷阱"
 locale: en
 draft: false
 ---
-## Key Takeaways
-
-- Many Agent builders today are in a subtle state.
-- They try new models, frameworks, plugins, workflows every day.
-- Browser automation today, MCP tomorrow, then Notion, Feishu, GitHub, email, databases all wired up. An Agent that researches, writes reports, makes slides, sends email looks one step from a "digital employee."
-- But many sense something is off.
-- Lots of workflows built; few used daily. Tutorials saved; still copy-paste manually. Weekly-report Agent built—but the company still holds the same meetings. Lead-finding Agent built—but nobody pays for those leads.
-- This isn't not knowing AI—it's knowing AI too well and falling into a new trap: mistaking "I can build it" for "it's valuable," "the flow runs" for "the business will pay."
-## One-Sentence Definition
-
-Many Agent builders today are in a subtle state.
-
----
-
-## Main Text
-
 Many Agent builders today are in a subtle state.
 They try new models, frameworks, plugins, workflows every day.
 Browser automation today, MCP tomorrow, then Notion, Feishu, GitHub, email, databases all wired up. An Agent that researches, writes reports, makes slides, sends email looks one step from a "digital employee."
@@ -32,7 +17,7 @@ But many sense something is off.
 Lots of workflows built; few used daily. Tutorials saved; still copy-paste manually. Weekly-report Agent built—but the company still holds the same meetings. Lead-finding Agent built—but nobody pays for those leads.
 This isn't not knowing AI—it's knowing AI too well and falling into a new trap: mistaking "I can build it" for "it's valuable," "the flow runs" for "the business will pay."
 That's the Agent builder vanity trap.
-MIT Project NANDA's 2025 *The GenAI Divide: State of AI in Business 2025* offers sober data: enterprises spent **$300–400B** on generative AI, but **95% of organizations saw no measurable financial return**. ~60% evaluated enterprise AI; ~20% piloted; only ~5% reached production with sustained P&L impact.
+[MIT Project NANDA](/article/ai-agent玩家的自嗨陷阱-95-的项目没赚到钱/)'s 2025 *The GenAI Divide: State of AI in Business 2025* offers sober data: enterprises spent **$300–400B** on generative AI, but **95% of organizations saw no measurable financial return**. ~60% evaluated enterprise AI; ~20% piloted; only ~5% reached production with sustained P&L impact.
 That doesn't mean 95% of AI tech is useless or 95% of people use AI wrong. More precisely: most projects never moved from "looks useful" to "produces measurable business outcomes."
 This article is not how to build Agents—it's a prior question: why do many Agents look stronger yet easier to become advanced vanity?
 
@@ -251,38 +236,8 @@ If you can't answer, the smartest Agent is just another refined vanity exercise.
 ---
 
 Note: Data mainly from MIT Project NANDA *The GenAI Divide: State of AI in Business 2025* and public interpretations. Author analysis—not investment or business advice.
-## Conclusion
-
-Many Agent builders today are in a subtle state. See sections above for detail.
-## FAQ
-
-**What is this article mainly about?**
-
-A: It covers "AI Agent Builders Are Falling Into a New Kind of Vanity Trap," summarizing background, key shifts, and the author's core views.
-
-What are the key points of "I. Agent Builders Today: Everyone Builds Systems, Few Collect Money"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-What are the key points of "II. Vanity Trap Is Not Mindset—It's Three Broken Layers"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-What are the key points of "III. Mini Case: Why a Sales Agent Dies Before Procurement"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-What are the key points of "IV. GenAI Divide Paradox: Employees Use It, Company Doesn't Earn"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-**Does this article constitute investment advice?**
-
-A: No. It is informational commentary and opinion. Consult primary sources and professional advisors for decisions.
-
 ---
 
 **Last updated**: 2026-06-29
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))
-**Evidence boundary**: Structural GEO adaptation; facts and views are from the original article with no unverified new data.
 *This article reflects the author's views and information compilation. It does not constitute investment, legal, or medical advice.*

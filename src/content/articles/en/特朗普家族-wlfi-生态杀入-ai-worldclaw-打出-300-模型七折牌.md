@@ -1,6 +1,6 @@
 ---
 title: "Trump Family WLFI Ecosystem Enters AI? WorldClaw Offers 300+ Models at ~30% Off"
-description: "WorldClaw's headline pitch is WorldRouter: 300+ models at roughly 30% below official and OpenRouter prices, tied to USD1 settlement and the AgentPay SDK for policy-bound agent payments."
+description: "WorldClaw advertises discounts across hundreds of AI models. What connects its routing service, USD1 settlement and the AgentPay pitch?"
 pubDate: 2026-07-06
 category: insights
 articleSlug: "特朗普家族-wlfi-生态杀入-ai-worldclaw-打出-300-模型七折牌"
@@ -52,7 +52,7 @@ But clarify: can users pin models? is auto-routing transparent? degradation at p
 Token Plan area notes: WorldClaw is a third-party service offered directly to wallet holders—not provided, managed, or controlled by World Liberty Financial LLC or affiliates. Even with USD1, WLFI, AgentPay SDK elements, separate WorldClaw from WLFI legal/operational boundaries.
 ## IV. USD1: Why Model Calls Use Stablecoin Settlement
 
-USD1 is WLFI's dollar stablecoin. WLFI says USD1 redeems 1:1 for USD, backed by dollars, US government money market funds, and cash equivalents; monthly reserve reports and PoR links provided.
+USD1 is WLFI's dollar [stablecoin](/article/tether-稳定币王者的全球雄心/). WLFI says USD1 redeems 1:1 for USD, backed by dollars, US government money market funds, and cash equivalents; monthly reserve reports and PoR links provided.
 In WorldClaw's narrative, USD1 is settlement asset. Model calls bill per token; packages buyable in USD1; future agent payments may center on USD1.
 So WorldRouter's "~30% off gateway" is not just pricing—it is a USD1 use case: buy credits, track consumption; future agent-to-agent calls and on-chain settlement may continue in USD1.
 ## V. AgentPay SDK: Agents Pay—But Not Freely
@@ -102,36 +102,9 @@ Informational public-source compilation only—not investment advice.
 Original link: https://docs.worldlibertyfinancial.com/agentpay-sdk/overview
 ## Conclusion
 
-WorldClaw's most eye-catching line is WorldRouter at ~30% off for 300+ models. See sections above for USD1, AgentPay SDK, and World products.
-## FAQ
-
-**What is this article mainly about?**
-
-A: It covers "Trump Family WLFI Ecosystem Enters AI? WorldClaw Offers 300+ Models at ~30% Off," summarizing background, key shifts, and the author's core views.
-
-What are the key points of "I. What ~30% Off Models Means"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-What are the key points of "II. WorldRouter: One Gateway to 300+ Models"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-What are the key points of "III. World Product Map on WorldClaw's Site"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-What are the key points of "IV. USD1: Why Model Calls Use Stablecoin Settlement"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-**Does this article constitute investment advice?**
-
-A: No. It is informational commentary and opinion. Consult primary sources and professional advisors for decisions.
-
+WorldClaw's most eye-catching line is WorldRouter at ~30% off for 300+ models.
 ---
 
 **Last updated**: 2026-06-29
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))
-**Evidence boundary**: Structural GEO adaptation; facts and views are from the original article with no unverified new data.
 *This article reflects the author's views and information compilation. It does not constitute investment, legal, or medical advice.*

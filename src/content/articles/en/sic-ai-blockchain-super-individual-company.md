@@ -1,6 +1,7 @@
 ---
 title: "SIC = AI + Blockchain: The Super Individual Company"
 description: "SIC combines AI-assisted production with blockchain-based coordination. How it differs from a one-person company, and where the economic case holds."
+searchTitle: "SIC vs. a One-Person Company: What AI and Blockchain Change"
 pubDate: 2026-10-24
 category: research
 locale: en
@@ -17,7 +18,7 @@ In [How I Became Both Chairman and General Manager](/article/我是怎么既当�
 
 Those questions are the starting point for **SIC = AI + Blockchain**. By SIC, I mean a *Super Individual Company*: a business led by one core individual, using AI to extend its production and operating capabilities, and blockchain to organize transactions, settlement, and rules for collaboration across independent parties.
 
-This is an organizational design concept proposed in this article. It is not an established academic classification or a new legal form. The plus sign expresses a design proposal: AI-enhanced production capabilities combined with blockchain-supported coordination. Whether that combination makes a good business is a question for operating results.
+This is an [organizational design](/article/原生组织-我们不是缺-ai-工具-而是缺一种新的组织想象/) concept proposed in this article. It is not an established academic classification or a new legal form. The plus sign expresses a design proposal: AI-enhanced production capabilities combined with blockchain-supported coordination. Whether that combination makes a good business is a question for operating results.
 
 ## The “one” in the old one-person company was often on the shareholder register
 

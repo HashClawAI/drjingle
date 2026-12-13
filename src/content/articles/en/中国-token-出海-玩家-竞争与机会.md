@@ -1,33 +1,18 @@
 ---
 title: "China's Token Go-Global: Players, Competition, and Opportunity"
-description: "Chinese AI inference goes global as token exports: model firms, clouds, compute, and compliance layers compete—profit pools in IaaS and high-value embedded tokens, not API resale."
+description: "Follow an overseas API request through Chinese data centers, model providers and resellers. Where does the money from a token sale actually go?"
+searchTitle: "How Chinese AI Models Reach Global Users: Tokens and Inference Costs"
 pubDate: 2026-07-05
 category: insights
 articleSlug: "中国-token-出海-玩家-竞争与机会"
 locale: en
 draft: false
 ---
-## Key Takeaways
-
-- Here, "token" means the AI inference billing unit. Going global means turning domestic power and compute into cross-border, pay-per-token digital services via large models.
-- Four player types (model companies / cloud vendors / compute layer / channel-compliance layer) compete on three tracks: direct API export, open-source ecosystem binding, and compliant cross-border delivery. Real money is in IaaS compute and high-value tokens embedded in core customer workflows—not generic API resale.
-- Chinese models' share of OpenRouter token consumption, 2026
-- MiniMax 2025 revenue from overseas markets
-- Alibaba Cloud MaaS revenue growth over 5 months
-- Volcano Doubao daily token call volume
-## One-Sentence Definition
-
-Here, "token" means the AI inference billing unit. Going global means turning domestic power and compute into cross-border, pay-per-token digital services via large models.
-
----
-
-## Main Text
-
 > Model companies, cloud vendors, channels, and compliance layers are reshaping AI inference services. Opportunity is not in reselling APIs but in packaging low-cost inference into deliverable outcomes.
 Here, "token" means the AI inference billing unit. Going global means turning domestic power and compute into cross-border, pay-per-token digital services via large models.
-### One-Line Landscape
+## One-Line Landscape
 
-Four player types (model companies / cloud vendors / compute layer / channel-compliance layer) compete on three tracks: direct API export, open-source ecosystem binding, and compliant cross-border delivery. Real money is in IaaS compute and high-value tokens embedded in core customer workflows—not generic API resale.
+Four player types (model companies / cloud vendors / compute layer / channel-compliance layer) compete on three tracks: direct API export, open-source ecosystem binding, and compliant cross-border delivery. Real money is in IaaS compute and high-value [tokens](/article/token-dusk-latent-intent/) embedded in core customer workflows—not generic API resale.
 60%+
 Chinese models' share of OpenRouter token consumption, 2026
 73%
@@ -71,35 +56,8 @@ On the token go-global table, model companies open markets, cloud vendors supply
 ---
 
 Original link: https://finance.sina.com.cn/money/fund/jjgsgd/2026-06-05/doc-iniakfhq8361729.shtml
-## FAQ
-
-**What is this article mainly about?**
-
-A: It covers "China's Token Go-Global: Players, Competition, and Opportunity," summarizing background, key shifts, and the author's core views.
-
-**What are the key points of "One-Line Landscape"?**
-
-A: See that section; based on source materials, not investment or legal advice.
-
-What are the key points of "Go-Global Player Map by Layer"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-What are the key points of "OpenRouter Weekly Token Consumption (Feb 2026)"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-**What are the key points of "Competitive Landscape"?**
-
-A: See that section; based on source materials, not investment or legal advice.
-
-**Does this article constitute investment advice?**
-
-A: No. It is informational commentary and opinion. Consult primary sources and professional advisors for decisions.
-
 ---
 
 **Last updated**: 2026-06-29
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))
-**Evidence boundary**: Structural GEO adaptation; facts and views are from the original article with no unverified new data.
 *This article reflects the author's views and information compilation. It does not constitute investment, legal, or medical advice.*

@@ -27,7 +27,7 @@ Open USD（OUSD）：由 Open Standard 治理、Visa/Stripe/140+ 机构联合背
 2026 年 6 月 30 日，Visa 加密业务负责人 **Cuy Sheffield** 在 X 发文：
 > Visa is joining Open Standard… with the mission of issuing Open USD, a shared stablecoin designed for the global financial system.
 同帖点名初始伙伴：Stripe、Coinbase、Mastercard、American Express、BlackRock、U.S. Bank、BBVA、Standard Chartered，以及 100+ 其他机构。
-这不是某家 crypto 公司的单打独斗——而是 **支付网络、银行、资管、科技、交易所** 在同一套稳定币基础设施上 **集体背书** 的信号。
+这不是某家 crypto 公司的单打独斗——而是 **支付网络、银行、资管、科技、交易所** 在同一套[稳定币](/zh/article/稳定币无法成为未来货币体系的支柱/)基础设施上 **集体背书** 的信号。
 ### Open Standard 是什么？
 
 **Open Standard** 是一家 **独立运营** 的组织，负责构建并治理 **Open USD（OUSD）** 稳定币体系。
@@ -59,7 +59,7 @@ Open USD（OUSD）：由 Open Standard 治理、Visa/Stripe/140+ 机构联合背
 综合 **The Block、SiliconANGLE** 等，参与方约 **140+**——覆盖 TradFi 支付 rails、银行、Big Tech、交易所、钱包五条线。
 ### 与 USDC、USDT 的关键差异
 
-稳定币市场长期由 **Circle（USDC）** 与 **Tether（USDT）** 主导。Open USD 的差异化集中在：
+稳定币市场长期由 **Circle（USDC）** 与 **[Tether](/zh/article/tether-稳定币王者的全球雄心/)（USDT）** 主导。Open USD 的差异化集中在：
 **1. 收益分配**
 - 储备收益 largely 留在 **发行方**；
 - **伙伴分润**——参与机构是储备利息的 **利益相关方**。

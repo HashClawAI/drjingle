@@ -1,6 +1,7 @@
 ---
 title: "The Narrow Gap of the Machine Economy: CanPay Wallets and the StackChan Robot"
-description: "CanPayAI integrated a mainnet wallet into the desktop robot StackChan. A wallet does not make the robot an independent economic actor. The near-term question sits in a narrow gap: machines can execute trades while humans still set goals and bear liability."
+description: "A StackChan robot can send funds with a CanPay wallet. Who sets the budget, chooses what to buy and takes responsibility when a payment goes wrong?"
+searchTitle: "Robot Payments: CanPay Wallets and the StackChan Experiment"
 pubDate: 2026-09-09
 category: research
 tags: ["machine economy", "CanPay", "StackChan", "agent wallet", "Canton", "AI agent"]
@@ -21,7 +22,7 @@ Our judgment is this: the subject most worth exploring in the near term is the n
 
 StackChan’s significance, first of all, is that it gives payment capability a perceptible body. It is based mainly on the M5Stack build that uses an ESP32-S3, with display, audio, and network connectivity.
 
-The focus of the machine economy is not whether the robot “owns money,” but how much authority it has obtained to dispose of funds: where a human issues instructions, where the machine forms a decision, who can approve a transaction, and who bears the final loss. Whether a machine can execute a person’s payment instructions one by one, and whether it can choose services on its own inside a budget, are different degrees of autonomy. Neither can be taken, on the strength of a wallet address alone, as proof that the machine now holds independent property rights or stands as a responsible legal subject.
+The focus of the [machine economy](/article/agent-red-packet-machine-economy/) is not whether the robot “owns money,” but how much authority it has obtained to dispose of funds: where a human issues instructions, where the machine forms a decision, who can approve a transaction, and who bears the final loss. Whether a machine can execute a person’s payment instructions one by one, and whether it can choose services on its own inside a budget, are different degrees of autonomy. Neither can be taken, on the strength of a wallet address alone, as proof that the machine now holds independent property rights or stands as a responsible legal subject.
 
 CanPay’s backend design follows exactly this pattern: human KYC; a human opens and holds the agent wallet; humans manage the spend-limit boundary of that wallet. The distinction matches the basic framework of research on machine economies. In *Machine economies*, published in *Electronic Markets*, Hartwich and colleagues separate the participants in economic interaction from the mode of governance: machines may trade automatically, while humans still write the rules and handle disputes. Automatic execution and human governance can coexist. [Hartwich et al., 2023](https://doi.org/10.1007/s12525-023-00649-0)
 

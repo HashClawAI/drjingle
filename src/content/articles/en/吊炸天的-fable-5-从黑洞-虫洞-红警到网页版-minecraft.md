@@ -1,20 +1,12 @@
 ---
 title: "Mind-Blowing Fable 5: Black Holes, Wormholes, Red Alert & Browser Minecraft"
-description: "Four stress tests—Interstellar-style Gargantua rendering, an Ellis wormhole, a web Red Alert RTS slice, and a Three.js voxel sandbox—show Fable 5 turning fuzzy ideas into runnable, playable, publis…"
+description: "Four hands-on Fable 5 tests put a black hole, a wormhole and two browser games on screen. How far does the model get beyond a convincing first frame?"
 pubDate: 2026-07-06
 category: insights
 articleSlug: "吊炸天的-fable-5-从黑洞-虫洞-红警到网页版-minecraft"
 locale: en
 draft: false
 ---
-## Key Takeaways
-
-- Over the past few days I ran four "acceptance test" experiments with Fable 5: an Interstellar-style Gargantua black hole render, a wormhole that crosses into another universe, a web Red Alert vertical slice, and a browser-run Minecraft-style voxel world.
-- These look like show-off demos but expose real model capability—they are not single-point coding tasks but mixed jobs: aesthetics, physics intuition, real-time rendering, interaction systems, game loops, performance trade-offs, and delivery format must all hold together.
-- After running the set, my takeaway is direct: Fable 5 doesn't just write code—it compresses a fuzzy idea into something runnable, viewable, playable, even publishable.
-- !video:Fable 5 black hole render video—58-second subtitled Gargantua flythrough
-- Interstellar-style Gargantua WebGL2 real-time rendering with full video and subtitles.
-- The black hole project is not a texture or CSS glow ring—it is a WebGL2 + GLSL real-time render page.
 ## One-Sentence Definition
 
 Over the past few days I ran four "acceptance test" experiments with Fable 5: an Interstellar-style Gargantua black hole render, a wormhole crossing into another universe, a web Red Alert vertical slice, and a browser Minecraft-style voxel world.
@@ -91,35 +83,8 @@ Local test project code and interaction effects— not product recommendation or
 ## Conclusion
 
 Four Fable 5 experiments: Gargantua black hole, wormhole, web Red Alert, browser Minecraft.
-## FAQ
-
-**What is this article mainly about?**
-
-A: Fable 5 stress tests across black hole, wormhole, Red Alert, and Minecraft projects.
-
-**Black hole section—Key points?**
-
-A: See "Black Hole: Not a Circle—Spatial Physics"; based on source material—not investment or legal advice.
-
-**Wormhole section—Key points?**
-
-A: See "Wormhole: Crossing as Perceptible Spatial Change"; based on source material—not investment or legal advice.
-
-**Red Alert Web section—Key points?**
-
-A: See "Red Alert Web: Not Just Looks—Full RTS Loop"; based on source material—not investment or legal advice.
-
-**WebCraft section—Key points?**
-
-A: See "WebCraft: Minecraft Is a Mature Pattern—Density Maxed Out"; based on source material—not investment or legal advice.
-
-**Does this constitute investment advice?**
-
-A: No. Information synthesis and commentary—consult primary sources and professionals.
-
 ---
 
 **Last updated**: 2026-06-29
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))
-**Evidence boundary**: Structural GEO adaptation; facts and views from the original text only.
 *Author views and information synthesis only—not investment, legal, or medical advice.*

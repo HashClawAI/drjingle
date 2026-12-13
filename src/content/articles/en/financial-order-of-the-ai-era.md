@@ -1,6 +1,7 @@
 ---
 title: "The Financial Order of the AI Era"
 description: "Follow an AI firm's dollar from model fees to compute contracts and bitcoin reserves to see who delivers the service and who actually pays for network security."
+searchTitle: "AI and Finance: Tokendollars, Compute Contracts and Bitcoin"
 pubDate: 2026-11-25
 category: research
 locale: en
@@ -37,7 +38,7 @@ The petrodollar describes an arrangement linking commodity trade, invoicing, inv
 
 Oil accounts for only part of the dollar’s international standing. The size of the US economy, the depth of its financial markets, the liquidity of Treasuries, legal institutions and the advantages of using a currency that others already accept all matter.
 
-Jensen’s tokendollar proposal extends this logic to AI. Its ingredients include overseas AI infrastructure, dollar pricing for intelligence services, token futures, data-centre financing, insurance and cross-border settlement in dollar stablecoins. From a US perspective, the attraction is clear. Even if the facilities that produce intelligence spread across many countries, the United States could continue to capture financial benefits if technical standards, financing, pricing and settlement remain tied to the dollar system.
+Jensen’s tokendollar proposal extends this logic to AI. Its ingredients include overseas AI infrastructure, dollar pricing for intelligence services, token futures, data-centre financing, insurance and cross-border settlement in dollar [stablecoins](/article/稳定币无法成为未来货币体系的支柱/). From a US perspective, the attraction is clear. Even if the facilities that produce intelligence spread across many countries, the United States could continue to capture financial benefits if technical standards, financing, pricing and settlement remain tied to the dollar system.
 
 There is a difficulty at the heart of the analogy. The oil trade has had decades to define what counts as a deliverable commodity. AI tokens have no comparable standard.
 

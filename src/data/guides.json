@@ -1,0 +1,147 @@
+[
+  {
+    "id": "canton-network",
+    "zh": {
+      "title": "Canton Network：银行怎样在链上协作？",
+      "intro": "一笔回购交易，两家机构要对得上账，竞争对手却不该看到报价。Canton 的设计从这个矛盾出发。先看 Daml 合约如何划定可见范围，再用研究终端核对 Canton Coin 的铸造与销毁。",
+      "note": "读融资新闻时，先分清拿到投资的公司、使用网络的机构和链上代币。三者回答的是三个不同的问题。",
+      "href": "/zh/bme/",
+      "label": "查看 Canton Coin 供应量与销毁数据"
+    },
+    "en": {
+      "title": "Canton Network: How Banks Share a Ledger",
+      "intro": "Two banks need to agree on a repo trade without giving every competitor a look at the price. Start with visibility in Daml contracts, then use the observatory to trace Canton Coin issuance and burn.",
+      "note": "A funding round tells you about a company. Network usage and the supply of its coin are separate questions that call for different evidence.",
+      "href": "/bme/",
+      "label": "Explore Canton Coin supply and burn"
+    },
+    "articles": [
+      "解析canton-network-隐私优先的机构级一层公链",
+      "canton-创建方再融-3-55-亿美元-华尔街上链不再只讲故事",
+      "web2-5春秋-usdc下场做arc-rwa公链群雄逐鹿",
+      "machine-economy-narrow-gap-stackchan-canpay"
+    ]
+  },
+  {
+    "id": "ai-agents",
+    "zh": {
+      "title": "AI Agent 与机器经济：谁替机器人付钱？",
+      "intro": "两个智能体在群里抢了十轮红包。看起来，它们已经会赚钱了。把账本翻回第一页，谁给它们装了钱包，谁定了比赛规则，谁又能叫停下一笔付款？",
+      "note": "从红包实验读到桌面机器人，留意每一步是谁在做决定。再把这张分工表带回公司，看看哪些工作可以放心交出去。",
+      "href": "/zh/series/ai-agent-pitfalls/",
+      "label": "继续读：AI Agent 的现实陷阱"
+    },
+    "en": {
+      "title": "AI Agents and the Machine Economy",
+      "intro": "Two agents played ten rounds of a red envelope game. It looked as if they were earning money. Go back to the first entry in the ledger: who funded the wallets, set the rules and could stop the next payment?",
+      "note": "Follow the decisions from a chat room to a desktop robot. Then try the same exercise at work: which decisions would you actually delegate?",
+      "href": "/series/ai-agent-pitfalls/",
+      "label": "Read the AI Agent Pitfalls series"
+    },
+    "articles": [
+      "agent-red-packet-machine-economy",
+      "machine-economy-narrow-gap-stackchan-canpay",
+      "ai-agent-才是加密的终极用户",
+      "我是怎么既当董事长又当总经理的",
+      "sic-ai-blockchain-super-individual-company",
+      "让-agent-学会忘记-为什么比让它记住更难"
+    ]
+  },
+  {
+    "id": "bitcoin",
+    "zh": {
+      "title": "比特币研究：早期区块、矿工费与铭文",
+      "intro": "一枚早期挖出的比特币多年没动过，能说明它属于中本聪吗？Patoshi 研究尝试从区块里找出规律。监控台把两份候选名单摆在一起，也标出了它们意见不合的地方。",
+      "note": "先挑一个区块核对原始交易。链上能查到一笔奖励是否花过，却不会替你写出矿工的姓名。读铭文之争时，也可以把技术记录与人们的解释分开。",
+      "href": "/zh/patoshi/",
+      "label": "在 Patoshi 监控台核对早期区块"
+    },
+    "en": {
+      "title": "Bitcoin: Early Blocks, Mining Fees and Inscriptions",
+      "intro": "Does an untouched early block reward belong to Satoshi? Patoshi research looks for patterns in mining activity. The monitor compares two candidate lists and shows where they disagree.",
+      "note": "Pick a block and inspect its original transaction. A spending record does not identify a miner. That distinction between observation and interpretation also helps when reading the inscriptions debate.",
+      "href": "/patoshi/",
+      "label": "Compare early blocks in the Patoshi monitor"
+    },
+    "articles": [
+      "我眼中的比特币-一种数字形态的能量块",
+      "值btc新高-祭铭文时代之终结",
+      "比特币生态的零星思考",
+      "比特币社区面临分裂",
+      "stay-unhurried-slow-down"
+    ]
+  },
+  {
+    "id": "rwa",
+    "zh": {
+      "title": "RWA 代币化：从纸质证券到链上结算",
+      "intro": "把一座桥分成一万枚代币，买下一枚的人得到什么？一份收费收入、一笔债权，还是仅仅一条记录？现实世界资产（RWA）上链，先要说清代币和桥之间那份约定。",
+      "note": "先看纸质股票走向电子交易时省下了哪些步骤，再看基础设施融资的案例。转让一枚代币很快，找到愿意接手的买家却是另一回事。",
+      "href": "/zh/topics/canton-network/",
+      "label": "延伸阅读：Canton 的交易隐私"
+    },
+    "en": {
+      "title": "RWA Tokenization: From Paper to Settlement",
+      "intro": "Imagine a bridge split into ten thousand tokens. Does one token give you a share of the tolls, a claim on a loan or just a record? Real-world asset tokenization starts with the agreement connecting the token to the bridge.",
+      "note": "Start with the steps that disappeared when stock trading went electronic. Then look at infrastructure financing. Transferring a token quickly and finding a buyer for it are two different problems.",
+      "href": "/topics/canton-network/",
+      "label": "Explore privacy on Canton Network"
+    },
+    "articles": [
+      "从纸质到区块链-交易系统的演进与rwa代币化的前景-4000字长文",
+      "基础设施代币化的潜力与挑战",
+      "web2-5春秋-usdc下场做arc-rwa公链群雄逐鹿",
+      "sec-innovation-exemption-tokenized-nms-stock",
+      "阿里云rwa与稳定币峰会vip晚宴主题演讲"
+    ]
+  },
+  {
+    "id": "stablecoins",
+    "zh": {
+      "title": "稳定币：一美元从哪里来，又怎样赎回？",
+      "intro": "你付出一美元，钱包里多了一枚稳定币。那张钞票后来去了哪里？从 USDT 的发行方读起，再看 Open USD 想把哪些工作交给不同机构共同完成。",
+      "note": "把发行、储备和赎回分开看。即使支付顺利完成，谁能换回美元、按什么条件换，仍要回到具体的发行条款。",
+      "href": "/zh/series/stablecoin-2026/",
+      "label": "继续读：稳定币系列"
+    },
+    "en": {
+      "title": "Stablecoins: Who Backs a Digital Dollar?",
+      "intro": "You hand over a dollar and a token appears in your wallet. Where did the dollar go? Start with the issuer of USDT, then compare the roles different institutions propose to share under Open USD.",
+      "note": "Separate issuance, reserves and redemption. Even after a payment clears, the terms of each issuer determine who can redeem a token and on what conditions.",
+      "href": "/series/stablecoin-2026/",
+      "label": "Read the stablecoin series"
+    },
+    "articles": [
+      "tether-稳定币王者的全球雄心",
+      "140-家巨头联手-open-usd-visa-入局的-共享稳定币-是什么",
+      "稳定币无法成为未来货币体系的支柱",
+      "天才法案-与新东印度公司-美元稳定币将如何挑战现有法币体系及国家形态",
+      "web2-5春秋-usdc下场做arc-rwa公链群雄逐鹿"
+    ]
+  },
+  {
+    "id": "ai-research",
+    "zh": {
+      "title": "AI 研究：从 Transformer 到 DeepSeek",
+      "intro": "给模型一个开头，它怎样挑出下一个词元？在三维实验台上转一转模型，点开一次乘法和求和，再回头读研究论文里的注意力、模型指纹与潜空间通信。",
+      "note": "模型实验可以重复，会议转述却未必能还原每句话。读到梁文锋和 DeepSeek 的几篇文章时，请留意它们各自引用的是哪一份材料。",
+      "href": "/labs/transformer-3d/",
+      "label": "打开 Transformer 三维实验台"
+    },
+    "en": {
+      "title": "AI Research: From Transformers to DeepSeek",
+      "intro": "Give a model a prompt. How does it choose the next token? Rotate a Transformer in the 3D lab and inspect the sums behind a prediction before reading about attention, model fingerprints and latent communication.",
+      "note": "A model test can be repeated. A secondhand account of a meeting cannot establish the exact wording. The DeepSeek articles identify the material behind each reading of Liang Wenfeng’s remarks.",
+      "href": "/labs/transformer-3d/en/",
+      "label": "Open the Transformer 3D lab"
+    },
+    "articles": [
+      "问ai一个简单问题-一篇论文发现了大模型的行为指纹",
+      "token-dusk-latent-intent",
+      "liang-wenfeng-52-views",
+      "liang-wenfeng-meeting-essentials",
+      "deepseek-restraint-strategy",
+      "最危险的-ai-是那个永远让你感觉自己没错的-ai"
+    ]
+  }
+]

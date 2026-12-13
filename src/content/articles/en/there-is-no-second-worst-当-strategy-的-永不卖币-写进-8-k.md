@@ -1,6 +1,6 @@
 ---
 title: "There Is No Second Worst: When Strategy's \"Never Sell\" Lands in an 8-K"
-description: "On June 29, 2026 Strategy authorized BTC sales via a Digital Credit Capital Framework—32 BTC sold in May, up to $1.25B more allowed. The DAT \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"never se…"
+description: "Why would Strategy sell bitcoin after years of holding it? Its 8-K filing shows where cash reserves, preferred dividends and buybacks enter the decision."
 pubDate: 2026-07-05
 category: insights
 articleSlug: "there-is-no-second-worst-当-strategy-的-永不卖币-写进-8-k"
@@ -9,11 +9,7 @@ draft: false
 ---
 ## Key Takeaways
 
-- On June 29, 2026, Michael Saylor's Strategy (formerly MicroStrategy) did something almost unthinkable in recent years—in a press release and SEC 8-K:
-- Formally authorized selling Bitcoin under specific conditions.
-- Not metaphor, not "borrow fiat against BTC collateral"—the **BTC Monetization Program**: monetize treasury BTC to fund USD reserves, preferred dividends, and securities buybacks.
 - If you've heard Saylor preach, you know the maxim repeated endlessly:
-- "There is no second best."
 - Meaning: at the money/property layer, Bitcoin has no equal substitute; everything else is a distant second.
 ## One-Sentence Definition
 
@@ -23,7 +19,7 @@ On June 29, 2026, Strategy did in a press release and SEC 8-K what seemed unthin
 
 ## Body
 
-On June 29, 2026, Michael Saylor's **Strategy** (formerly MicroStrategy) did something almost unthinkable in recent years—in a press release and **SEC 8-K**:
+On June 29, 2026, [Michael Saylor](/article/michael-saylor-未来十年是数字黄金热潮-digital-gold-rush/)'s **Strategy** (formerly MicroStrategy) did something almost unthinkable in recent years—in a press release and **SEC 8-K**:
 Formally authorized selling Bitcoin under specific conditions.
 Not metaphor, not "borrow fiat against BTC collateral"—the **BTC Monetization Program**: monetize treasury BTC to fund USD reserves, preferred dividends, and securities buybacks.
 If you've heard Saylor preach, you know the maxim:
@@ -150,37 +146,10 @@ But the **8-K already says the second half**:
 Public-source synthesis and commentary—not investment advice. BTC and MSTR/Strategy securities are volatile—independent judgment required.
 ## Conclusion
 
-June 29, 2026 Strategy authorized conditional Bitcoin sales in press release and 8-K. See sections above.
-## FAQ
-
-**What is this article mainly about?**
-
-A: Strategy's "never sell" doctrine vs. 2026 BTC Monetization Program.
-
-**Old gospel section—Key points?**
-
-A: See "I. Old Gospel"; based on source material—not investment or legal advice.
-
-**Five-part framework section—Key points?**
-
-A: See "II. June 2026"; based on source material—not investment or legal advice.
-
-**Sell authorization details—Key points?**
-
-A: See table under "How Much Sell Authorization?"; based on source material—not investment or legal advice.
-
-**32 BTC sold section—Key points?**
-
-A: See "III. Breach Didn't Happen in One Day"; based on source material—not investment or legal advice.
-
-**Does this constitute investment advice?**
-
-A: No. Information synthesis and commentary—consult primary sources and professionals.
-
+June 29, 2026 Strategy authorized conditional Bitcoin sales in press release and 8-K.
 ---
 
 **Original WeChat article**: [There Is No Second Worst](https://mp.weixin.qq.com/s/CCGQNq4MNEUO8tOq43NvvQ)
 **Last updated**: 2026-06-30
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))
-**Evidence boundary**: Structural GEO adaptation; facts and views from the original text only.
 *Author views and information synthesis only—not investment, legal, or medical advice.*

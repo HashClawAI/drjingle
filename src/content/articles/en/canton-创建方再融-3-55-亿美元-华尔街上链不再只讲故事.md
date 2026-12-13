@@ -1,6 +1,6 @@
 ---
 title: "Canton Creator Raises $355M: Wall Street On-Chain Moves Beyond Storytelling"
-description: "Digital Asset closed $355M led by a16z crypto to scale Canton—shared institutional infrastructure with configurable privacy. A signal that regulated finance on-chain is shifting from demos to infra…"
+description: "Digital Asset raised $355 million to expand Canton. Why would banks want a shared settlement network that keeps each participant’s positions private?"
 pubDate: 2026-07-06
 category: insights
 articleSlug: "canton-创建方再融-3-55-亿美元-华尔街上链不再只讲故事"
@@ -9,21 +9,12 @@ draft: false
 ---
 ## Key Takeaways
 
-- If RWA and institutional on-chain felt like a long roadshow these past years, Canton just received another heavyweight ticket.
 - On June 11, 2026, Digital Asset announced $355M in funding. The company created Canton and is a founding member of the Canton Foundation. a16z crypto led; participants include…
-- This is not ordinary "another crypto company raised money."
-- It reads more like a signal: institutional finance on-chain is moving from concept demos to infrastructure competition.
-- Per Digital Asset's release, funds support Canton's next growth phase: expanding the ecosystem, deepening developer and institution participation, and onboarding more assets, applications, and regulated workflows.
-- Digital Asset positions Canton clearly: capital markets need shared infrastructure while preserving privacy, compliance, control, and interoperability. Public chains excel at openness but weak on institutional privacy; private chains excel at control but create silos. Canton targets the hard middle…
-## One-Sentence Definition
-
-If RWA and institutional on-chain felt like a long roadshow these past years, Canton just received another heavyweight ticket.
-
 ---
 
 ## Body
 
-If RWA and institutional on-chain felt like a long roadshow these past years, Canton just received another heavyweight ticket.
+If RWA and institutional on-chain felt like a long roadshow these past years, [Canton](/article/解析canton-network-隐私优先的机构级一层公链/) just received another heavyweight ticket.
 On June 11, 2026, Digital Asset announced **$355M in funding**. The company created Canton and is a founding member of the Canton Foundation. **a16z crypto** led; participants span traditional finance, trading firms, infrastructure companies, and crypto-native capital—including ABN Amro, ADIA-affiliated entities, Apollo Funds, BNP Paribas, Broadridge, Citadel Securities, CME Ventures, Coinbase Ventures, HSBC, Optiver, Polychain, S&P Global, SBI Group, SoFi, Tradeweb, William Blair, and others.
 This is not ordinary "another crypto company raised money."
 It reads more like a signal: institutional finance on-chain is moving from concept demos to infrastructure competition.
@@ -92,35 +83,8 @@ Public-source synthesis and industry commentary—not investment or token tradin
 ## Conclusion
 
 If RWA and institutional on-chain felt like a long roadshow, Canton just received another heavyweight ticket.
-## FAQ
-
-**What is this article mainly about?**
-
-A: Canton creator Digital Asset's $355M raise—background, key changes, and the author's core views.
-
-**Where is the money going?—Key points?**
-
-A: See the "Where Is the Money Going?" section; based on source material—not investment or legal advice.
-
-**What makes Canton different?—Key points?**
-
-A: See "What Makes Canton Different?"; based on source material—not investment or legal advice.
-
-**Why does this round matter?—Key points?**
-
-A: See "Why Does This Round Matter?"; based on source material—not investment or legal advice.
-
-**Canton Coin's role?—Key points?**
-
-A: See "What Role Does Canton Coin Play?"; based on source material—not investment or legal advice.
-
-**Does this constitute investment advice?**
-
-A: No. Information synthesis and commentary—consult primary sources and professionals.
-
 ---
 
 **Last updated**: 2026-06-29
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))
-**Evidence boundary**: Structural GEO adaptation; facts and views from the original text only.
 *Author views and information synthesis only—not investment, legal, or medical advice.*

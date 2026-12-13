@@ -7,6 +7,7 @@ import { t, localeSwitchPath } from '@/lib/i18n';
 interface Props {
   locale: Locale;
   title: string;
+  searchTitle?: string;
   description: string;
   navCurrent?: NavKey;
   pageType?: 'website' | 'article';
@@ -24,6 +25,7 @@ interface Props {
 const {
   locale,
   title,
+  searchTitle,
   description,
   navCurrent = 'home',
   pageType = 'website',
@@ -115,7 +117,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [...baseGraph, ...e
     <link rel="alternate" type="application/feed+json" href={locale === 'zh' ? '/zh/feed.json' : '/feed.json'} title={`Dr.Jingle ${locale === 'zh' ? '中文' : 'English'} JSON Feed`} />
     <link rel="icon" href="/themes/drjingle-mirror/drjingle-logo-icon.png?v=6" type="image/png" />
     <link rel="stylesheet" href="/themes/drjingle-mirror/theme.css?v=44" />
-    <title>{siteTitle}</title>
+    <title>{searchTitle ? `${searchTitle} · ${tr.siteName}` : siteTitle}</title>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   </head>
   <body class="dj-body">

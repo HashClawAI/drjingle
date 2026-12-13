@@ -1,6 +1,6 @@
 ---
 title: "Cry Wolf: Anthropic's Alarmism Comes Home to Roost"
-description: "Anthropic pulled Fable 5 and Mythos 5 globally after three days—export controls it couldn't operationalize. Years of existential AI rhetoric met the same national-security logic turned inward."
+description: "The withdrawal of Fable 5 and Mythos 5 put Anthropic’s public warnings about AI risk alongside the practical difficulty of enforcing export restrictions."
 pubDate: 2026-07-05
 category: insights
 articleSlug: "狼来了-anthropic-危言耸听-自食其果"
@@ -9,21 +9,12 @@ draft: false
 ---
 ## Key Takeaways
 
-- June 12, 2026, Anthropic shut down Fable 5 and Mythos 5 for global users.
-- Models launched June 9—lived **three days**.
-- Official reason: export control order banning **any foreign national** from use—including people in the US and Anthropic's own foreign employees. Company said it couldn't **verify nationality in real time** across hundreds of millions of users—**pulled for everyone**.
 - Same period, plenty of **applause** in public discourse: those tired of AI "doom narratives" saw the company that **shouted threat loudestbitten** by the same **national security** rhetoric—a fable fulfilled.
-- Whether to applaud is debatable. One causal chain is **quite clear** in public facts—
-- Anthropic CEO Dario Amodei didn't occasionally discuss risk—he **systematically** elevated AI to **existential, civilizational** stakes.
-## One-Line Summary
-
-June 12, 2026, Anthropic shut down Fable 5 and Mythos 5 for global users.
-
 ---
 
 ## Body
 
-June 12, 2026, Anthropic shut down **Fable 5** and **Mythos 5** for global users.
+June 12, 2026, Anthropic shut down **[Fable 5](/article/吊炸天的-fable-5-从黑洞-虫洞-红警到网页版-minecraft/)** and **Mythos 5** for global users.
 Models launched **June 9**—lived **three days**.
 Official reason: export control order banning **any foreign national** from use—including people in the US and Anthropic's own foreign employees. Company said it couldn't **verify nationality in real time** across hundreds of millions of users—**pulled for everyone**.
 Same period, plenty of applause: those tired of AI "doom narratives" saw the company that shouted threat loudestbitten by the same national security rhetoric—a fable fulfilled.
@@ -105,36 +96,9 @@ But if storyline unchanged—words fuller, doors narrower, China/HK colder, riva
 Public source compilation and commentary; not investment advice.
 ## Conclusion
 
-June 12, 2026, Anthropic shut down Fable 5 and Mythos 5 globally. See sections above.
-## FAQ
-
-**What is this article mainly about?**
-
-A: "Cry Wolf: Anthropic's Alarmism Comes Home to Roost"—background, events, author's view.
-
-**Crying Wolf to the Max—key points?**
-
-A: See that section; not investment or legal advice.
-
-**For Mainland China and Hong Kong Users—key points?**
-
-A: See that section; not investment or legal advice.
-
-**Reaping What You Sow—key points?**
-
-A: See that section; not investment or legal advice.
-
-**A Closed System—key points?**
-
-A: See that section; not investment or legal advice.
-
-**Investment advice?**
-
-A: No.
-
+June 12, 2026, Anthropic shut down Fable 5 and Mythos 5 globally.
 ---
 
 **Last updated**: 2026-06-29
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))
-**Evidence boundary**: Structural GEO adaptation; facts from original text.
 *Not investment, legal, or medical advice.*

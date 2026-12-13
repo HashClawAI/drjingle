@@ -1,4 +1,5 @@
 import { discoveryArticles, site } from '../lib/discovery';
+import guides from '../data/guides.json';
 export async function GET() {
   const articles = await discoveryArticles();
   const lines = [
@@ -15,7 +16,9 @@ export async function GET() {
     `- [Article index](${site}/articles.json): filter by language, topicId, tags or title. Each fullTextUrl returns one Markdown body with author, dates and section links. Cite the HTML url or a section URL. translationUrl points to the other edition when available.`,
     `- [English RSS](${site}/rss.xml)`, `- [中文 RSS](${site}/zh/rss.xml)`,
     `- [Full-text corpus](${site}/llms-full.txt)`,
-    `- [Sitemap](${site}/sitemap-index.xml)`, '', '## Interactive resources', '',
+    `- [Sitemap](${site}/sitemap-index.xml)`, '', '## Research guides', '',
+    ...guides.map(g => `- [${g.en.title}](${site}/topics/${g.id}/) · [${g.zh.title}](${site}/zh/topics/${g.id}/)`),
+    '', '## Interactive resources', '',
     `- [Transformer 3D lab](${site}/labs/transformer-3d/en/) · [三维实验台](${site}/labs/transformer-3d/)`,
     `- [Transformer notes](${site}/labs/transformer-notes/en/) · [Transformer 互动讲义](${site}/labs/transformer-notes/)`,
     `- [BME · Canton Observatory](${site}/bme/) · [Canton 经济研究终端](${site}/zh/bme/)`,

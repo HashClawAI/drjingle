@@ -1,6 +1,6 @@
 ---
 title: "US–Iran Persian Gulf Conflict: Two-Month Evolution, Narrative Trends, and Risk Forecast (MAS Simulation)"
-description: "A MAS simulation projects US–Israel–Iran conflict over two months in three phases—low-intensity probing, Hormuz blockade, mediation/de-escalation—with narrative battles and opinion inflection point…"
+description: "A two-month multi-agent simulation explores how shipping disruptions, public opinion and mediation could interact in the Gulf. These are scenarios, not live reporting."
 pubDate: 2026-07-05
 category: insights
 articleSlug: "美伊波斯湾冲突未来2个月演化-舆论走向与风险预测报告-基于mas的模拟推演预测"
@@ -9,9 +9,7 @@ draft: false
 ---
 ## Key Takeaways
 
-- This simulation report shows US–Israel–Iran military conflict over the next two months moving through three phases: low-intensity confrontation, Hormuz blockade, and mediation/de-escalation. Narrative battles and two critical public-opinion inflection points will directly determine whether fighting spills over; mediation by mid-tier Gulf powers is the core variable for a soft landing.
 - ![](https://mmbiz.qpic.cn/sz_mmbiz_png/ibu320hOC23LfqR3KialroaqSEVWWvJg5oNyqnEZrlwW8wwMghZHVHB7CBrNZawxUPnILicSOZQzdriay13eh9FfhSWKHhXibyWA6M3nVHz8rmlI/640?wx_fmt=png&from=appmsg)
-- The Persian Gulf conflict path over two months shows a clear three-stage pattern, with distinct core events, actor behavior, and risk levels at each stage.
 - In phase one both sides keep conflict limited, probing red lines. The US–Israel camp will advance military aid and sanctions; within 72 hours of an aid bill passing the US will deliver Patriot systems and precision bombs to Israel, deploy THAAD to Middle East bases, and push UN Security Council consultations with UK, France, and Germany…
 - Signature events likely include sporadic US–Israel strikes on IRGC facilities, small-scale Iranian missile retaliation on Israeli border targets and US Middle East bases, launch of a Persian Gulf joint patrol initiative, and a first UNSC vote on an Iran-related draft.
 - Phase two enters a high-risk window with two possible paths. If US–Israel expand strikes to Iran's core red lines (e.g., civilian nuclear sites or urban targets causing mass casualties), Iran activates escalation plans—including broader strikes on Israel, full Hormuz blockade, and attacks on all US Middle East bases— sharply raising spillover risk.
@@ -26,9 +24,7 @@ This simulation report shows US–Israel–Iran conflict over two months in thre
 > WeChat original: https://mp.weixin.qq.com/s/2_x9Pri8HJF4-zSZVJVHKg
 This simulation report shows US–Israel–Iran military conflict over the next two months moving through three phases: low-intensity confrontation, Hormuz blockade, and mediation/de-escalation. Narrative battles and two critical public-opinion inflection points will directly determine whether fighting spills over; mediation by mid-tier Gulf powers is the core variable for a soft landing.
 ![](https://mmbiz.qpic.cn/sz_mmbiz_png/ibu320hOC23LfqR3KialroaqSEVWWvJg5oNyqnEZrlwW8wwMghZHVHB7CBrNZawxUPnILicSOZQzdriay13eh9FfhSWKHhXibyWA6M3nVHz8rmlI/640?wx_fmt=png&from=appmsg)
-# 01
-
-# Core Event Evolution Path Over Two Months
+## 01 · Core Event Evolution Path Over Two Months
 
 The Persian Gulf conflict path over two months shows a clear three-stage pattern, with distinct core events, actor behavior, and risk levels at each stage.
 ## Low-Intensity Probing Phase (Weeks 1–3)
@@ -45,15 +41,12 @@ International mediation intensifies: UNSC emergency consultations; Russia, China
 
 Conflict resolves into one of two outcomes—no middle ground. If mediation succeeds, US–Israel agree to ceasefire under military, economic, and narrative pressure; both sign a temporary truce under UN auspices on Hormuz transit rules, military boundaries, and sanctions adjustments; Iran pauses parts of nuclear R&D and restrains proxy attacks; US–Israel ease some unilateral sanctions; temperatures fall. If mediation fails and US–Israel launch full strikes on nuclear facilities—or Iran breaks weapons-grade enrichment thresholds—conflict escalates to regional war, possibly drawing in UNSC permanent members; global energy supply chains fracture severely.
 > "Phase three is the bifurcation stage: either multilateral mediation returns parties to the table with temporary ceasefire or transit rules and temperatures fall—or misjudgments stack, mass civilian casualties or direct involvement of UNSC permanent members occurs, and conflict spills across the Middle East."
-#
 ![](https://mmbiz.qpic.cn/mmbiz_jpg/ibu320hOC23KavjFdAT7RBnlGsmospQpAqkxV71KlsMv8fQ1x57yDPUHDRRNQsVd5HZgL6PUjaRqCwQdYMIdmrZL9ica5wlPZoy7466LywSMc/640?wx_fmt=jpeg)
-# Key Inflection Signals
+## Key Inflection Signals
 
 Three signal categories help identify path nodes early: (1) escalation inflection—US–Israel publicly announce strikes on civilian nuclear facilities, direct US strikes on Iranian homeland, or Iran announces Hormuz blockade; (2) de-escalation inflection—US–Israel halt air strikes, Iran signals ceasefire talks, UNSC passes a fair mediation resolution accepted by China and Russia; (3) narrative inflection—global spread of evidence of mass civilian casualties from Israeli strikes, or authoritative UN verification of international-law violations—global consensus pressures decision-makers and shifts conflict trajectory.
 > "De-escalation inflection signals include: large-scale US domestic protests against escalation forcing election-year policy shifts and public ceasefire intent—or a UNSC fair mediation resolution accepted by China, Russia, and others pushing both sides back to negotiations."
-# 02
-
-# Narrative Battles and Policy Choices of Core Actors
+## 02 · Narrative Battles and Policy Choices of Core Actors
 
 Narrative battles and policy choices align with the three-phase path. Different camps' framing, public statements, and policy adjustments show stage-specific differentiation; narrative outcomes are core variables for escalation or cooling.
 ## Narrative Battle in the Probing Phase
@@ -71,9 +64,7 @@ In weeks 7–8, narrative battles directly determine outcomes; opinion inflectio
 ## Policy Constraint Effects of Narrative Battles
 
 Public narratives constrain policy—not just propaganda tools. US–Israel "counter-terror/anti-nuclear" narratives, once globally entrenched, limit space to accept ceasefire without counter-evidence; Iran's "anti-hegemony self-defense" narrative prevents unilateral ceasefire without clear sanctions relief; China–Saudi–UAE mediation narratives provide moral legitimacy for shuttle diplomacy; Japan and other importers' statements affect energy-market expectations and economic pressure on all camps.
-# 03
-
-# Trigger Conditions and Policy Transmission of Key Opinion Inflection Points
+## 03 · Trigger Conditions and Policy Transmission of Key Opinion Inflection Points
 
 ## Three Core Trigger Categories
 
@@ -99,9 +90,7 @@ Neutral mediators convert all inflections into ceasefire opportunities—humanit
 ## Common Global Transmission Features
 
 All three inflection types impose rigid constraints beyond any single camp's will. Major civilian casualties limit military intensity and force avoidance of civilian targets; multilateral consensus makes UNSC resolutions a hard legal boundary—isolation risk for violations; Hormuz interruption spiking energy prices pressures all camps to accelerate mediation and restore transit. Together they form core opinion safety valves against full spillover—their sequence and stacking determine soft landing vs. malignant escalation.
-# 04
-
-# Core Trends and Potential Risk Warnings
+## 04 · Core Trends and Potential Risk Warnings
 
 ## Consensus Trends
 
@@ -137,37 +126,10 @@ Core risk control now requires cross-camp emergency communication for civilian-s
 ## Conclusion
 
 This simulation report shows US–Israel–Iran conflict over two months in three phases, with narrative battles and opinion inflection points determining spillover risk and Gulf mediation as the key soft-landing variable.
-## FAQ
-
-**What is this article mainly about?**
-
-A: It explores the US–Iran Persian Gulf two-month evolution, narrative trends, and risk forecast (MAS simulation), covering background, key developments, and the author's core views.
-
-**Low-Intensity Probing Phase (Weeks 1–3)—key points?**
-
-A: See the section "Low-Intensity Probing Phase (Weeks 1–3)"; based on source material; not investment or legal advice.
-
-Escalation and Parallel Mediation Phase (Weeks 4–6)—key points?
-
-A: See the section "Escalation and Parallel Mediation Phase (Weeks 4–6)"; based on source material; not investment or legal advice.
-
-**Bifurcation Phase (Weeks 7–8)—key points?**
-
-A: See the section "Bifurcation Phase (Weeks 7–8)"; based on source material; not investment or legal advice.
-
-**Narrative Battle in the Probing Phase—key points?**
-
-A: See the section "Narrative Battle in the Probing Phase"; based on source material; not investment or legal advice.
-
-**Does this article constitute investment advice?**
-
-A: No. This is informational commentary and opinion. Decisions should rely on primary sources and professional advice.
-
 ---
 
 **Last updated**: 2026-06-30
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))
-**Evidence boundary**: Structural GEO adaptation; facts and opinions are from the original text; no unverified data added.
 *This article reflects the author's views and information synthesis. It does not constitute investment, legal, or medical advice.*
 
 ---

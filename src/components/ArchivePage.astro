@@ -2,6 +2,8 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { articleHref, articleSlug, getPublishedArticles } from '@/lib/articles';
 import { topics, topicOf } from '@/lib/topics';
+import guides from '@/data/guides.json';
+import { localePath } from '@/lib/i18n';
 import type { Locale } from '@/lib/i18n';
 
 const { locale } = Astro.props as { locale: Locale };
@@ -37,6 +39,17 @@ const schema = {
         {groups.map(g => <a href={'#' + g.id}>{g[locale]} <small>{g.entries.length}</small></a>)}
       </nav>
     </header>
+    <section class="dj-related">
+      <h2 class="dj-section-title">{zh ? '研究专题' : 'Research guides'}</h2>
+      <div class="dj-related-list">
+        {guides.map((guide, i) => (
+          <a class="dj-related-link" href={localePath(locale, '/topics/' + guide.id)}>
+            <span class="dj-related-index">0{i+1} ↗</span>
+            <span class="dj-related-title">{guide[locale].title}</span>
+          </a>
+        ))}
+      </div>
+    </section>
     {groups.map(group => (
       <section id={group.id} class="dj-related">
         <h2 class="dj-section-title">{group[locale]}</h2>

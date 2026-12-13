@@ -1,6 +1,6 @@
 ---
 title: "New JPE Study: AI Is Widening the Wealth Gap—Why?"
-description: "A JPE 2026 paper using 50 countries over 20 years finds AI capital cuts labor's income share by 4.2 points since 2010, shifting returns to capital—especially in the US and China."
+description: "A temple buys machines and changes how it splits the proceeds. The story illustrates research on AI investment and labor’s share of income."
 pubDate: 2026-07-05
 category: research
 articleSlug: "顶刊jpe最新研究-ai正在让贫富差距越拉越大-原因是什么"
@@ -9,11 +9,6 @@ draft: false
 ---
 ## Key Takeaways
 
-- In the old days, a temple split its income 80% to working monks and 20% to public expenses and donor dividends.
-- Later the temple bought many AI machines—for milling rice, cleaning, bookkeeping, and writing documents—and the number of working monks fell sharply.
-- Now only 50% goes to the remaining monks; of the other 50%, 30% goes to donors who funded the AI machines and 20% stays with the temple.
-- Working monks earn less; contributing donors earn more—and the wealth gap widens.
-- This story is not fiction; it mirrors what is happening globally.
 - The Journal of Political Economy (JPE) published "AI Capital and the Labor Share: Global Evidence" in April 2026, using 20 years of macro data from 50 countries to show AI is reshaping global income distribution, sending money increasingly toward capital.
 ## One-Sentence Definition
 
@@ -67,37 +62,10 @@ How do you plan to allocate assets going forward? Share your views in the commen
 ## Conclusion
 
 In the old days, a temple split its income 80% to working monks and 20% to public expenses and donor dividends. Later the temple bought many AI machines, and the number of working monks fell sharply.
-## FAQ
-
-**What is this article mainly about?**
-
-A: It covers "New JPE Study: AI Is Widening the Wealth Gap—Why?," summarizing background, key shifts, and the author's core views.
-
-What are the key points of "The Temple's Splitting Rules"?
-
-A: See the "The Temple's Splitting Rules" section; based on source materials, not investment or legal advice.
-
-What are the key points of "How Did the Study Reach Its Conclusions?"?
-
-A: See that section; based on source materials, not investment or legal advice.
-
-**What are the key points of "Core Findings"?**
-
-A: See that section; based on source materials, not investment or legal advice.
-
-**What are the key points of "Implications for Us"?**
-
-A: See that section; based on source materials, not investment or legal advice.
-
-**Does this article constitute investment advice?**
-
-A: No. It is informational commentary and opinion. Consult primary sources and professional advisors for decisions.
-
 ---
 
 **Last updated**: 2026-06-30
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))
-**Evidence boundary**: Structural GEO adaptation; facts and views are from the original article with no unverified new data.
 *This article reflects the author's views and information compilation. It does not constitute investment, legal, or medical advice.*
 
 ---

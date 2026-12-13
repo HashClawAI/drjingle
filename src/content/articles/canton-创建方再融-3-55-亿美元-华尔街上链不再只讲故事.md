@@ -1,28 +1,12 @@
 ---
 title: "Canton 创建方再融 3.55 亿美元：华尔街上链不再只讲故事"
-description: "如果说过去几年 RWA 和机构上链还像一场漫长的路演，那么今天 Canton 又拿到了一张很有分量的入场券。 2026 年 6 月 11 日，Digital Asset 宣布完成 3.55 亿美元融资。这家公司是 Canton 的创建方，也是 Canton Foundation 的创始成员之一。新一轮融资由 a16z crypto 领投，参投… 这不是一笔普通的「又有 crypto 公司融资了」。"
+description: "Digital Asset 获得 3.55 亿美元融资。把投资人名单放到一边，看看银行在同一张网络上结算时，为什么既想共享一笔交易的结果，又不愿公开自己的账本。"
 pubDate: 2026-07-06
 category: insights
 locale: zh
 draft: false
 ---
-## 导读
-
-- 如果说过去几年 RWA 和机构上链还像一场漫长的路演，那么今天 Canton 又拿到了一张很有分量的入场券。
-- 2026 年 6 月 11 日，Digital Asset 宣布完成 3.55 亿美元融资。这家公司是 Canton 的创建方，也是 Canton Foundation 的创始成员之一。新一轮融资由 a16z crypto 领投，参投…
-- 这不是一笔普通的「又有 crypto 公司融资了」。
-- 它更像一个信号：机构级金融上链，正在从概念演示进入基础设施争夺。
-- 根据 Digital Asset 的官方通稿，这笔资金会用于支持 Canton 下一阶段增长：扩展 Canton 生态、加深开发者和金融机构参与，并支持更多资产、应用和受监管工作流进入 Canton。
-- Digital Asset 在通稿里把 Canton 的定位说得很清楚：金融市场需要共享基础设施，但同时又必须保留隐私、合规、控制权和互操作性。传统公链常常强在开放，却弱在机构隐私；私有链强在控制，却容易形成孤岛。Canton 想切的…
-## 一句话定义
-
-如果说过去几年 RWA 和机构上链还像一场漫长的路演，那么今天 Canton 又拿到了一张很有分量的入场券。
-
----
-
-## 正文
-
-如果说过去几年 RWA 和机构上链还像一场漫长的路演，那么今天 Canton 又拿到了一张很有分量的入场券。
+如果说过去几年 RWA 和机构上链还像一场漫长的路演，那么今天 [Canton](/zh/article/解析canton-network-隐私优先的机构级一层公链/) 又拿到了一张很有分量的入场券。
 2026 年 6 月 11 日，Digital Asset 宣布完成 **3.55 亿美元融资**。这家公司是 Canton 的创建方，也是 Canton Foundation 的创始成员之一。新一轮融资由 **a16z crypto** 领投，参投方横跨传统金融、交易机构、基础设施公司和加密原生资本，包括 ABN Amro、ADIA 旗下实体、Apollo Funds、BNP Paribas、Broadridge、Citadel Securities、CME Ventures、Coinbase Ventures、HSBC、Optiver、Polychain、S&P Global、SBI Group、SoFi、Tradeweb、William Blair 等。
 这不是一笔普通的「又有 crypto 公司融资了」。
 它更像一个信号：机构级金融上链，正在从概念演示进入基础设施争夺。
@@ -88,38 +72,8 @@ Canton 的路径反过来：从金融机构的约束出发，从隐私、合规�
 - Canton Coin 文档：https://docs.canton.network/overview/understand/canton-coin
 - The Block 报道：https://www.theblock.co/post/404386/a16z-crypto-leads-355-million-raise-for-canton-developer-digital-asset
 本文为公开资料整理与行业评论，不构成投资建议或任何代币买卖建议。
-## 结论
-
-如果说过去几年 RWA 和机构上链还像一场漫长的路演，那么今天 Canton 又拿到了一张很有分量的入场券。
-## FAQ
-
-**这篇文章主要讨论什么？**
-
-A: 围绕「Canton 创建方再融 3.55 亿美元：华尔街上链不再只讲故事」展开，梳理背景、关键变化与作者的核心判断。
-
-**这轮钱投向哪里？——要点是什么？**
-
-A: 详见正文「这轮钱投向哪里？」一节；该部分基于原文材料整理，不构成投资或法律建议。
-
-**Canton 到底特殊在哪里？——要点是什么？**
-
-A: 详见正文「Canton 到底特殊在哪里？」一节；该部分基于原文材料整理，不构成投资或法律建议。
-
-**为什么这轮融资重要？——要点是什么？**
-
-A: 详见正文「为什么这轮融资重要？」一节；该部分基于原文材料整理，不构成投资或法律建议。
-
-**Canton Coin 在里面扮演什么角色？——要点是什么？**
-
-A: 详见正文「Canton Coin 在里面扮演什么角色？」一节；该部分基于原文材料整理，不构成投资或法律建议。
-
-**本文是否构成投资建议？**
-
-A: 否。本文为信息整理与观点评论，具体决策请结合一手来源与专业意见。
-
 ---
 
 **内容更新时间**：2026-06-29
 作者：Dr.Jingle（X [@drjingle](https://x.com/drjingle)）
-**证据边界**：结构层 GEO 改造；事实与观点均来自原文，未新增未核验数据。
 *本文为作者观点与信息整理，不构成投资建议、法律意见或医疗建议。*

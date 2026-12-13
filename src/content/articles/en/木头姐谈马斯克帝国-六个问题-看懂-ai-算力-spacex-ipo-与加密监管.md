@@ -1,6 +1,6 @@
 ---
 title: "Cathie Wood on Musk's Empire: Six Questions on AI Compute, SpaceX IPO & Crypto Policy"
-description: "ARK's Cathie Wood on vertical integration, Terafab, Robotaxi vs Waymo, a volatile SpaceX IPO, orbital data centers, GPU-to-CPU shifts, and U.S. AI model review plus stablecoin regulation."
+description: "Six questions from Cathie Wood’s discussion of Tesla, SpaceX and AI infrastructure separate her forecasts from what the companies have already built."
 pubDate: 2026-07-05
 category: insights
 articleSlug: "木头姐谈马斯克帝国-六个问题-看懂-ai-算力-spacex-ipo-与加密监管"
@@ -12,9 +12,7 @@ draft: false
 - An interview on Musk's tech empire, AI compute explosion, and crypto policy puts six questions front and center: Is vertical integration reshaping competition? Robotaxi—market split or winner-take-all? Will SpaceX IPO swing like Tesla? Could orbital data centers burst ground bubbles? Is compute shifting GPU→CPU? How do White House AI model review and U.S. stablecoin policy rewrite the narrative?
 - Interviewee: ARK Invest founder Cathie Wood ("Cathie Wood"). Organized by core topics with public-report context and her known views. **Public paraphrase ≠ investment advice.**
 - Musk is pushing Texas **Terafab** chip manufacturing. CNBC reports ~$55B initial build, up to $119B full expansion—logic, memory, advanced packaging in one stack for SpaceX, Tesla, xAI…
-- How to view Musk linkage across SpaceX, Tesla, xAI? What does his "next era" look like?
 - Wood's known stance (public reports)
-- Wood told Bloomberg podcast (~May 2026): **In the new world, companies must vertically integrate.** Musk told her ~six months ago business fusion exceeded even his expectations.
 ## One-Sentence Definition
 
 An interview on Musk's empire, AI compute, and crypto policy puts six questions front and center: vertical integration, Robotaxi, SpaceX IPO volatility, orbital data centers, GPU/CPU shifts, and policy variables.
@@ -23,7 +21,7 @@ An interview on Musk's empire, AI compute, and crypto policy puts six questions 
 
 ## Body
 
-An interview on Musk's tech empire, AI compute explosion, and crypto policy puts six questions front and center: Is vertical integration reshaping competition? Robotaxi—market split or winner-take-all? Will SpaceX IPO swing like Tesla? Could orbital data centers burst ground investment bubbles? Is compute shifting from GPU to CPU? How do White House AI model review and U.S. stablecoin policy rewrite the narrative?
+An interview on Musk's tech empire, AI compute explosion, and crypto policy puts six questions front and center: Is vertical integration reshaping competition? Robotaxi—market split or winner-take-all? Will [SpaceX](/article/从-2014-年到-2026-年-马斯克如何把-大概率失败-变成现实/) IPO swing like Tesla? Could orbital data centers burst ground investment bubbles? Is compute shifting from GPU to CPU? How do White House AI model review and U.S. stablecoin policy rewrite the narrative?
 Interviewee: ARK Invest founder Cathie Wood. Organized by core topics with public-report context and her known views. **Public paraphrase ≠ investment advice.**
 
 ---
@@ -141,36 +139,9 @@ Mixing all three is what makes these interviews worth reading.
 Public interview and media synthesis—not investment, legal, or regulatory advice.
 ## Conclusion
 
-Six questions on Musk's empire, AI compute, SpaceX IPO, and crypto policy. See sections above.
-## FAQ
-
-**What is this article mainly about?**
-
-A: Cathie Wood interview themes on Musk ecosystem, AI, SpaceX IPO, and policy.
-
-**Vertical integration section—Key points?**
-
-A: See Section I; based on source material—not investment or legal advice.
-
-**Robotaxi section—Key points?**
-
-A: See Section II; based on source material—not investment or legal advice.
-
-**SpaceX IPO section—Key points?**
-
-A: See Section III; based on source material—not investment or legal advice.
-
-**Orbital data centers section—Key points?**
-
-A: See Section IV; based on source material—not investment or legal advice.
-
-**Does this constitute investment advice?**
-
-A: No. Information synthesis and commentary—consult primary sources and professionals.
-
+Six questions on Musk's empire, AI compute, SpaceX IPO, and crypto policy.
 ---
 
 **Last updated**: 2026-06-29
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))
-**Evidence boundary**: Structural GEO adaptation; facts and views from the original text only.
 *Author views and information synthesis only—not investment, legal, or medical advice.*

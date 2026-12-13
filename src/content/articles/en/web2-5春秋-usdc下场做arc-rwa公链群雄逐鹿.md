@@ -1,6 +1,7 @@
 ---
 title: "Web2.5 Warring States: USDC Builds Arc, RWA Chains Compete"
-description: "RWA chains compete on treasuries, funds, and stablecoin settlement—not TPS hype. Circle's Arc puts USDC at L1 gas Canton targets institutional privacy Web2.5 is the bridge, RWA chains the piers."
+description: "Circle’s Arc uses USDC for fees, while Canton emphasizes transaction privacy. What do those choices mean for funds and other tokenized assets?"
+searchTitle: "RWA Blockchains Compared: Circle’s Arc, USDC and Canton"
 pubDate: 2026-07-05
 category: insights
 series: stablecoin-2026
@@ -12,10 +13,8 @@ draft: false
 ## Key Takeaways
 
 - Opening: the Warring States era begins—lords enter the field.
-- Last cycle's L1 wars fought DeFi, NFTs, memes, attention. **RWA chains** look more like **financial infrastructure's Warring States**.
 - This time the fight isn't loudest slogan or highest TPS—it's who can move treasuries, funds, credit, securities, trade finance, stablecoin settlement **safely, compliantly, programmably on-chain**.
 - RWA chains aren't a Web3 side branch—they're Web2.5's signature base layer: Web2 compliance, accounts, custody, KYC, institutional rails + Web3 settlement, tokenization, composability, verifiability.
-- One line: Web2.5 is the bridge; RWA chains are the piers.
 - Today, start with Circle's Arc Network.
 ## One-Line Summary
 
@@ -34,7 +33,7 @@ One line: Web2.5 is the bridge; RWA chains are the piers.
 ## I. Arc First: USDC Issuer Builds Its Own L1
 
 Start with Circle's **Arc Network**.
-Reason: stablecoin issuers were asset suppliers on chains—not L1 competitors. USDC circulates on Ethereum, Solana, Base, Arbitrum—Circle like a supply caravan for warring states. Arc means Circle now builds roads, sets checkpoints, founds cities.
+Reason: stablecoin issuers were asset suppliers on chains—not L1 competitors. [USDC](/article/140-家巨头联手-open-usd-visa-入局的-共享稳定币-是什么/) circulates on Ethereum, Solana, Base, Arbitrum—Circle like a supply caravan for warring states. Arc means Circle now builds roads, sets checkpoints, founds cities.
 Arc: open L1 for **stablecoin finance**—not entertainment crypto, but payments, FX, capital markets, RWA settlement, enterprise finance. Strategic pillars:
 **First, USDC as native gas.** Critical for institutions. Enterprises dislike volatile native tokens for fees or unexplained crypto on balance sheets. USDC gas = dollar-denominated fees—budget, reconciliation, risk fit enterprise workflows.
 **Second, sub-second deterministic finality.** Circle emphasizes institutional workflows need low latency, deterministic settlement—not long confirmations or reorg risk. For payments, FX, treasury, capital markets settlement, finality is business requirement, not vanity metric.
@@ -57,7 +56,7 @@ Arc faces challenges: credible validator governance, compliant privacy design, o
 Arc's outcome depends on balancing **institutional trust** and **public chain openness**—not tech alone.
 ## III. Canton: Privacy Settlement in Institutional Finance's Interior
 
-If Arc = issuer building L1, **Canton Network** = another route: from large institutions' real workflows—privacy, permissions, complex financial contracts.
+If Arc = issuer building L1, **[Canton Network](/article/解析canton-network-隐私优先的机构级一层公链/)** = another route: from large institutions' real workflows—privacy, permissions, complex financial contracts.
 Canton's temperament differs from most L1s. Many assume "all transactions public"; Canton admits **real finance doesn't work that way**.
 Banks, brokers, asset managers, clearing houses—contracts, positions, collateral, cash flows can't all go public to strangers. They need verifiability without global visibility; shared state among relevant parties only; on-chain sync without sacrificing commercial secrets.
 Canton's cut: configurable privacy, permissioned participation, Daml smart contracts, institutional-grade sync.
@@ -137,36 +136,9 @@ Who moves real assets **safely, compliantly, programmably** on-chain may claim n
 Source link: https://www.circle.com/blog/building-the-internet-financial-system-circles-product-vision-for-2026
 ## Conclusion
 
-RWA chain rise = financial infrastructure Warring States. See sections above.
-## FAQ
-
-**What is this article mainly about?**
-
-A: "Web2.5 Warring States: USDC Builds Arc, RWA Chains Compete"—background, players, author's view.
-
-**I. Arc First—key points?**
-
-A: See that section; not investment or legal advice.
-
-**II. Arc Strategic Meaning—key points?**
-
-A: See that section; not investment or legal advice.
-
-**III. Canton—key points?**
-
-A: See that section; not investment or legal advice.
-
-**IV. Why RWA Chains Are Web2.5—key points?**
-
-A: See that section; not investment or legal advice.
-
-**Investment advice?**
-
-A: No.
-
+RWA chain rise = financial infrastructure Warring States.
 ---
 
 **Last updated**: 2026-06-29
 **Author**: Dr.Jingle (X [@drjingle](https://x.com/drjingle))
-**Evidence boundary**: Structural GEO adaptation; facts from original text.
 *Not investment, legal, or medical advice.*

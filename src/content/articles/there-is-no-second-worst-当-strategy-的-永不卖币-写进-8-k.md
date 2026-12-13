@@ -1,28 +1,12 @@
 ---
 title: "There Is No Second Worst：当 Strategy 的「永不卖币」写进 8-K"
-description: "2026 年 6 月 29 日，Michael Saylor 旗下的 Strategy（原 MicroStrategy）在一份新闻稿与 SEC 8-K 里，做了一件过去几年几乎不可想象的事： 正式授权，在特定条件下出售比特币。 不是隐喻，不是「用比特币作抵押借法币」——是 BTC Monetization Program：把国库里的 BTC 变现，去填美元储备、付优先股股息、回购证券。"
+description: "过去强调永不卖币的 Strategy，为什么要为出售比特币留出空间？从公司披露的 8-K 文件看，现金储备、优先股股息和回购如何影响一家持币公司的选择。"
 pubDate: 2026-07-05
 category: insights
 locale: zh
 draft: false
 ---
-## 导读
-
-- 2026 年 6 月 29 日，Michael Saylor 旗下的 Strategy（原 MicroStrategy）在一份新闻稿与 SEC 8-K 里，做了一件过去几年几乎不可想象的事：
-- 正式授权，在特定条件下出售比特币。
-- 不是隐喻，不是「用比特币作抵押借法币」——是 BTC Monetization Program：把国库里的 BTC 变现，去填美元储备、付优先股股息、回购证券。
-- 若你过去几年听过 Saylor 布道，会记得那句被复读过无数次的 maxim：
-- 「There is no second best.（没有第二名。）」
-- 意思是：在 货币/财产 这一层，比特币没有同等替代品；其他一切，都是 distant second。
-## 一句话定义
-
-2026 年 6 月 29 日，Michael Saylor 旗下的 Strategy（原 MicroStrategy）在一份新闻稿与 SEC 8-K 里，做了一件过去几年几乎不可想象的事：
-
----
-
-## 正文
-
-2026 年 6 月 29 日，Michael Saylor 旗下的 **Strategy**（原 MicroStrategy）在一份新闻稿与 **SEC 8-K** 里，做了一件过去几年几乎不可想象的事：
+2026 年 6 月 29 日，[Michael Saylor](/zh/article/michael-saylor-未来十年是数字黄金热潮-digital-gold-rush/) 旗下的 **Strategy**（原 MicroStrategy）在一份新闻稿与 **SEC 8-K** 里，做了一件过去几年几乎不可想象的事：
 **正式授权，在特定条件下出售比特币。**
 不是隐喻，不是「用比特币作抵押借法币」——是 BTC Monetization Program：把国库里的 BTC 变现，去填美元储备、付优先股股息、回购证券。
 若你过去几年听过 Saylor 布道，会记得那句被复读过无数次的 maxim：
@@ -147,39 +131,9 @@ Michael Saylor 或许仍会站在台上说：**There is no second best.**
 - CoinDesk、The Defiant 等对框架与市况的解读报道
 - Michael Saylor 公开访谈与 keynote 中「There is no second best」「Never sell」等表述（历史口径）
 本文为公开资料整理与评论，不构成投资建议。BTC 与 MSTR/Strategy 证券波动较大，请独立判断。
-## 结论
-
-2026 年 6 月 29 日，Michael Saylor 旗下的 Strategy（原 MicroStrategy）在一份新闻稿与 SEC 8-K 里，做了一件过去几年几乎不可想象的事：
-## FAQ
-
-**这篇文章主要讨论什么？**
-
-A: 围绕「There Is No Second Worst：当 Strategy 的「永不卖币」写进 8-K」展开，梳理背景、关键变化与作者的核心判断。
-
-**一、旧 gospel：I didn't buy it to sell it——要点是什么？**
-
-A: 详见正文「一、旧 gospel：I didn't buy it to sell it」一节；该部分基于原文材料整理，不构成投资或法律建议。
-
-**二、2026 年 6 月：Five-part Framework，门正式打开——要点是什么？**
-
-A: 详见正文「二、2026 年 6 月：Five-part Framework，门正式打开」一节；该部分基于原文材料整理，不构成投资或法律建议。
-
-**卖币授权，具体是多少？——要点是什么？**
-
-A: 详见正文「卖币授权，具体是多少？」一节；该部分基于原文材料整理，不构成投资或法律建议。
-
-**三、破功不是一天发生的：32 BTC 已经卖过——要点是什么？**
-
-A: 详见正文「三、破功不是一天发生的：32 BTC 已经卖过」一节；该部分基于原文材料整理，不构成投资或法律建议。
-
-**本文是否构成投资建议？**
-
-A: 否。本文为信息整理与观点评论，具体决策请结合一手来源与专业意见。
-
 ---
 
 **微信公众号原文**：[There Is No Second Worst](https://mp.weixin.qq.com/s/CCGQNq4MNEUO8tOq43NvvQ)
 **内容更新时间**：2026-06-30
 作者：Dr.Jingle（X [@drjingle](https://x.com/drjingle)）
-**证据边界**：结构层 GEO 改造；事实与观点均来自原文，未新增未核验数据。
 *本文为作者观点与信息整理，不构成投资建议、法律意见或医疗建议。*

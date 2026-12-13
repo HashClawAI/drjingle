@@ -1,6 +1,7 @@
 ---
 title: "Teaching Agents to Forget: Why Unlearning Beats Remembering"
-description: "When autonomous agents can't store all history, selective forgetting prevents long-horizon drift. Research commentary on memory architecture — why 'what to drop' is harder than 'what to keep'."
+description: "An agent remembers last week’s instructions after the customer has changed them. Research on selective forgetting asks which memories are worth keeping."
+searchTitle: "How AI Agents Forget: Selective Memory for Long-Running Tasks"
 pubDate: 2026-07-05
 category: research
 series: ai-agent-pitfalls
@@ -9,7 +10,6 @@ articleSlug: "让-agent-学会忘记-为什么比让它记住更难"
 locale: en
 draft: false
 ---
-# Teaching Agents to Forget: Why It's Harder Than Remembering
 
 ## The inverted question
 

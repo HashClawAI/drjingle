@@ -19,7 +19,8 @@ const description = zh
   : 'A research view of publicly listed Patoshi candidate blocks: which mining rewards remain unspent, which have been spent, and where the lists disagree. The match is statistical, not proof of identity.';
 ---
 
-<BaseLayout locale={locale} title={title} description={description} navCurrent="patoshi">
+<BaseLayout locale={locale} title={title} description={description} navCurrent="patoshi"
+  searchTitle={zh ? 'Patoshi 监控台：早期比特币区块与未花费的挖矿奖励' : 'Patoshi Monitor: Early Bitcoin Blocks and Unspent Mining Rewards'}>
   <div class="dj-shell dj-patoshi-intro">
     <div class="dj-patoshi-copy">
       <p class="dj-section-eyebrow">{zh ? '比特币研究' : 'Bitcoin research'}</p>

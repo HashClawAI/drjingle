@@ -1,0 +1,57 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import guides from '@/data/guides.json';
+import { articleSlug, articleHref, getPublishedArticles } from '@/lib/articles';
+import { localePath, type Locale } from '@/lib/i18n';
+const { locale, guide } = Astro.props as { locale: Locale; guide: typeof guides[number] };
+const zh = locale === 'zh';
+const { title, intro, note, href, label } = guide[locale];
+const published = new Map((await getPublishedArticles(locale)).map(a => [articleSlug(a), a]));
+const articles = guide.articles.flatMap(slug => {
+  const entry = published.get(slug);
+  return entry ? [{ ...entry.data, href: articleHref(slug, locale) }] : [];
+});
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const schema = {
+  '@type': 'CollectionPage', name: title, url, description: intro,
+  author: { '@id': new URL('/#person', url).href }, inLanguage: zh ? 'zh-Hans' : 'en',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: articles.map((a, i) => ({
+      '@type': 'ListItem', position: i + 1, name: a.title, url: new URL(a.href, url).href,
+    })),
+  },
+};
+---
+<BaseLayout {locale} {title} description={intro} structuredData={schema}>
+  <div class="dj-shell dj-article-shell">
+    <header class="dj-page-head">
+      <a class="dj-section-eyebrow" href={localePath(locale, '/archive/')}>{zh ? '文章目录 / 研究专题' : 'Archive / Research guides'}</a>
+      <h1 class="dj-page-title">{title}</h1>
+      <p class="dj-page-desc">{intro}</p>
+      <a class="route" href={href}>{label} →</a>
+      {guide.id === 'ai-research' && <a class="route" href={zh ? '/labs/transformer-notes/' : '/labs/transformer-notes/en/'}>{zh ? '读互动讲义' : 'Read the interactive notes'} →</a>}
+    </header>
+    <section class="dj-related">
+      <h2 class="dj-section-title">{zh ? '从哪里读起' : 'Where to start'}</h2>
+      <p class="note">{note}</p>
+      {articles.map(a => (
+        <article>
+          <time datetime={a.pubDate.toISOString()}>{a.pubDate.toISOString().slice(0,10)}</time>
+          <h3><a href={a.href}>{a.title}</a></h3>
+          <p>{a.description}</p>
+        </article>
+      ))}
+    </section>
+  </div>
+</BaseLayout>
+<style>
+  h1.dj-page-title { margin-top: .8rem; font-size: clamp(1.65rem,4vw,2.65rem); line-height: 1.25; }
+  .route { color: var(--dj-cyan); display: inline-block; margin: 1rem 1.2rem 0 0; }
+  article { padding: 1.3rem 0; border-top: 1px solid var(--dj-line); }
+  time { color: var(--dj-text-muted); font: .8rem var(--dj-mono); }
+  h3 { margin: .45rem 0; font-size: 1.2rem; line-height: 1.5; }
+  h3 a:hover { color: var(--dj-cyan); }
+  p { color: var(--dj-text-soft); line-height: 1.8; margin: .5rem 0; }
+  .note { margin: .9rem 0 1.6rem; }
+</style>

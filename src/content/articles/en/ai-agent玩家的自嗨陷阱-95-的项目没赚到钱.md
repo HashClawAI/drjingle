@@ -1,6 +1,6 @@
 ---
 title: "The AI Agent Hype Trap: 95% of Projects Still Don't Make Money"
-description: "Agents that demo beautifully often fail the business test: who pays, how much, and which cost line moves? MIT NANDA's 2025 enterprise survey and field anecdotes on PMF vs toolchain tourism."
+description: "An AI agent finishes the demo. Who signs the purchase order? A look at enterprise research and the gap between a working prototype and a paying customer."
 pubDate: 2026-07-06
 category: insights
 series: ai-agent-pitfalls
@@ -9,11 +9,10 @@ articleSlug: "ai-agent玩家的自嗨陷阱-95-的项目没赚到钱"
 locale: en
 draft: false
 ---
-# The AI Agent Hype Trap: 95% of Projects Don't Make Money
 
 ## The awkward demo moment
 
-An agent writes code, calls tools, runs workflows — the demo **wows**. Then ask:
+An agent writes code, calls tools, runs [workflows](/article/ai-agent-玩家-正在掉进一种新的自嗨陷阱/) — the demo **wows**. Then ask:
 - **Who pays?**
 - **How much?**
 - **Which P&L line improves?**
