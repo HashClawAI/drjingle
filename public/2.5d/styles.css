@@ -977,6 +977,7 @@ body.obs-clean:hover .restore-ui-btn {
 }
 
 .shirt-swatches {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   justify-content: flex-end;
