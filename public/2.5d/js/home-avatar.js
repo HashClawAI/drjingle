@@ -1,5 +1,5 @@
-import { Live2DMeshStage, SHIRT_PRESETS } from "./mesh_rig.js?v=17";
-import { HOME_KEY, homeLook } from "./home-look.js?v=17";
+import { Live2DMeshStage, SHIRT_PRESETS } from "./mesh_rig.js?v=16";
+import { HOME_KEY, homeLook } from "./home-look.js?v=2";
 
 async function start(canvas) {
   let saved;

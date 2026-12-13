@@ -2,9 +2,6 @@ import { jacketHems } from "./jacket-hems.js?v=1";
 import { paintHeadphones } from "./headphones.js?v=5";
 
 const jackets = {
-  petrol: [0.42, 1.26, 1.42, 7],
-  rust: [1.88, 0.87, 0.54, 8],
-  lavender: [1.62, 1.32, 1.83, 36],
   navy: [0.72, 0.94, 1.32, 0],
   forest: [0.77, 1.1, 0.88, 0],
   sand: [1.6, 1.39, 1.07, 29],
@@ -18,10 +15,6 @@ const jackets = {
 
 // 10 HD Tailored & Casual Trousers Styles ([rMul, gMul, bMul, lift, fabricMode])
 const trousers = {
-  moss: [0.88, 1.25, 0.69, 12, "corduroy"],
-  ice: [1.17, 1.57, 1.92, 52, "washed"],
-  charcoal: [0.88, 0.9, 0.98, 5, "check"],
-  clay: [1.69, 0.93, 0.67, 23, "twill"],
   navy:     [0.72, 0.95, 1.42,  4, "wool"],
   grey:     [1.48, 1.52, 1.58, 32, "wool"],
   khaki:    [1.72, 1.48, 1.08, 42, "twill"],
@@ -34,10 +27,6 @@ const trousers = {
 };
 
 const footwear = {
-  berry: [2.62, 0.47, 0.86, 9],
-  aqua: [0.32, 2.05, 2.41, 12],
-  lilac: [1.94, 1.31, 2.57, 28],
-  honey: [2.96, 1.95, 0.44, 15],
   white: [1.12, 1.08, 1.03, 92],
   sage: [0.83, 1.04, 0.91, 32],
   oxblood: [1.28, 0.6, 0.67, 14],
@@ -70,7 +59,6 @@ export function dressWidePose(
   shirtMaskImg,
   {
     outfit = "original",
-    hood = false,
     pants = "original",
     shoes = "original",
     pin = "original",
@@ -177,7 +165,6 @@ export function dressWidePose(
         if (footwear[shoes]) {
           const [red, green, blue, offset] = footwear[shoes];
           const sole = y > 951 && l > 136;
-          if (sole && ["berry", "aqua", "lilac", "honey"].includes(shoes)) continue;
           const inkKeep = sole ? 1 : Math.max(0.18, Math.min(1, (l - 20) / 14));
           nr = sole && shoes === "gum" ? l * 0.8 : r + ((l * red + offset) - r) * inkKeep;
           ng = sole && shoes === "gum" ? l * 0.56 : g + ((l * green + offset) - g) * inkKeep;
@@ -264,10 +251,10 @@ export function dressWidePose(
 
       const [red, green, blue, lift] = jackets[outfit];
       const inkKeepJ = Math.max(0.18, Math.min(1.0, (l - 22.0) / 13.0));
-      const weave = ["navy", "slate", "plum", "rust", "petrol"].includes(outfit)
+      const weave = ["navy", "slate", "plum"].includes(outfit)
         ? Math.max(0, 1 - Math.abs(((x + y * 0.065) % 8) - 4) * 2.6) * 17
         : 0;
-      const cross = (outfit === "slate" || outfit === "petrol") && y % 10 < 1 ? 10 : 0;
+      const cross = outfit === "slate" && y % 10 < 1 ? 10 : 0;
       const wJ = jacketCov * inkKeepJ;
       d[k] = Math.min(255, Math.max(0, d[k] + (r * (red - 1) + lift + weave + cross) * wJ));
       d[k + 1] = Math.min(255, Math.max(0, d[k + 1] + (g * (green - 1) + lift + weave + cross) * wJ));
@@ -277,7 +264,7 @@ export function dressWidePose(
   ctx.putImageData(pixels, 0, 0);
 
   // 4. Forest suit silk tie (masked by shirtMaskImg so crossing hands on clap/heart/namaste stay in front!)
-  if (outfit === "forest" && !hood) {
+  if (outfit === "forest") {
     const tieCanvas = document.createElement("canvas");
     tieCanvas.width = W;
     tieCanvas.height = H;
