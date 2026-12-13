@@ -6,7 +6,8 @@
   <title>Live2D 2.5D 虚拟主播演播室：面捕、口型与 OBS 直播 · Dr.Jingle</title>
   <meta name="description" content="在浏览器里试用 Dr.Jingle 的 2.5D 虚拟主播演播室。用摄像头驱动面部表情，用麦克风同步口型，切换角色服装、动作和分镜，再通过 OBS 采集纯净画面。" />
   <link rel="canonical" href="https://drjingle.com/2.5d/" />
-  <link rel="stylesheet" href="./styles.css?v=10" />
+  <link rel="icon" href="/themes/drjingle-mirror/drjingle-logo-icon.png?v=6" type="image/png" />
+  <link rel="stylesheet" href="./styles.css?v=11" />
 </head>
 <body class="bg-studio">
   <!-- Main WebGL2 Stage Canvas -->
@@ -107,19 +108,29 @@
       </div>
     </section>
 
-    <!-- Complete 7-Category Character Wardrobe (Restored + Extended!) -->
+    <section class="panel-section home-settings" aria-labelledby="homeTitle">
+      <div class="row-between">
+        <div class="section-title" id="homeTitle">首页数字人</div>
+        <a href="/zh/" target="_blank" rel="noopener">查看首页 ↗</a>
+      </div>
+      <label class="w-row">
+        <span class="w-lbl">首页动作</span>
+        <select id="homePose" class="w-select" disabled></select>
+      </label>
+      <div class="home-actions">
+        <button id="applyHome" class="btn btn-primary btn-sm" disabled>应用到本机首页</button>
+        <button id="exportHome" class="btn btn-secondary btn-sm" disabled>导出首页配置</button>
+      </div>
+      <small id="homeStatus" role="status">在这里或底部选动作，点击应用后将动作和穿搭一起保存到本浏览器。</small>
+    </section>
+
+    <!-- Character wardrobe -->
     <section class="panel-section">
       <div class="row-between">
         <div class="section-title">👔 角色衣橱 · 8大类全换装</div>
         <button id="resetWardrobeBtn" class="btn btn-ghost btn-xs" title="恢复原版全套穿搭">↺ 默认</button>
       </div>
 
-      <div class="btn-stack">
-        <button id="applyHome" class="btn btn-primary btn-sm">应用到本机首页</button>
-        <button id="exportHome" class="btn btn-secondary btn-sm">导出首页配置</button>
-        <a class="btn btn-ghost btn-xs" href="/zh/" target="_blank" rel="noopener">查看首页 ↗</a>
-      </div>
-      <small id="homeStatus" role="status">仅保存本浏览器的全身穿搭，试装不会自动同步。</small>
       <div class="wardrobe-rows">
         <label class="w-row">
           <span class="w-lbl">西服外套</span>
@@ -281,6 +292,6 @@
     </div>
   </div>
 
-  <script type="module" src="./js/app.js?v=16"></script>
+  <script type="module" src="./js/app.js?v=17"></script>
 </body>
 </html>

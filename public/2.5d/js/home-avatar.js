@@ -1,5 +1,5 @@
-import { Live2DMeshStage, SHIRT_PRESETS } from "./mesh_rig.js?v=16";
-import { HOME_KEY, homeLook } from "./home-look.js?v=2";
+import { Live2DMeshStage, SHIRT_PRESETS } from "./mesh_rig.js?v=17";
+import { HOME_KEY, homeLook } from "./home-look.js?v=3";
 
 async function start(canvas) {
   let saved;
@@ -10,6 +10,7 @@ async function start(canvas) {
   stage.setFraming("full");
   stage.camera.zoom = 1.10;
   await stage.loadAssets("/2.5d/assets", look);
+  canvas.dataset.pose = stage.curPoseId;
   stage.setWardrobe(look);
   if (Object.hasOwn(SHIRT_PRESETS, look.shirt)) stage.setShirtStyle(look.shirt);
   if (typeof look.shirtHex === "string" && look.shirtHex) stage.setCustomShirtHex(look.shirtHex);
