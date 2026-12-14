@@ -88,7 +88,7 @@ const zh = {
   card: { read: '阅读全文' },
   ecosystem: {
     drjingle: { tag: '个人 IP', desc: '个人网站' },
-    metastrategy: { tag: '关注未来科技', desc: 'Meta Strategy — 聚焦 AI Agent 与区块链的融合。' },
+    metastrategy: { tag: '香港元策', desc: '超级个体公司：打造真实世界金融与智能体经济' },
     hashclaw: { tag: '组织品牌', desc: '进化中的超级智能体哈希龙虾' },
     canpay: { tag: 'Canton Featured App', desc: '面向 AI Agent 与机器经济的支付网络，让智能体可以安全、可审计地收付款。' },
     canpocket: { tag: 'Canton Featured App', desc: '给 Agent 使用的非托管钱包与支付入口，连接 Canton Network 上的开放服务。' },
@@ -182,7 +182,7 @@ const en: typeof zh = {
   card: { read: 'Read' },
   ecosystem: {
     drjingle: { tag: 'Personal IP', desc: 'Personal website' },
-    metastrategy: { tag: 'Future technology', desc: 'Meta Strategy — focusing on the fusion of AI agents and blockchain.' },
+    metastrategy: { tag: 'Hong Kong Meta Strategy', desc: 'A one-person company building real-world finance and the AI agent economy.' },
     hashclaw: { tag: 'Org brand', desc: 'HashClaw—the evolving super-agent' },
     canpay: { tag: 'Canton Featured App', desc: 'A payment network for AI agents and machine economies, built for safe and auditable agent payments.' },
     canpocket: { tag: 'Canton Featured App', desc: 'A non-custodial wallet and payment entry point for agents, connecting open services on Canton Network.' },
