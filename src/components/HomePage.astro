@@ -1,156 +1,87 @@
 ---
-import TransformerTables from '@/components/TransformerTables.astro';
+import {getPublishedArticles, articleHref, articleSlug} from '@/lib/articles';
+import {localePath, type Locale} from '@/lib/i18n';
+import look from '@/data/home-look.json';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Avatar from '@/components/mirror/Avatar.astro';
-import HeroTitles from '@/components/mirror/HeroTitles.astro';
-import ArticleCard from '@/components/mirror/ArticleCard.astro';
-import type { Locale } from '@/lib/i18n';
-import { t, localePath } from '@/lib/i18n';
-import { getArticlesByCategory, getPublishedArticles } from '@/lib/articles';
-import { getFeaturedArticles } from '@/lib/featured';
-import seriesData from '@/data/series.json';
-
-interface Props {
-  locale: Locale;
-}
-
-const { locale } = Astro.props;
-const tr = t(locale);
-const latestArticles = (await getPublishedArticles(locale)).slice(0, 3);
-const latestIds = new Set(latestArticles.map((entry) => entry.id));
-const latestResearch = (await getArticlesByCategory('research', locale)).filter((entry) => !latestIds.has(entry.id)).slice(0, 3);
-const featured = await getFeaturedArticles(locale);
-const seriesEntries = Object.entries(seriesData);
+import HeroTitles from './mirror/HeroTitles.astro';
+import TransformerTables from './TransformerTables.astro';
+const {locale:lang}=Astro.props as {locale:Locale};
+const zh = lang === 'zh';
+const t = (cn:string,en:string)=>zh ? cn : en;
+const link = (url:string)=>localePath(lang,url);
+const posts=(await getPublishedArticles(lang)).slice(0,3);
+const covers = new Map([
+  ['stay-unhurried-slow-down', 'sea'],
+  ['financial-order-of-the-ai-era', 'bank'],
+  ['ai-data-centers-power-grid-ratepayer-revolt', 'grid']
+]);
+const projects=[
+ ['Canton Network', t('银行如何在链上协作','How banks share a ledger'),'/topics/canton-network/'],
+ ['BME',t('追踪 Canton Coin 铸造与销毁','Canton Coin issuance and burns'),'/bme/'],
+ ['Patoshi',t('监测早期比特币地址','Monitor early Bitcoin addresses'),'/patoshi/']
+];
 ---
-
-<BaseLayout plainBackground locale={locale} title={locale === 'zh' ? '金狗博士：AI 智能体、RWA 与区块链研究' : 'Michael Cheung: AI Agents, RWA & Blockchain Research'} description={tr.siteDesc} navCurrent="home">
-  <div class="dj-shell">
-    <section class="dj-hero">
-      <div class="dj-hero-inner">
-        <div class="dj-hero-content">
-          <div class="dj-hero-kicker">
-            {tr.home.kicker}
-          </div>
-          <h1 class="dj-hero-title">
-            <span class="dj-hero-legal-name">{tr.brand.legalName}</span>
-            {locale !== 'en' ? (
-              <span class="dj-hero-cn">
-                <span class="dj-hero-aka">aka</span>
-                <span class="dj-hero-cn-label">{tr.brand.cnName}</span>
-                <span class="dj-hero-brand">Dr.Jingle<sup class="dj-mark">™</sup></span>
-              </span>
-            ) : (
-              <span class="dj-hero-cn dj-hero-cn-compact">
-                <span class="dj-hero-aka">aka</span>
-                <span class="dj-hero-brand">Dr.Jingle<sup class="dj-mark">™</sup></span>
-              </span>
-            )}
-          </h1>
-
-          <HeroTitles locale={locale} />
-
-          <p class="dj-hero-tagline">{tr.home.tagline}</p>
-          <p class="dj-hero-bio">{tr.home.bio}</p>
-
-          <div class="dj-hero-stats">
-            <div class="dj-stat">
-              <span class="dj-stat-num">{tr.home.builder}</span>
-              <span class="dj-stat-label">{tr.home.builderSub}</span>
-            </div>
-            <div class="dj-stat">
-              <span class="dj-stat-num">{tr.home.frontier}</span>
-              <span class="dj-stat-label">{tr.home.frontierSub}</span>
-            </div>
-          </div>
-
-          <div class="dj-hero-links">
-            <a href={localePath(locale, '/patoshi')} class="dj-btn dj-about-entry">{tr.home.patoshi}<span aria-hidden="true">↗</span></a>
-            <a href={localePath(locale, '/about/')} class="dj-btn dj-about-entry">{locale === 'zh' ? '关于我与研究方向' : 'About me & my research'}<span aria-hidden="true">↗</span></a>
-            <a href="https://x.com/drjingle" class="dj-btn dj-btn-primary" target="_blank" rel="noopener noreferrer">{tr.home.followX}</a>
-            <a href="https://paragraph.com/fahayek.eth" class="dj-btn dj-btn-wormhole" target="_blank" rel="noopener noreferrer">{tr.home.paragraph}</a>
-          </div>
-        </div>
-
-        <Avatar size="hero" />
-        <script is:inline type="module" src="/2.5d/js/home-avatar.js?v=18"></script>
+<BaseLayout locale={lang} title={t('金狗博士：AI 智能体、RWA 与区块链研究','Michael Cheung: AI Agents, RWA & Blockchain Research')}
+ description={t('香港理工大学讲师金狗博士的双语文章、Transformer 交互讲义与区块链研究工具。','Research by Michael Cheung on AI agents and blockchain, interactive Transformer lessons and live data tools.')} home>
+<section id="story">
+  <div id="stage">
+    <img class="scene" fetchpriority="high" src="/harbour/day.webp?v=colour" alt=""/>
+    <img class="scene night" src="/harbour/night.webp?v=neon" alt=""/>
+    <div class="copy intro">
+      <small>AI AGENTS　/　RWA　/　WEB3</small>
+      <h1>Dr<span>.</span>Jingle</h1>
+      <h2>{t('金狗博士','Michael Cheung')} <em>/</em> {t('Michael Cheung','DBA')}</h2>
+      <HeroTitles locale={lang} home />
+      <div class="actions">
+        <a class="pill" href="#writing">{t('阅读最新文章','Latest writing')}<img src="/harbour/arrow-up-right.svg" alt=""/></a>
+        <a class="pill outline" href={link('/about/')}>{t('关于我','About me')}</a>
       </div>
-    </section>
-
-    {latestArticles.length > 0 && (
-      <section class="dj-section dj-reveal">
-        <div class="dj-section-head">
-          <p class="dj-section-eyebrow">{tr.home.insightsEyebrow}</p>
-          <h2 class="dj-section-title"><span class="dj-section-dot"></span> {locale === 'zh' ? '最近发表' : 'Latest articles'}</h2>
-        </div>
-        <div class="dj-feed dj-feed-editorial dj-feed-insights">
-          {latestArticles.map((entry, index) => (
-            <ArticleCard entry={entry} locale={locale} variant="feed" rank={index + 1} />
-          ))}
-        </div>
-        <div class="dj-latest-more">
-          <a href={localePath(locale, '/category/insights')}>{tr.home.insightsMore}</a>
-          <span> · </span><a href={localePath(locale, '/category/research')}>{tr.home.researchMore}</a>
-          <span> · </span><a href={localePath(locale, '/archive/')}>{locale === 'zh' ? '按主题浏览 →' : 'Browse by topic →'}</a>
-        </div>
-      </section>
-    )}
-
-    {featured.length > 0 && (
-      <section class="dj-section dj-reveal">
-        <div class="dj-section-head">
-          <p class="dj-section-eyebrow">{tr.home.picksEyebrow}</p>
-          <h2 class="dj-section-title"><span class="dj-section-dot"></span> {tr.home.picksTitle}</h2>
-        </div>
-        <div class="dj-card-grid dj-card-grid-editorial">
-          {featured.map((entry, index) => (
-            <ArticleCard entry={entry} locale={locale} variant="featured" rank={index + 1} />
-          ))}
-        </div>
-      </section>
-    )}
-
-    {latestResearch.length > 0 && (
-      <section class="dj-section dj-reveal">
-        <div class="dj-section-head">
-          <p class="dj-section-eyebrow dj-section-eyebrow-papers">{tr.home.researchEyebrow}</p>
-          <h2 class="dj-section-title"><span class="dj-section-dot dj-section-dot-papers"></span> {tr.home.researchTitle}</h2>
-        </div>
-        <div class="dj-feed dj-feed-editorial dj-feed-papers">
-          {latestResearch.map((entry, index) => (
-            <ArticleCard entry={entry} locale={locale} variant="feed" rank={index + 1} />
-          ))}
-        </div>
-        <div class="dj-latest-more">
-          <a href={localePath(locale, '/category/research')}>{tr.home.researchMore}</a>
-        </div>
-      </section>
-    )}
-
-    {seriesEntries.length > 0 && (
-      <section class="dj-section dj-series-home dj-reveal">
-        <div class="dj-section-head">
-          <p class="dj-section-eyebrow">{tr.home.seriesEyebrow}</p>
-          <h2 class="dj-section-title"><span class="dj-section-dot"></span> {tr.home.seriesTitle}</h2>
-        </div>
-        <div class="dj-series-card-grid">
-          {seriesEntries.map(([slug, meta]) => (
-            <a href={localePath(locale, `/series/${slug}`)} class="dj-series-card">
-              <span class="dj-series-card-count">{tr.series.parts(meta.articles.length)}</span>
-              <h3 class="dj-series-card-title">{locale === 'zh' ? meta.title_zh : meta.title_en}</h3>
-              <p class="dj-series-card-desc">{locale === 'zh' ? meta.desc_zh : meta.desc_en}</p>
-              <span class="dj-series-card-cta">{tr.series.readSeries} →</span>
-            </a>
-          ))}
-        </div>
-      </section>
-    )}
-    <TransformerTables locale={locale} />
+    </div>
+    <div class="copy topics" inert>
+      <small>{t('研究方向','RESEARCH')}</small>
+      {[[t('AI 智能体','AI agents'),'ai-agents'],[t('资产代币化','Tokenization'),'rwa'],[t('比特币','Bitcoin'),'bitcoin']].map(([name,slug])=>
+        <a href={link('/topics/'+slug+'/')}>{name}<span>.</span></a>
+      )}
+    </div>
+    <div class="figure">
+      <canvas width="576" height="1024" id="actor" data-look={JSON.stringify(look)} aria-label="Dr.Jingle" role="img"></canvas>
+      <div class="scan"></div>
+    </div>
+    <a class="down" href="#research"><img src="/harbour/arrow-down.svg" alt=""/><span>{t('向下探索','Explore')}</span></a>
   </div>
+  <div id="research"></div>
+</section>
+<div class="digest">
+  <section id="writing" aria-labelledby="writing-title">
+    <header>
+      <small>01 / WRITING</small>
+      <h2 id="writing-title">{t('最新文章','Latest writing')}</h2>
+      <a href={link('/archive/')}>{t('全部文章','All articles')}<img src="/harbour/arrow-up-right.svg" alt=""/></a>
+    </header>
+    <div class="headlines">
+      {posts.map(post=>{
+        const slug=articleSlug(post);
+        const cover=covers.get(slug);
+        const date=post.data.pubDate.toISOString().slice(0,10);
+        return <a href={articleHref(slug,lang)}>
+          {cover && <span class:list={['print',cover]} aria-hidden="true"></span>}
+          <div><time datetime={date}>{date.replaceAll('-','.')}</time>
+            <h3>{post.data.title}</h3>
+          </div>
+          <img src="/harbour/arrow-up-right.svg" alt=""/>
+        </a>
+      })}
+    </div>
+  </section>
+  <TransformerTables locale={lang} />
+</div>
+<section class="spread" id="projects" aria-labelledby="projects-title">
+  <div>
+    <small>03 / ECOSYSTEM</small>
+    <h2 id="projects-title">{t('链上观察','On-chain research')}</h2>
+    {projects.map(([name,desc,url])=><a class="row" href={link(url)}><div>{name}<p>{desc}</p></div><img src="/harbour/arrow-up-right.svg" alt=""/></a>)}
+  </div>
+  <img class="object" src="/harbour/satellite.webp" alt="" loading="lazy"/>
+</section>
+<script is:inline type="module" src="/harbour/story.js?v=8"></script>
 </BaseLayout>
-
-<style>
-  .dj-hero-links .dj-about-entry { display: inline-flex; align-items: center; justify-content: center; gap: 14px; padding-block: 12px; min-height: 44px; border: 1px solid rgba(156, 248, 231, .4); border-radius: 999px; background: rgba(96, 215, 197, .09); color: #b5f4e9; text-transform: none; letter-spacing: .02em; font-size: 13px; transition: background .2s, border-color .2s, transform .2s; }
-  .dj-hero-links .dj-about-entry:hover { background: rgba(96, 215, 197, .17); border-color: #9cf8e7; }
-  .dj-hero-links .dj-about-entry:focus-visible { outline: 2px solid #9cf8e7; outline-offset: 4px; }
-  .dj-about-entry span { font-size: 17px; line-height: 1; }
-</style>

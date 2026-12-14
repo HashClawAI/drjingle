@@ -1,5 +1,9 @@
+import { paintFlight, flightWaist } from "./flight-jacket.js?v=1";
 import { jacketHems } from "./jacket-hems.js?v=1";
 import { paintHeadphones } from "./headphones.js?v=5";
+
+// Shadow, nylon midtone and highlight for the moving sleeves.
+const flightTones = [[135,37,0],[246,90,8],[255,172,85]];
 
 const jackets = {
   navy: [0.72, 0.94, 1.32, 0],
@@ -67,32 +71,37 @@ export function dressWidePose(
   canton,
   poseXMin,
   lapelRepairs,
-  pose
+  pose,
+  flightPlate
 ) {
-  // Fast path if all 5 body-baked items are original
+  const flight = outfit === "flight";
+  const idleFlight = flight && pose.id === "idle";
+  // Reuse the complete plate when there are no overlays or colour changes.
   if (
-    outfit === "original" &&
+    (outfit === "original" || idleFlight) &&
     pants === "original" &&
     shoes === "original" &&
     pin === "original" &&
     headphones === "original"
   ) {
-    return image;
+    return idleFlight ? flightPlate : image;
   }
 
   const c = document.createElement("canvas");
   c.width = image.width;
   c.height = image.height;
   const ctx = c.getContext("2d", { willReadFrequently: true });
-  ctx.drawImage(image, 0, 0);
+  ctx.drawImage(idleFlight ? flightPlate : image, 0, 0);
 
   const scale = c.height / 1024;
   const ox = -poseXMin * scale;
   ctx.setTransform(scale, 0, 0, scale, ox, 0);
 
+  if (flight && !idleFlight) flightWaist(ctx,pose,flightPlate,image);
+
   // Restore the captured fabric at this pose's exact badge position.
   const [pinPx, pinPy] = pose?.pinCenter || [Math.round((348 - poseXMin) * scale), Math.round(341 * scale)];
-  if (pin !== "original" && lapelRepairs && pose?.repairIndex !== undefined) {
+  if (!flight && pin !== "original" && lapelRepairs && pose?.repairIndex !== undefined) {
     ctx.save();
     ctx.resetTransform();
     ctx.drawImage(lapelRepairs, pose.repairIndex * 80, 0, 80, 64, pinPx - 40, pinPy - 32, 80, 64);
@@ -103,7 +112,7 @@ export function dressWidePose(
   const hemStart = Math.round(550 * scale);
   const hemRows = Math.ceil(120 * scale);
   let hemAlpha;
-  if (outfit !== "original" || pants !== "original") {
+  if (!flight && (outfit !== "original" || pants !== "original")) {
     const mask = document.createElement("canvas");
     mask.width = c.width;
     mask.height = hemRows;
@@ -127,18 +136,22 @@ export function dressWidePose(
   }
 
   // 3. Per-pixel Jacket, Trousers & Footwear Recoloring with Sub-Pixel Anti-Aliased Seams!
-  const pixels = ctx.getImageData(0, 0, c.width, c.height);
+  // With stock trousers and shoes only the moving sleeves need colour work.
+  const sleevesOnly = flight && pants === "original" && shoes === "original";
+  const firstRow = sleevesOnly ? Math.floor(140 * scale) : 0;
+  const endRow = sleevesOnly ? Math.ceil(514 * scale) : c.height;
+  const pixels = ctx.getImageData(0, firstRow, c.width, endRow - firstRow);
   const d = pixels.data;
   const W = c.width;
   const H = c.height;
 
-  for (let j = 0; j < H; j++) {
+  for (let j = firstRow; j < endRow; j++) {
     const y = j / scale;
     if (y < 140) continue;
     if (pants === "original" && j >= hemStart + hemRows && y < 914) continue;
 
     for (let i = 0; i < W; i++) {
-      const k = (j * W + i) * 4;
+      const k = ((j - firstRow) * W + i) * 4;
       if (d[k + 3] < 6) continue;
       const x = i / scale + poseXMin;
       const r = d[k];
@@ -185,6 +198,7 @@ export function dressWidePose(
       }
 
       let jacketCov = j < hemStart ? 1 : 0;
+      if (flight) jacketCov = y < 597 ? 1 : 0;
       if (hemAlpha && j >= hemStart && j < hemStart + hemRows) {
         jacketCov = hemAlpha[((j - hemStart) * W + i) * 4 + 3] / 255;
       }
@@ -241,7 +255,7 @@ export function dressWidePose(
       }
 
       // C. Suit Jacket Recoloring
-      if (outfit === "original" || jacketCov <= 0.005) continue;
+      if (outfit === "original" || (flight && (idleFlight || y >= 514)) || jacketCov <= 0.005) continue;
       // Protect hanging headphone earcups
       const ear = ((Math.abs(x - 288) - 40) / 23) ** 2 + ((y - 297) / 36) ** 2;
       if (ear < 1) continue;
@@ -249,6 +263,16 @@ export function dressWidePose(
       // Protect warm hands/skin, white T-shirt & wrist cuffs, cyan headphone rings, and gold pin
       if (r > 130 || b > 142 || r - g > 10 || g - r > 13) continue;
 
+      if (flight) {
+        const tone = Math.max(0, Math.min(2, (l - 24) / 33));
+        const low = Math.min(1, Math.floor(tone));
+        const weight = jacketCov * Math.min(1, Math.max(0, (l - 19) / 12));
+        for (let channel = 0; channel < 3; channel++) {
+          const a = flightTones[low][channel], b = flightTones[low+1][channel];
+          d[k+channel] += (a + (b-a)*(tone-low) - d[k+channel]) * weight;
+        }
+        continue;
+      }
       const [red, green, blue, lift] = jackets[outfit];
       const inkKeepJ = Math.max(0.18, Math.min(1.0, (l - 22.0) / 13.0));
       const weave = ["navy", "slate", "plum"].includes(outfit)
@@ -261,7 +285,7 @@ export function dressWidePose(
       d[k + 2] = Math.min(255, Math.max(0, d[k + 2] + (b * (blue - 1) + lift + weave + cross) * wJ));
     }
   }
-  ctx.putImageData(pixels, 0, 0);
+  ctx.putImageData(pixels, 0, firstRow);
 
   // 4. Forest suit silk tie (masked by shirtMaskImg so crossing hands on clap/heart/namaste stay in front!)
   if (outfit === "forest") {
@@ -348,12 +372,14 @@ export function dressWidePose(
     }
   }
 
+  if (flight && !idleFlight) paintFlight(ctx,pose,flightPlate);
+
   // 6. Custom Headphone Faceplates
   paintHeadphones(ctx, headphones);
 
   // 7. Lapel Pins (Canton Official Badge, BTC Gold Coin, Enamel Pins, or None)
-  const pinX = pinPx / scale + poseXMin;
-  const pinY = pinPy / scale;
+  const pinX = flight ? 366 : pinPx / scale + poseXMin;
+  const pinY = flight ? 330 : pinPy / scale;
   if (pin === "canton" && canton) {
     ctx.save();
     ctx.fillStyle = "#181818";

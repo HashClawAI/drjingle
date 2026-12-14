@@ -44,21 +44,21 @@ export function Chart({ days, series }: { days: string[]; series: Series[] }) {
         data: days,
         boundaryGap: false,
         axisLine: { lineStyle: { color: "#31414a" } },
-        axisLabel: { color: "#96a7af", formatter: (s: string) => s.slice(5) },
+        axisLabel: { color: "#67605a", formatter: (s: string) => s.slice(5) },
       },
       yAxis: {
         type: "value",
         scale: true,
         splitNumber: 4,
         axisLabel: {
-          color: "#96a7af",
+          color: "#67605a",
           formatter: (v: number) =>
             Intl.NumberFormat("en", {
               notation: "compact",
               maximumFractionDigits: 3,
             }).format(v),
         },
-        splitLine: { lineStyle: { color: "#25333b", type: "dashed" } },
+        splitLine: { lineStyle: { color: "#d8d1c5", type: "dashed" } },
       },
       series: series.map((s) => ({
         name: s.name,

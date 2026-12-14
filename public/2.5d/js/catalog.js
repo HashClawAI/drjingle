@@ -1,5 +1,6 @@
 export const catalog = {
-  outfit: {original:"炭灰西服",navy:"海军蓝细条纹",forest:"松绿西服配领带",sand:"沙色亚麻",burgundy:"酒红丝绒",midnight:"午夜蓝礼服",slate:"板岩灰格纹",olive:"橄榄工装风",plum:"梅紫细条纹",cream:"奶油白休闲西装"},
+  outfit: {original:"炭灰西服",flight:"日景橙色夹克",
+    navy:"海军蓝细条纹",forest:"松绿西服配领带",sand:"沙色亚麻",burgundy:"酒红丝绒",midnight:"午夜蓝礼服",slate:"板岩灰格纹",olive:"橄榄工装风",plum:"梅紫细条纹",cream:"奶油白休闲西装"},
   pants: {original:"经典炭黑西裤",navy:"海军蓝羊毛西裤",grey:"浅灰法兰绒西裤",khaki:"卡其斜纹休闲裤",denim:"原色丹宁牛仔裤",washed:"复古水洗蓝牛仔",corduroy:"暖棕灯芯绒长裤",olive:"橄榄绿休闲长裤",cream:"米白亚麻西裤",coffee:"深咖细格纹西裤"},
   shoes: {original:"经典黑白运动鞋",cognac:"干邑双扣鞋",track:"蓝金跑鞋",white:"奶白复古球鞋",sage:"鼠尾草麂皮",oxblood:"酒红皮鞋",gum:"深蓝生胶底",silver:"银灰跑鞋",sand:"沙色街鞋",black:"全黑通勤鞋"},
   pin: {original:"原版金环",btc:"金质 BTC",canton:"Canton Network",star:"珐琅星章",pearl:"珍珠胸针",leaf:"橄榄枝",diamond:"菱形水晶",rose:"红玫瑰",moon:"银月",wave:"蓝海浪",none:"无胸章"},

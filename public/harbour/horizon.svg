@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" preserveAspectRatio="none" fill="none">
+  <defs>
+    <path id="limb" d="M-20 719C236 478 541 324 966 303"/>
+    <clipPath id="earth"><path d="M-20 719C236 478 541 324 966 303V750H-20Z"/></clipPath>
+    <linearGradient id="air" x2="1" y2="0">
+      <stop stop-color="#224dd1" stop-opacity="0"/>
+      <stop offset=".24" stop-color="#196aff"/>
+      <stop offset=".54" stop-color="#4ba6ff"/>
+      <stop offset=".71" stop-color="#ff9f67"/>
+      <stop offset=".82" stop-color="#ff7040"/>
+      <stop offset="1" stop-color="#605bd9"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#aacbff" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#b6eaff"/>
+      <stop offset=".6" stop-color="#ffecdc"/>
+      <stop offset=".73" stop-color="#fff7dd"/>
+      <stop offset=".85" stop-color="#ffb07e"/>
+      <stop offset="1" stop-color="#ff9381"/>
+    </linearGradient>
+    <linearGradient id="ocean" x1=".4" x2=".53" y1=".23" y2=".78">
+      <stop stop-color="#153f8e"/>
+      <stop offset=".35" stop-color="#0e2450"/>
+      <stop offset="1" stop-color="#090f21"/>
+    </linearGradient>
+    <linearGradient id="mesh" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 314) scale(1 346)">
+      <stop stop-color="#b7d1ff" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#578cff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="dawn">
+      <stop stop-color="#fffadf"/>
+      <stop offset=".055" stop-color="#ffe1ac" stop-opacity=".96"/>
+      <stop offset=".21" stop-color="#ff9450" stop-opacity=".7"/>
+      <stop offset=".5" stop-color="#ff6734" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#f44826" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="iris">
+      <stop stop-color="#fff"/>
+      <stop offset=".18" stop-color="#ffe7b8"/>
+      <stop offset="1" stop-color="#ff7039" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="broad" x="-40%" y="-60%" width="180%" height="230%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="32"/>
+    </filter>
+    <filter id="near" x="-10%" y="-20%" width="120%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <use href="#limb" stroke="url(#air)" stroke-width="78" filter="url(#broad)" opacity=".74"/>
+  <use href="#limb" stroke="url(#air)" stroke-width="24" filter="url(#near)"/>
+  <path d="M-20 719C236 478 541 324 966 303V750H-20Z" fill="url(#ocean)"/>
+  <g clip-path="url(#earth)" stroke="url(#mesh)" stroke-width=".8">
+    <path d="M-10 751Q443 333 986 313M-10 787Q449 353 986 332M-10 847Q463 387 986 363M-10 933Q482 439 986 411M-10 1039Q521 506 986 480M-10 1169Q555 603 986 569"/>
+    <path d="M151 552Q180 573 210 688M199 517Q252 532 320 683M260 476Q338 493 454 680M328 440Q434 456 608 679M410 402Q541 421 792 680M507 367Q649 383 998 677M624 332Q787 357 1031 529M742 308Q890 337 1064 424"/>
+  </g>
+  <use href="#limb" stroke="url(#edge)" stroke-width="2.1"/>
+  <ellipse cx="685" cy="339.3" rx="252" ry="150" transform="rotate(-12.35 685 339.3)" fill="url(#dawn)" opacity=".77"/>
+  <ellipse cx="685" cy="339.3" rx="105" ry="5" transform="rotate(-12.35 685 339.3)" fill="url(#iris)" opacity=".92"/>
+</svg>

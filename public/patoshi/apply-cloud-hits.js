@@ -3,9 +3,15 @@
 /** Shared logic for applying monitor.drjingle.com hits onto dashboard rows. */
 const DEFAULT_MONITOR = 'https://monitor.drjingle.com';
 
-function monitorBaseFromSearch(search) {
+function monitorBaseForHost(base, hostname) {
+  return base === DEFAULT_MONITOR && ['localhost', '127.0.0.1', '[::1]'].includes(hostname)
+    ? '/patoshi-live'
+    : base;
+}
+
+function monitorBaseFromSearch(search, hostname) {
   const params = new URLSearchParams(search || '');
-  return (params.get('monitor') || DEFAULT_MONITOR).replace(/\/$/, '');
+  return monitorBaseForHost((params.get('monitor') || DEFAULT_MONITOR).replace(/\/$/, ''), hostname);
 }
 
 function applyHitsToRows(rows, hits) {
@@ -69,7 +75,7 @@ async function fetchCloudHits(monitorBase, limit = 500) {
 
 function installCloudSpendSync({ react, setData, getSearch }, globalRef) {
   const g = globalRef ?? globalThis;
-  const monitorBase = monitorBaseFromSearch(getSearch?.() ?? g.location?.search ?? '');
+  const monitorBase = monitorBaseFromSearch(getSearch?.() ?? g.location?.search ?? '', g.location?.hostname);
 
   react.useEffect(() => {
     let stop = false;
@@ -109,6 +115,7 @@ function installCloudSpendSync({ react, setData, getSearch }, globalRef) {
 }
 const api = {
   DEFAULT_MONITOR,
+  monitorBaseForHost,
   monitorBaseFromSearch,
   applyHitsToRows,
   fetchCloudHits,

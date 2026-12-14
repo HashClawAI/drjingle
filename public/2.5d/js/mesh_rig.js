@@ -8,8 +8,8 @@
  *   7) 10 Footwear Styles (`shoes`)
  * - 13 Full-Body Uncut Action Poses + Foreground Hand Overlays (`推眼镜`, `思考`) + 26-Param 3D Head & Spine Rig.
  */
-import { dressWidePose } from "./wardrobe.js?v=14";
-import { framesTexture } from "./catalog.js?v=10";
+import { dressWidePose } from "./wardrobe.js?v=19";
+import { framesTexture } from "./catalog.js?v=15";
 
 class SpringDamper {
   constructor(stiffness = 140, damping = 22, mass = 1) {
@@ -79,8 +79,6 @@ export class Live2DMeshStage {
     this.poses = {};
     this.poseOrder = [];
     this.curPoseId = "idle";
-    this.prevPoseId = "idle";
-    this.poseBlend = 1.0; // 0 -> 1 cross-fade
     this.poseTime = 0.0;
 
     // Active Hair & Shirt Wardrobe state
@@ -230,11 +228,7 @@ export class Live2DMeshStage {
   setPose(poseId) {
     if (!this.poses[poseId]) return;
     if (poseId === this.curPoseId) return;
-    this.prevPoseId = this.curPoseId;
     this.curPoseId = poseId;
-    // Opposing arm silhouettes visibly double when these gestures cross-dissolve.
-    const closeHand = (id) => this.poses[id]?.texHandFg || id === "heart";
-    this.poseBlend = closeHand(this.prevPoseId) || closeHand(poseId) ? 1.0 : 0.0;
     this.poseTime = 0.0;
   }
 
@@ -324,13 +318,8 @@ export class Live2DMeshStage {
     }
 
     const dressedCanvas = dressWidePose(
-      poseObj.rawBodyImg,
-      poseObj.rawShirtMaskImg,
-      this.wardrobe,
-      this.cantonImg,
-      this.poseXMin,
-      this.lapelRepairs,
-      poseObj
+      poseObj.rawBodyImg, poseObj.rawShirtMaskImg, this.wardrobe,
+      this.cantonImg, this.poseXMin, this.lapelRepairs, poseObj, this.flight
     );
     if (poseObj.texBodyDressed) {
       this.gl.deleteTexture(poseObj.texBodyDressed);
@@ -403,6 +392,7 @@ export class Live2DMeshStage {
       uniform highp sampler2D u_tex;
       ${sampleArtwork}
       uniform sampler2D u_shirtMask;
+      uniform bool u_flight;
       uniform highp sampler2D u_shirtOverlay;
       uniform float u_opacity;
       uniform vec3 u_shirtColor;
@@ -418,7 +408,22 @@ export class Live2DMeshStage {
         }
         // Unpremultiply strictly for clean shading luminance math inside opaque shirt pixels
         vec3 straightRgb = c.rgb / max(c.a, 0.004);
-        float m = texture(u_shirtMask, v_uv).r * u_recolorMix;
+        float shirtM = texture(u_shirtMask, v_uv).r;
+        if (u_flight) {
+          // Follow the bomber zipper rather than the V-shaped lapels on the source.
+          vec2 pt = v_uv * vec2(704., 1024.) - vec2(64., 0.);
+          float chest = clamp((pt.y - 330.) / 62., 0., 1.);
+          float waist = clamp((pt.y - 398.) / 150., 0., 1.);
+          float hem = clamp((pt.y - 548.) / 50., 0., 1.);
+          float left = 265. - 6.*chest - 5.*waist - 7.*hem;
+          float right = 310. + 2.*chest + 4.*waist + 5.*hem;
+          float inside = smoothstep(-0.65,0.65,min(pt.x-left,right-pt.x));
+          // Exclude fingers, dark earcups, cuff ribbing and the black waistband.
+          float cloth = smoothstep(0.29,0.57,min(straightRgb.r,straightRgb.b))
+                      * (1.0-smoothstep(0.04,0.14,straightRgb.r-straightRgb.b));
+          shirtM = inside * cloth * step(298.,pt.y) * (1.-step(598.,pt.y));
+        }
+        float m = shirtM * u_recolorMix;
 
         if (m > 0.005) {
           // Preserve 100% of original painted fabric shadows & folds!
@@ -434,7 +439,6 @@ export class Live2DMeshStage {
         if (u_overlayOpacity > 0.01) {
           vec2 collarUV = (v_uv * vec2(704.0, 1024.0) - vec2(304.0, 280.0)) / vec2(96.0, 320.0);
           vec4 ov = texture(u_shirtOverlay, collarUV);
-          float shirtM = texture(u_shirtMask, v_uv).r;
           float ovA = ov.a * shirtM * u_overlayOpacity;
           vec3 ovStraight = ov.rgb / max(ov.a, 0.004);
           straightRgb = mix(straightRgb, ovStraight, ovA);
@@ -498,6 +502,7 @@ export class Live2DMeshStage {
       camZoom: gl.getUniformLocation(this.progPose, "u_camZoom"),
       charScale: gl.getUniformLocation(this.progPose, "u_charScale"),
       tex: gl.getUniformLocation(this.progPose, "u_tex"),
+      flight: gl.getUniformLocation(this.progPose, "u_flight"),
       shirtMask: gl.getUniformLocation(this.progPose, "u_shirtMask"),
       shirtOverlay: gl.getUniformLocation(this.progPose, "u_shirtOverlay"),
       opacity: gl.getUniformLocation(this.progPose, "u_opacity"),
@@ -541,19 +546,18 @@ export class Live2DMeshStage {
       this.poseXMax = manifest.poseXRange[1];
     }
 
-    if (home) {
-      // Resolve against the manifest before constructing any asset paths.
-      const pose = manifest.poses.find(p => p.id === home.pose)
-        ?? manifest.poses.find(p => p.id === "idle");
-      manifest.poses = [pose];
-      // Render this single pose at full opacity, even for a reduced-motion first frame.
-      this.curPoseId = this.prevPoseId = pose.id;
-      this.poseBlend = 1;
-      const hair = manifest.hairstyles.find(h => h.id === home.hair)
-        ?? manifest.hairstyles.find(h => h.id === "orig");
-      manifest.hairstyles = [hair];
-      this.setHairstyle(hair.id);
+    // Keep the repair atlas coordinates from the unfiltered manifest.
+    const looks = home ? [home].flat() : null;
+    manifest.poses.forEach((pose, index) => { pose.repairIndex = index; });
+    if (looks) {
+      const selected = new Set(looks.map(look => manifest.poses.find(p => p.id === look.pose)?.id ?? "idle"));
+      const hair = looks.map(look => manifest.hairstyles.find(h => h.id === look.hair)?.id ?? "orig");
+      manifest.poses = manifest.poses.filter(p => selected.has(p.id));
+      manifest.hairstyles = manifest.hairstyles.filter(h => hair.includes(h.id));
+      this.curPoseId = manifest.poses[0].id;
+      this.setHairstyle(hair[0]);
     }
+    const singlePose = looks && manifest.poses.length === 1;
 
     const loadImg = (relPath) =>
       new Promise((resolve, reject) => {
@@ -577,19 +581,23 @@ export class Live2DMeshStage {
       browRImg,
       glassesImg,
       cantonImg,
+      flight,
     ] = await Promise.all([
       loadImg("neck.png"),
-      home?.pin === "original" ? null : loadImg(home ? `home/poses/lapel_${this.curPoseId}.png` : "poses/lapel_repairs.png"),
+      looks?.every(l => l.pin === "original") ? null : loadImg(singlePose ? `home/poses/lapel_${this.curPoseId}.png` : "poses/lapel_repairs.png"),
       loadImg("head_bald.png"),
       loadImg("iris_l.png"),
       loadImg("iris_r.png"),
       loadImg("brow_l.png"),
       loadImg("brow_r.png"),
-      home && home.glasses !== "original" ? null : loadImg("glasses.png"),
-      home && home.pin !== "canton" ? null : loadImg("canton.png").catch(() => null),
+      looks?.every(l => l.glasses !== "original") ? null : loadImg("glasses.png"),
+      looks?.every(l => l.pin !== "canton") ? null : loadImg("canton.png").catch(() => null),
+      !looks || looks.some(l => l.outfit === "flight")
+        ? loadImg("../../harbour/flight.webp") : null,
     ]);
 
     this.cantonImg = cantonImg;
+    this.flight = flight;
     this.imgs = { irisLImg, irisRImg };
     this.texNeck = this._createTextureFromImage(neckImg);
     this.lapelRepairs = lapelRepairs;
@@ -623,7 +631,7 @@ export class Live2DMeshStage {
     // 3. Load selected poses + Per-Pose Exact Shirt Masks + Foreground Hands!
     this.poseOrder = manifest.poses;
     await Promise.all(
-      manifest.poses.map(async (pDef, repairIndex) => {
+      manifest.poses.map(async (pDef) => {
         const [bodyIm, shirtIm, handIm] = await Promise.all([
           loadImg(`poses/pose_${pDef.id}.png`),
           loadImg(`poses/shirt_${pDef.id}.png`),
@@ -635,7 +643,7 @@ export class Live2DMeshStage {
           label: pDef.label,
           rawBodyImg: bodyIm,
           pinCenter: pDef.pinCenter,
-          repairIndex,
+          repairIndex: singlePose ? 0 : pDef.repairIndex,
           rawShirtMaskImg: shirtIm,
           texBodyOrig: texOrig,
           texBodyDressed: null,
@@ -1144,10 +1152,19 @@ export class Live2DMeshStage {
       }
     }
 
-    // 4. Pose-Specific Organic Micro-Motion (ONLY on localized raised hand zones — ZERO suit tearing!)
+    // 4. Keep hand motion local and taper it toward the elbow.
     if (applyPoseMicroAnim) {
       const t = this.poseTime;
       const pid = this.curPoseId;
+      // Ease raised wrists into their new pose while keeping the shoulders fixed.
+      if (t < .24 && (x < 170 || x > 406) && y < 490) {
+        const raised = pid === "shrug" || (x < 170 &&
+          (pid === "wave" || pid === "cheer" || pid === "thumbs_up" || pid === "peace" || pid === "present"));
+        if (raised) {
+          const strength = Math.min(1, (Math.abs(x - 288) - 118) / 55) * Math.min(1, (490-y) / 100);
+          dy += 10 * strength * (1 - t/.24) ** 3;
+        }
+      }
       if (pid === "wave" && x < 215 && y < 400) {
         // Gentle friendly side-to-side wave of the raised open palm around wrist (118, 345)
         const w = Math.max(0, Math.min(1, (365 - y) / 95)) * Math.max(0, Math.min(1, (205 - x) / 60));
@@ -1159,7 +1176,7 @@ export class Live2DMeshStage {
         // Rhythmic clapping pulse on the two central hands!
         const w = Math.exp(-Math.pow((x - 288) / 48, 2) - Math.pow((y - 385) / 55, 2));
         const pulse = Math.abs(Math.sin(t * 7.2));
-        dx += (x < 288 ? 1 : -1) * pulse * 4.5 * w;
+        dx -= Math.tanh((x - 288) / 20) * pulse * 4.5 * w;
         dy -= pulse * 3.0 * w;
       } else if (pid === "cheer" && x < 225 && y < 420) {
         // Energetic fist pump!
@@ -1182,8 +1199,12 @@ export class Live2DMeshStage {
         const rx = x - 122, ry = y - 348;
         dx += rx * (Math.cos(ang) - 1) - ry * Math.sin(ang);
         dy += rx * Math.sin(ang) + ry * (Math.cos(ang) - 1);
+      } else if (pid === "namaste" || pid === "arms_crossed") {
+        const center = pid === "namaste" ? 408 : 455;
+        const w = Math.exp(-(((x - 288) / 105) ** 2 + ((y - center) / 69) ** 2));
+        dy -= (pid === "namaste" ? 3.1 : 1.4) * Math.sin(t * 2.6) * w;
       } else if (pid === "shrug" && (x < 200 || x > 376) && y < 440) {
-        const w = Math.max(0, Math.min(1, (430 - y) / 110));
+        const w = Math.max(0, Math.min(1, (430 - y) / 110)) * Math.min(1, (Math.abs(x - 288) - 88) / 55);
         dy -= Math.sin(t * 3.2) * 4.0 * w;
       }
     }
@@ -1602,10 +1623,6 @@ export class Live2DMeshStage {
   updatePhysics(dt) {
     const p = this.params;
     this.poseTime += dt;
-    if (this.poseBlend < 1.0) {
-      this.poseBlend = Math.min(1.0, this.poseBlend + dt * 5.8);
-    }
-
     if (this.cameraTweenEnabled) {
       const k = Math.min(1, dt * 6.5);
       this.camera.zoom += (this.cameraTarget.zoom - this.camera.zoom) * k;
@@ -1678,6 +1695,7 @@ export class Live2DMeshStage {
     gl.uniform1f(this.uPose.charScale, this.charScale);
     gl.uniform1f(this.uPose.opacity, opacity);
     gl.uniform3f(this.uPose.shirtColor, shirtCol[0], shirtCol[1], shirtCol[2]);
+    gl.uniform1i(this.uPose.flight, this.wardrobe.outfit === "flight" ? 1 : 0);
     gl.uniform1f(this.uPose.recolorMix, recolorMix);
     gl.uniform1f(this.uPose.overlayOpacity, overlayOp);
     const hp = this.wardrobe.headphones;
@@ -1807,13 +1825,8 @@ export class Live2DMeshStage {
     this._drawMesh(this.meshNeck, this.texNeck, 1.0);
     this._drawMesh(this.meshShadow, this.texShadow, 0.85);
 
-    // 2. Uncut Full-Body Action Pose + Real-Time Inner T-Shirt / Dress Shirt Shader (with smooth cross-fade!)
-    if (this.poseBlend < 0.99 && this.poses[this.prevPoseId]) {
-      this._drawPoseWithShirt(this.poses[this.prevPoseId], 1.0 - this.poseBlend);
-    }
-    if (curPose) {
-      this._drawPoseWithShirt(curPose, this.poseBlend);
-    }
+    // One opaque silhouette keeps the arms and foreground hand in the same frame.
+    if (curPose) this._drawPoseWithShirt(curPose, 1.0);
 
     // 4. Inner Oral Cavity (behind lip-split head)
     const mouthReveal = Math.max(
@@ -1849,7 +1862,7 @@ export class Live2DMeshStage {
 
     // 10. Foreground Hand Overlay (`推眼镜` fingers on glasses / `思考` hand on chin!)
     if (curPose?.texHandFg) {
-      this._drawMesh(this.meshHandFg, curPose.texHandFg, this.poseBlend);
+      this._drawMesh(this.meshHandFg, curPose.texHandFg, 1.0);
     }
 
     // 11. Optional Wireframe Mesh Inspector

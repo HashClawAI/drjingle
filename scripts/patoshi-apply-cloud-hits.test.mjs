@@ -60,6 +60,14 @@ describe('patoshiApplyCloudHits', () => {
     assert.equal(out[0].state, 'pending');
   });
 
+  it('routes only the default worker on loopback through the preview proxy', () => {
+    const search = '?lang=en&monitor=https%3A%2F%2Fmonitor.drjingle.com';
+    assert.equal(monitorBaseFromSearch(search, '127.0.0.1'), '/patoshi-live');
+    assert.equal(monitorBaseFromSearch('', 'localhost'), '/patoshi-live');
+    assert.equal(monitorBaseFromSearch(search, 'drjingle.com'), 'https://monitor.drjingle.com');
+    assert.equal(monitorBaseFromSearch('?monitor=http://localhost:8787', 'localhost'), 'http://localhost:8787');
+  });
+
   it('reads monitor base from query string', () => {
     assert.equal(
       monitorBaseFromSearch('?lang=en&monitor=https://monitor.example.test'),

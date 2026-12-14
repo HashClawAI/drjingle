@@ -1,0 +1,6 @@
+---
+export function getStaticPaths() {
+  return (import.meta.env.DEV ? ['zh','en'] : []).map(lang=>({params:{lang}}));
+}
+return Astro.redirect(Astro.params.lang==='zh'?'/zh/':'/');
+---

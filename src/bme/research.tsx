@@ -404,7 +404,7 @@ export function Labs({
               series={[
                 {
                   name: tr("CC / USDT 收盘价", "CC / USDT close"),
-                  color: "#65dcc6",
+                  color: "#087868",
                   values: candles.map((r) => +r.data.close),
                 },
               ]}

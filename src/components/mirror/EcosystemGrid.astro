@@ -21,7 +21,7 @@ const sites = [
 <div class="dj-site-grid">
   {sites.map((site) => (
     <a
-      href={site.url}
+      href={site.current ? (locale==='zh' ? '/zh/' : '/') : site.url}
       class:list={['dj-site-card', `dj-site-card-${site.accent}`, site.current && 'is-current']}
       target={site.current ? undefined : '_blank'}
       rel={site.current ? undefined : 'noopener noreferrer'}

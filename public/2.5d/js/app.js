@@ -1,14 +1,15 @@
-import { HOME_KEY, homeLook } from "./home-look.js?v=18";
-import { Live2DMeshStage, SHIRT_PRESETS } from "./mesh_rig.js?v=18";
-import { catalog } from "./catalog.js?v=10";
+import { readScenes, sceneKey, homeScene } from "./home-look.js?v=7";
+import { Live2DMeshStage, SHIRT_PRESETS } from "./mesh_rig.js?v=21";
+import { catalog } from "./catalog.js?v=15";
 import {
   WebcamFaceTracker,
   MicLipSyncDriver,
   StoryboardDirector,
+  mandarinVoices,
   DEFAULT_STORYBOARD,
   POSE_DEFAULT_EXPR,
   IdleLifeController,
-} from "./drivers.js?v=10";
+} from "./drivers.js?v=11";
 
 const POSE_ICONS = {
   idle: "🙂",
@@ -80,23 +81,6 @@ const DEFAULT_FULL_WARDROBE = {
 };
 
 async function initApp() {
-  // The shared header wraps on narrow screens. Keep the studio below both bars.
-  const header = document.querySelector(".dj-header");
-  const topBar = document.getElementById("topBar");
-  const layout = new ResizeObserver(() => {
-    document.body.style.setProperty("--nav-height", (header?.offsetHeight ?? 0) + "px");
-    document.body.style.setProperty("--bar-height", topBar.offsetHeight + "px");
-  });
-  if (header) layout.observe(header);
-  layout.observe(topBar);
-
-  const dockToggle = document.getElementById("dockToggle");
-  dockToggle.addEventListener("click", () => {
-    const open = document.body.classList.toggle("dock-open");
-    dockToggle.setAttribute("aria-expanded", String(open));
-    dockToggle.textContent = open ? "收起" : "控制";
-  });
-
   const canvas = document.getElementById("stageCanvas");
   const statusText = document.getElementById("statusText");
 
@@ -118,7 +102,7 @@ async function initApp() {
   try {
     statusText.textContent = "正在加载 13 套 2K 超清原画分层部件、8大类角色衣橱(含10款裤装)与全器官面捕引擎...";
     await stage.loadAssets("./assets");
-    statusText.textContent = "就绪 · 13 套 2K 超清原画分层、8大类角色衣橱（含10款高清裤装）与全器官微表情面捕已就绪";
+    statusText.textContent = "就绪 · 13 个动作 · 8 类装扮";
   } catch (err) {
     statusText.textContent = `资源加载失败: ${err.message}`;
     console.error(err);
@@ -148,32 +132,35 @@ async function initApp() {
   // ===========================================================================
   // 1. RENDER 13-POSE BOTTOM DOCK
   // ===========================================================================
+  const homePose = document.getElementById("homePose");
+  const status = document.getElementById("homeStatus");
+  const save = document.getElementById("applyHome");
+  const download = document.getElementById("exportHome");
+  const scenes = readScenes(JSON.parse(document.querySelector(".home-editor").dataset.defaults));
+  const savedScenes = { ...scenes };
+  const labels = { day: "白天", night: "夜晚" };
+  let scene = null;
   const bottomDock = document.getElementById("bottomDock");
   function selectPoseUI(poseId, overrideExpr = null) {
     stage.setPose(poseId);
+    homePose.value = stage.curPoseId;
+    if (scene) updateHomeStatus();
     idle.setExpression(overrideExpr || POSE_DEFAULT_EXPR[poseId] || "neutral");
     bottomDock.querySelectorAll(".expr-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.pose === poseId);
     });
   }
 
-  // Manual choices update the homepage draft. Storyboard and audio cues only
-  // change the live stage through selectPoseUI, never the saved choice.
-  const homePose = document.getElementById("homePose");
-  const homeStatus = document.getElementById("homeStatus");
-  function previewHomePose(id) {
-    if (director.active) stopStoryboardUI();
-    homePose.value = id;
-    selectPoseUI(id);
-    homeStatus.textContent = `正在预览「${stage.poses[id].label}」。点击应用后，动作和穿搭会一起保存到本浏览器。`;
-  }
   stage.poseOrder.forEach((pDef) => {
     const btn = document.createElement("button");
     btn.className = `expr-btn ${pDef.id === "idle" ? "active" : ""}`;
+    homePose.add(new Option(pDef.label, pDef.id));
     btn.dataset.pose = pDef.id;
     btn.innerHTML = `${POSE_ICONS[pDef.id] || "✨"} ${pDef.label}`;
-    homePose.add(new Option(btn.textContent, pDef.id));
-    btn.addEventListener("click", () => previewHomePose(pDef.id));
+    btn.addEventListener("click", () => {
+      if (director.active) stopStoryboardUI();
+      selectPoseUI(pDef.id);
+    });
     bottomDock.appendChild(btn);
   });
 
@@ -242,8 +229,9 @@ async function initApp() {
         "null"
     );
     if (saved && typeof saved === "object") {
-      delete saved.artMode;
-      wardrobeState = { ...wardrobeState, ...saved };
+      for (const key of Object.keys(DEFAULT_FULL_WARDROBE)) {
+        if (Object.hasOwn(saved,key)) wardrobeState[key] = saved[key];
+      }
     }
   } catch (_) {}
 
@@ -253,6 +241,8 @@ async function initApp() {
       wardrobeState[k] = urlParams.get(k);
     }
   }
+
+  if (!Object.hasOwn(catalog.outfit, wardrobeState.outfit)) wardrobeState.outfit = "flight";
 
   function syncWardrobeUI() {
     if (catalog.outfit[wardrobeState.outfit]) outfitSelect.value = wardrobeState.outfit;
@@ -292,12 +282,13 @@ async function initApp() {
       stage.setCustomShirtHex(wardrobeState.shirtHex);
     }
 
-    if (wardrobeState.hair !== "custom" && hairLabels[wardrobeState.hair]) {
+    if (hairLabels[wardrobeState.hair]) {
       stage.setHairstyle(wardrobeState.hair);
     }
 
     syncWardrobeUI();
-    if (persist) {
+    if (persist && scene) updateHomeStatus();
+    if (persist && !scene) {
       try {
         const toSave = { ...wardrobeState };
         if (toSave.hair === "custom") toSave.hair = "orig";
@@ -334,42 +325,79 @@ async function initApp() {
   pinSelect.addEventListener("change", (e) => applyWardrobeState({ pin: e.target.value }));
   shoesSelect.addEventListener("change", (e) => applyWardrobeState({ shoes: e.target.value }));
 
-  let savedPose;
-  try { savedPose = JSON.parse(localStorage.getItem(HOME_KEY))?.pose; } catch { /* storage unavailable */ }
-  homePose.value = stage.poseOrder.some(p => p.id === savedPose) ? savedPose : "idle";
-  if (urlParams.get("obs") !== "1") selectPoseUI(homePose.value);
-  homePose.addEventListener("change", () => previewHomePose(homePose.value));
-  homePose.disabled = false;
+  const currentLook = () => homeScene({ ...wardrobeState, pose: stage.curPoseId });
+  function updateHomeStatus() {
+    const changed = JSON.stringify(currentLook()) !== JSON.stringify(savedScenes[scene]);
+    status.textContent = changed
+      ? labels[scene] + "有未保存的更改，保存后可预览。"
+      : "保存后在本浏览器的中英文首页生效。";
+  }
+  function editScene(next) {
+    if (scene === next) return;
+    if (director.active) stopStoryboardUI();
+    if (scene) scenes[scene] = currentLook();
+    scene = next;
+    const { pose, ...clothes } = scenes[scene];
+    applyWardrobeState(clothes, false);
+    selectPoseUI(Object.hasOwn(stage.poses, pose) ? pose : "idle");
+    setFramingUI("full", false);
+    document.querySelectorAll("[data-scene]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.scene === scene));
+    });
+    document.getElementById("homePreview").href = scene === "day" ? "/zh/" : "/zh/#research";
+    save.textContent = "保存" + labels[scene] + "形象";
+    save.disabled = download.disabled = false;
 
-  function saveHomeLook(download) {
-    if (wardrobeState.hair === "custom") {
-      homeStatus.textContent = "请先选择内置发型。首页不读取本地上传的 PNG。";
+  }
+  document.querySelectorAll("[data-scene]").forEach(button => {
+    button.addEventListener("click", () => editScene(button.dataset.scene));
+  });
+  homePose.addEventListener("change", () => {
+    const pose = homePose.value;
+    if (director.active) stopStoryboardUI();
+    selectPoseUI(pose);
+  });
+  function saveHomeLook(exportBoth) {
+    if (!scene) return;
+    scenes[scene] = currentLook();
+    if ((exportBoth ? Object.values(scenes) : [scenes[scene]]).some(look => look.hair === "custom")) {
+      status.textContent = "请先选择内置发型。首页不读取本地上传的 PNG。";
       return;
     }
-    const json = JSON.stringify(homeLook({ ...wardrobeState, pose: homePose.value }), null, 2);
-    if (download) {
+    if (exportBoth) {
       const link = document.createElement("a");
       link.download = "home-look.json";
-      link.href = "data:application/json;charset=utf-8," + encodeURIComponent(json);
+      link.href = "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(scenes, null, 2));
       link.click();
-      homeStatus.textContent = "已导出动作和穿搭。替换 src/data/home-look.json 并重新发布，即可更新全站默认设置。";
+      status.textContent = "已导出白天和夜晚的装扮与动作，供发布全站默认配置使用。";
       return;
     }
     try {
-      localStorage.setItem(HOME_KEY, json);
-      homeStatus.textContent = `已保存「${stage.poses[homePose.value].label}」和穿搭。打开或刷新中英文首页即可查看。`;
+      localStorage.setItem(sceneKey(scene), JSON.stringify(scenes[scene]));
+      savedScenes[scene] = scenes[scene];
+      status.textContent = labels[scene] + "已保存 · " + catalog.outfit[wardrobeState.outfit] + " · " + stage.poses[stage.curPoseId].label;
     } catch {
-      homeStatus.textContent = "无法保存，请允许本站使用浏览器存储。";
+      status.textContent = "无法保存，请允许本站使用浏览器存储。";
     }
   }
-  const applyHome = document.getElementById("applyHome");
-  const exportHome = document.getElementById("exportHome");
-  applyHome.addEventListener("click", () => saveHomeLook(false));
-  exportHome.addEventListener("click", () => saveHomeLook(true));
-  applyHome.disabled = exportHome.disabled = false;
-
+  save.addEventListener("click", () => saveHomeLook(false));
+  download.addEventListener("click", () => saveHomeLook(true));
+  const FRAMING_ZH = { closeup: "特写", bust: "半身", full: "全身" };
+  // Explicit scene links preview changes without overwriting either saved look.
+  const preview = urlParams.get("scene");
+  if ((preview === "day" || preview === "night") && !urlParams.has("obs")) {
+    const overrides = Object.fromEntries(Object.keys(DEFAULT_FULL_WARDROBE)
+      .filter(key => urlParams.has(key)).map(key => [key, urlParams.get(key)]));
+    if (overrides.outfit && !Object.hasOwn(catalog.outfit, overrides.outfit)) delete overrides.outfit;
+    scenes[preview] = homeScene({ ...scenes[preview], ...overrides,
+      pose: urlParams.get("pose") || scenes[preview].pose });
+    editScene(preview);
+    if (Object.hasOwn(FRAMING_ZH, urlParams.get("framing"))) setFramingUI(urlParams.get("framing"), false);
+  } else if (![...urlParams.keys()].some(k => ["obs", "bg", "framing", "zoom", ...Object.keys(DEFAULT_FULL_WARDROBE)].includes(k))) {
+    editScene("day");
+  }
   document.getElementById("resetWardrobeBtn").addEventListener("click", () => {
-    applyWardrobeState({ ...DEFAULT_FULL_WARDROBE });
+    applyWardrobeState({ ...DEFAULT_FULL_WARDROBE, outfit: scene === "day" ? "flight" : "original" });
     statusText.textContent = "✅ 已恢复默认全套穿搭";
   });
 
@@ -389,6 +417,7 @@ async function initApp() {
       stage.setCustomHairImage(img);
       wardrobeState.hair = "custom";
       hairSelect.value = "custom";
+      if (scene) updateHomeStatus();
       statusText.textContent = `✅ 已加载自定义发型 PNG：${file.name}`;
       URL.revokeObjectURL(url);
     };
@@ -429,7 +458,7 @@ async function initApp() {
     if (voiceAudioCtx.state === "suspended") await voiceAudioCtx.resume();
     voicePlayer.src = srcUrl;
     selectPoseUI(autoPose, "happy");
-    statusText.textContent = `🎵 正在播放真人配音并驱动共振峰口型：${labelText}`;
+    statusText.textContent = `🎵 正在播放配音：${labelText}`;
     await voicePlayer.play().catch((err) => {
       statusText.textContent = `音频播放提示: ${err.message}`;
     });
@@ -437,11 +466,11 @@ async function initApp() {
 
   voicePlayer.addEventListener("ended", () => {
     selectPoseUI("idle", "neutral");
-    statusText.textContent = "✅ 真人配音口型演绎完成";
+    statusText.textContent = "✅ 配音播放完成";
   });
 
   document.getElementById("playDemoVoiceBtn").addEventListener("click", () => {
-    playAudioSourceWithLipSync("./assets/intro.wav?v=5", "内置示例真人配音", "present");
+    playAudioSourceWithLipSync("./assets/voice/intro.mp3", "云希 · 普通话男声", "present");
   });
 
   document.getElementById("voiceFileInput").addEventListener("change", (e) => {
@@ -451,7 +480,6 @@ async function initApp() {
     playAudioSourceWithLipSync(blobUrl, file.name, "present");
   });
 
-  const FRAMING_ZH = { closeup: "特写", bust: "半身", full: "全身" };
 
   function renderSubtitle(info) {
     if (!info) {
@@ -526,6 +554,21 @@ async function initApp() {
   };
   playStoryboardBtn.addEventListener("click", toggleStoryboardPlay);
 
+  const voiceSelect = document.getElementById("customVoice");
+  function refreshVoices() {
+    const choices = mandarinVoices(window.speechSynthesis?.getVoices() || []);
+    const selected = voiceSelect.value;
+    voiceSelect.replaceChildren(new Option(choices.length ? "自动 · " + choices[0].name : "系统普通话", ""));
+    for (const v of choices) voiceSelect.add(new Option(v.name,v.voiceURI));
+    voiceSelect.value = choices.some(v => v.voiceURI === selected) ? selected : "";
+    voiceSelect.onchange = () => {
+      director.voice = choices.find(v => v.voiceURI === voiceSelect.value) || null;
+    };
+    voiceSelect.onchange();
+  }
+  refreshVoices();
+  window.speechSynthesis?.addEventListener("voiceschanged", refreshVoices);
+
   const customTtsInput = document.getElementById("customTtsInput");
   const triggerCustomSpeak = () => {
     const txt = customTtsInput.value.trim();
@@ -559,9 +602,9 @@ async function initApp() {
   let dragStart = { x: 0, y: 0, camX: 0, camY: 0 };
 
   window.addEventListener("pointermove", (e) => {
-    pointer.nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
     const bounds = canvas.getBoundingClientRect();
-    pointer.ny = Math.max(-1, ((e.clientY - bounds.top) / Math.max(1, bounds.height)) * 2 - 1);
+    pointer.nx = ((e.clientX - bounds.left) / bounds.width) * 2 - 1;
+    pointer.ny = ((e.clientY - bounds.top) / bounds.height) * 2 - 1;
     if (isDragging) {
       stage.cameraTweenEnabled = false;
       const scale = Math.max(0.1, stage.charScale * stage.camera.zoom);

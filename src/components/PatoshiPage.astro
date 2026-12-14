@@ -70,15 +70,14 @@ const description = zh
     font-weight: 800;
     letter-spacing: -0.045em;
     line-height: 1.02;
-    color: #3dff8a;
-    animation: dj-patoshi-afk 1.4s steps(2, end) infinite;
+    color: #111;
   }
   .dj-patoshi-intro h1.is-back {
     color: #ff3b30;
     animation: dj-patoshi-alert 0.8s steps(2, end) infinite;
   }
   .dj-patoshi-intro h1.is-disputed {
-    color: #ffe14a;
+    color: #875000;
     animation: dj-patoshi-alert-yellow 0.8s steps(2, end) infinite;
   }
   .dj-patoshi-mempool {
@@ -94,9 +93,9 @@ const description = zh
     border-radius: 12px;
     font-size: 13px;
     line-height: 1.45;
-    color: #3dff8a;
-    background: rgba(16, 78, 48, 0.55);
-    border: 1px solid rgba(80, 220, 130, 0.55);
+    color: #111;
+    background: #f0f5ed;
+    border: 1px solid #bad2bc;
   }
   .dj-patoshi-status {
     display: flex;
@@ -106,7 +105,7 @@ const description = zh
     font: 12px/1.4 ui-monospace, monospace;
     font-weight: 400;
     letter-spacing: 0;
-    color: #3dff8a;
+    color: #16633d;
   }
   .dj-patoshi-status :global(strong) {
     font: inherit;
@@ -117,8 +116,7 @@ const description = zh
     margin-top: 4px;
     font: 800 clamp(22px, 2.2vw, 32px)/1.15 Inter, "PingFang SC", sans-serif;
     letter-spacing: -0.03em;
-    color: #3dff8a;
-    animation: dj-patoshi-afk 1.4s steps(2, end) infinite;
+    color: #111;
   }
   .dj-patoshi-utxo {
     display: flex;
@@ -131,7 +129,7 @@ const description = zh
     font: 12px/1.4 ui-monospace, monospace;
     color: inherit;
     background: transparent;
-    border: 1px solid rgba(184, 255, 208, 0.45);
+    border: 1px solid #43835a;
     border-radius: 99px;
     padding: 3px 8px;
     cursor: pointer;
@@ -158,13 +156,13 @@ const description = zh
     border-color: #f6c15b;
   }
   .dj-patoshi-mempool.is-alert .dj-patoshi-status,
-  .dj-patoshi-mempool.is-disputed .dj-patoshi-status { color: #3dff8a; }
+  .dj-patoshi-mempool.is-disputed .dj-patoshi-status { color: #fff4da; }
   .dj-patoshi-mempool.is-alert :global(.dj-patoshi-quiet) {
     color: #ff3b30;
     animation: dj-patoshi-alert 0.8s steps(2, end) infinite;
   }
   .dj-patoshi-mempool.is-disputed :global(.dj-patoshi-quiet) {
-    color: #ffe14a;
+    color: #875000;
     animation: dj-patoshi-alert-yellow 0.8s steps(2, end) infinite;
   }
   @keyframes dj-patoshi-utxo {
@@ -213,7 +211,9 @@ const description = zh
   }
 </style>
 
-<script define:vars={{ monitorBase: patoshiMonitorBaseUrl, zh }}>
+<script is:inline src="/patoshi/apply-cloud-hits.js?v=2"></script>
+<script define:vars={{ configuredBase: patoshiMonitorBaseUrl, zh }}>
+  const monitorBase = window.patoshiApplyCloudHits.monitorBaseForHost(configuredBase, location.hostname);
   const frame = document.querySelector('.dj-patoshi-frame');
   if (frame) {
     const fit = () => {
@@ -261,8 +261,8 @@ const description = zh
         persistedMempool.some((hit) => hit.kind !== 'trusted') ||
         liveFeed?.alertLevel === 'disputed';
       const alertLevel = alert && disputed ? 'disputed' : alert ? 'trusted' : 'quiet';
-      const wsFromWorker = worker.status?.ws_connected;
-      const workerStale = !!worker.status?.ws_feed_stale;
+      const wsFromWorker = !worker.error && worker.status?.ws_connected;
+      const workerStale = !worker.error && !!worker.status?.ws_feed_stale;
       const liveConnected =
         (!workerStale && wsFromWorker) || !!liveFeed?.connected;
       const linkLabel = workerStale
@@ -281,7 +281,8 @@ const description = zh
               (zh ? '连接中' : 'Connecting');
       const workerScanned = Number(worker.status?.txs_scanned) || 0;
       const iframeScanned = Number(String(liveFeed?.count || '').replace(/[^\d]/g, '')) || 0;
-      const scanCount = workerStale ? workerScanned : workerScanned + iframeScanned;
+      // Both feeds watch the same transactions. Never add the counters together.
+      const scanCount = worker.error ? iframeScanned : workerScanned || iframeScanned;
 
       host.hidden = false;
       host.classList.toggle('is-alert', alert);
@@ -310,7 +311,7 @@ const description = zh
             (workerStale ? ' (service total; may be stalled)' : '');
         status.appendChild(scanned);
       }
-      if (alert || liveFeed?.quiet || (scanCount > 0 && !worker.error)) {
+      if (alert || (liveConnected && scanCount > 0 && !workerStale)) {
         const quiet = document.createElement('span');
         quiet.className = 'dj-patoshi-quiet';
         quiet.textContent = alert
@@ -399,6 +400,7 @@ const description = zh
       renderMempoolBar();
     };
 
+    renderMempoolBar();
     loadWorker();
     setInterval(loadWorker, 60_000);
     try {

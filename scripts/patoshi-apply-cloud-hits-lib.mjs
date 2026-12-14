@@ -1,9 +1,15 @@
 /** Shared logic for applying monitor.drjingle.com hits onto dashboard rows. */
 export const DEFAULT_MONITOR = 'https://monitor.drjingle.com';
 
-export function monitorBaseFromSearch(search) {
+export function monitorBaseForHost(base, hostname) {
+  return base === DEFAULT_MONITOR && ['localhost', '127.0.0.1', '[::1]'].includes(hostname)
+    ? '/patoshi-live'
+    : base;
+}
+
+export function monitorBaseFromSearch(search, hostname) {
   const params = new URLSearchParams(search || '');
-  return (params.get('monitor') || DEFAULT_MONITOR).replace(/\/$/, '');
+  return monitorBaseForHost((params.get('monitor') || DEFAULT_MONITOR).replace(/\/$/, ''), hostname);
 }
 
 export function applyHitsToRows(rows, hits) {
@@ -67,7 +73,7 @@ export async function fetchCloudHits(monitorBase, limit = 500) {
 
 export function installCloudSpendSync({ react, setData, getSearch }, globalRef) {
   const g = globalRef ?? globalThis;
-  const monitorBase = monitorBaseFromSearch(getSearch?.() ?? g.location?.search ?? '');
+  const monitorBase = monitorBaseFromSearch(getSearch?.() ?? g.location?.search ?? '', g.location?.hostname);
 
   react.useEffect(() => {
     let stop = false;

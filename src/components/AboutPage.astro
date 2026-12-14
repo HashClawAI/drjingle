@@ -49,20 +49,20 @@ const description = zh ? '认识 Dr.Jingle（金狗博士）：围绕 AI 智能�
 <style>
   .dj-about { max-width: 1080px; }
   .dj-about-panel { padding: clamp(26px, 5vw, 64px); border-radius: 28px; }
-  .dj-about-header { display: flex; align-items: center; justify-content: space-between; gap: 36px; max-width: 800px; margin: 0 auto 38px; padding-bottom: 38px; border-bottom: 1px solid rgba(156, 248, 231, .18); }
-  .dj-about-eyebrow { margin: 0 0 18px; color: #9cf8e7; font-size: 12px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
-  .dj-about-title { margin: 0; color: #f1f7fa; font-size: clamp(32px, 4vw, 48px); font-weight: 750; line-height: 1.12; letter-spacing: -.035em; }
-  .dj-about-title span { display: block; margin-top: 14px; color: #b2c5d2; font-size: 18px; font-weight: 450; letter-spacing: .02em; line-height: 1.5; }
+  .dj-about-header { display: flex; align-items: center; justify-content: space-between; gap: 36px; max-width: 800px; margin: 0 auto 38px; padding-bottom: 38px; border-bottom: 1px solid rgba(185, 82, 21, .18); }
+  .dj-about-eyebrow { margin: 0 0 18px; color: #b23b00; font-size: 12px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
+  .dj-about-title { margin: 0; color: #111; font-size: clamp(32px, 4vw, 48px); font-weight: 750; line-height: 1.12; letter-spacing: -.035em; }
+  .dj-about-title span { display: block; margin-top: 14px; color: #53504a; font-size: 18px; font-weight: 450; letter-spacing: .02em; line-height: 1.5; }
   .dj-about-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-  .dj-about-topics span { padding: 6px 12px; border: 1px solid rgba(156, 248, 231, .16); border-radius: 999px; background: rgba(156, 248, 231, .045); color: #b9dad5; font-size: 11px; letter-spacing: .04em; }
-  .dj-about-portrait { flex: 0 0 auto; width: 144px; height: 144px; border-radius: 50%; object-fit: cover; padding: 6px; border: 1px solid rgba(156, 248, 231, .35); background: rgba(156, 248, 231, .04); box-shadow: 0 12px 48px rgba(0, 0, 0, .18); }
-  .dj-about :global(.dj-prose) { max-width: 800px; font-size: 17px; line-height: 1.95; color: #c8d5e0; }
-  .dj-about :global(.dj-prose > p:first-child) { color: #edf5f8; font-size: 19px; line-height: 1.85; }
-  .dj-about :global(.dj-prose h2) { margin-top: 42px; padding-top: 28px; font-size: 24px; line-height: 1.45; font-weight: 650; border-color: rgba(190, 214, 227, .12); }
-  .dj-about-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 26px; margin-top: 30px; border-top: 1px solid rgba(190, 214, 227, .12); }
-  .dj-about-actions a { display: inline-flex; align-items: center; gap: 22px; padding: 10px 16px; border: 1px solid rgba(156, 248, 231, .25); border-radius: 12px; background: rgba(156, 248, 231, .05); text-decoration: none; font-size: 14px; color: #b5f4e9; transition: background .2s, border-color .2s; }
-  .dj-about-actions a:hover { background: rgba(156, 248, 231, .12); border-color: rgba(156, 248, 231, .5); }
-  .dj-about-actions a:focus-visible { outline: 2px solid #9cf8e7; outline-offset: 4px; }
+  .dj-about-topics span { padding: 6px 12px; border: 1px solid rgba(185, 82, 21, .16); border-radius: 999px; background: rgba(185, 82, 21, .045); color: #733100; font-size: 11px; letter-spacing: .04em; }
+  .dj-about-portrait { flex: 0 0 auto; width: 144px; height: 144px; border-radius: 50%; object-fit: cover; padding: 6px; border: 1px solid rgba(185, 82, 21, .35); background: rgba(185, 82, 21, .04); box-shadow: 0 12px 48px rgba(0, 0, 0, .18); }
+  .dj-about :global(.dj-prose) { max-width: 800px; font-size: 17px; line-height: 1.95; color: #32302e; }
+  .dj-about :global(.dj-prose > p:first-child) { color: #191715; font-size: 19px; line-height: 1.85; }
+  .dj-about :global(.dj-prose h2) { margin-top: 42px; padding-top: 28px; font-size: 24px; line-height: 1.45; font-weight: 650; border-color: rgba(57, 44, 27, .12); }
+  .dj-about-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 26px; margin-top: 30px; border-top: 1px solid rgba(57, 44, 27, .12); }
+  .dj-about-actions a { display: inline-flex; align-items: center; gap: 22px; padding: 10px 16px; border: 1px solid rgba(185, 82, 21, .25); border-radius: 12px; background: rgba(185, 82, 21, .05); text-decoration: none; font-size: 14px; color: #9b370c; transition: background .2s, border-color .2s; }
+  .dj-about-actions a:hover { background: rgba(185, 82, 21, .12); border-color: rgba(185, 82, 21, .5); }
+  .dj-about-actions a:focus-visible { outline: 2px solid #b23b00; outline-offset: 4px; }
   @media (max-width: 600px) {
     .dj-about-panel { border-radius: 20px; padding: 26px 22px; }
     .dj-about-header { align-items: flex-start; gap: 16px; margin-bottom: 26px; padding-bottom: 26px; }

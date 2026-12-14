@@ -7,12 +7,15 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "node scripts/build-apply-cloud-hits.mjs && astro build && node scripts/frame-learning-pages.mjs && node scripts/check-seo.mjs",
-    "preview": "astro preview",
+    "preview": "vite preview --config scripts/preview.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "geo:generate": "astro build",
     "export:geoflow": "node scripts/export-from-geoflow.mjs",
     "import:cache": "python3 scripts/import-from-local-cache.py",
     "lint:articles": "python3 scripts/lint-article-markdown.py --write --refresh-description"
+  },
+  "devDependencies": {
+    "vite": "^6.4.3"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

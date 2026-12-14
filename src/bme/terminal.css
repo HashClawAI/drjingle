@@ -1,5 +1,5 @@
 :host {
-  color-scheme: dark;
+  color-scheme: light;
   --bg: var(--dj-bg-soft);
   --panel: var(--dj-panel-strong);
   --line: var(--dj-line);
@@ -12,7 +12,7 @@
 :host {
   margin: 0;
   background: var(--bg);
-  color: #eaf0f1;
+  color: #171614;
   font:
     14px "Inter",
     -apple-system,
@@ -25,7 +25,7 @@
   min-height: 100vh;
 }
 aside {
-  background: #0a1116;
+  background: #f3eee6;
   border-right: 1px solid var(--line);
   width: 204px;
   position: sticky;
@@ -80,8 +80,8 @@ select,
 input {
   font: inherit;
   color: inherit;
-  background: #16232c;
-  border: 1px solid #34434c;
+  background: #f3eee6;
+  border: 1px solid #d8cfc3;
   border-radius: 5px;
   padding: 8px 12px;
 }
@@ -103,15 +103,15 @@ nav button {
   border-color: transparent;
   text-align: left;
   background: transparent;
-  color: #aebdc5;
+  color: #534f49;
 }
 nav button span {
   font: 21px monospace;
 }
 nav .active {
   color: var(--mint);
-  background: #142d2c;
-  border-color: #244340;
+  background: #ffe5ce;
+  border-color: #d8cfc3;
 }
 .sidefoot {
   position: absolute;
@@ -152,7 +152,7 @@ header {
   font-size: 12px;
 }
 header strong {
-  color: #dde5ea;
+  color: #171614;
 }
 header button,
 section button {
@@ -182,7 +182,7 @@ h1 {
 }
 .asof b {
   display: block;
-  color: #dbe4e7;
+  color: #171614;
 }
 h2 {
   font-size: 20px;
@@ -204,7 +204,7 @@ section {
 }
 article {
   padding: 17px 18px;
-  border-top: 2px solid #315851;
+  border-top: 2px solid #d8cfc3;
 }
 article small,
 .results small {
@@ -236,7 +236,7 @@ section {
 .segments {
   display: flex;
   gap: 2px;
-  background: #0c151c;
+  background: #f3eee6;
   padding: 3px;
   border-radius: 5px;
 }
@@ -248,7 +248,7 @@ section {
   font: 11px monospace;
 }
 .segments .sel {
-  background: #28403f;
+  background: #ffe5ce;
   color: var(--mint);
 }
 .plotControls {
@@ -256,7 +256,7 @@ section {
 }
 .plotControls label {
   font-size: 12px;
-  color: #becbd1;
+  color: #534f49;
   margin-left: 12px;
 }
 .plotControls select {
@@ -287,12 +287,12 @@ th {
   padding: 10px;
   text-align: right;
   white-space: nowrap;
-  border-bottom: 1px solid #24323b;
+  border-bottom: 1px solid #d8cfc3;
 }
 th {
   font-weight: 400;
   color: var(--dim);
-  background: #101920;
+  background: #f3eee6;
 }
 td:first-child,
 th:first-child {
@@ -320,20 +320,20 @@ input[type="date"] {
 }
 .primary {
   background: var(--mint);
-  color: #0b211e;
+  color: #fff;
   border: 0;
   padding: 11px 18px;
   font-weight: 650;
 }
 .primary:hover {
-  color: #09211d;
-  background: #9cf6e2;
+  color: #171614;
+  background: #ffe5ce;
 }
 .results {
   margin-top: 16px;
 }
 .results > div {
-  background: #0e171e;
+  background: #f3eee6;
   padding: 12px;
   border-radius: 5px;
 }
@@ -342,7 +342,7 @@ input[type="date"] {
 }
 p,
 summary {
-  color: #b9c8d0;
+  color: #534f49;
   line-height: 1.7;
 }
 summary {
@@ -353,11 +353,11 @@ pre {
   max-height: 330px;
   overflow: auto;
   font: 12px/1.6 monospace;
-  background: #0c1319;
+  background: #f3eee6;
   padding: 12px;
 }
 .alert {
-  color: #efbb73;
+  color: #993800;
 }
 .list {
   max-height: 430px;
@@ -492,8 +492,8 @@ section {
   font-size: clamp(17px, 2.2vw, 30px);
 }
 nav .active {
-  background: rgba(103, 232, 249, 0.12);
-  border-color: rgba(103, 232, 249, 0.25);
+  background: rgba(232, 96, 20, 0.12);
+  border-color: rgba(232, 96, 20, 0.25);
 }
 @media (max-width: 700px) {
   .shell {

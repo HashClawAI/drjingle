@@ -1,3 +1,4 @@
+import { monitorProxy } from './scripts/preview.mjs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -69,6 +70,7 @@ export default defineConfig({
     },
   })],
   vite: {
+    server: { proxy: monitorProxy },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, 'src'),

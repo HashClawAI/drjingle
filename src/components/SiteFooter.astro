@@ -15,12 +15,13 @@ const tr = t(locale);
   <div class="dj-shell">
     <div class="dj-footer-grid">
       <div>
-        <div class="dj-footer-brand">{tr.footer.brand}</div>
+        <a href="#top" class="brand">Dr.Jingle<img src="/harbour/arrow-up.svg" alt=""/></a>
         <p class="dj-footer-desc">{tr.footer.desc}</p>
       </div>
       <div class="dj-footer-links">
         <div class="dj-footer-linkset" aria-label="Footer links">
           <a href={locale === 'zh' ? '/zh/archive/' : '/archive/'}>{locale === 'zh' ? '文章目录' : 'Archive'}</a>
+          <a href="https://x.com/drjingle">X</a>
           <a href="https://github.com/HashClawAI/drjingle" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://t.me/Y2049" target="_blank" rel="noopener noreferrer">TG</a>
           <a href="https://paragraph.com/fahayek.eth" target="_blank" rel="noopener noreferrer">Paragraph</a>

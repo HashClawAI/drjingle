@@ -1,3 +1,7 @@
+---
+import SiteHeader from '@/components/SiteHeader.astro';
+import defaults from '@/data/home-look.json';
+---
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -6,16 +10,12 @@
   <title>Live2D 2.5D 虚拟主播演播室：面捕、口型与 OBS 直播 · Dr.Jingle</title>
   <meta name="description" content="在浏览器里试用 Dr.Jingle 的 2.5D 虚拟主播演播室。用摄像头驱动面部表情，用麦克风同步口型，切换角色服装、动作和分镜，再通过 OBS 采集纯净画面。" />
   <link rel="canonical" href="https://drjingle.com/2.5d/" />
-  <link rel="icon" href="/themes/drjingle-mirror/drjingle-logo-icon.png?v=6" type="image/png" />
-  <link rel="stylesheet" href="./styles.css?v=19" />
+  <link rel="stylesheet" href="/harbour/style.css?v=8" />
+  <link rel="stylesheet" href="/2.5d/styles.css?v=23" />
+  <script is:inline defer src="/harbour/navigation.js"></script>
 </head>
 <body class="bg-studio">
-  <script>
-    if (new URLSearchParams(location.search).get("obs") === "1") {
-      document.body.classList.add("obs-clean");
-    }
-  </script>
-  <!-- site-navigation -->
+  <SiteHeader locale="zh" pathname="/2.5d/" alternatePath="/" />
   <!-- Main WebGL2 Stage Canvas -->
   <canvas id="stageCanvas"></canvas>
 
@@ -33,15 +33,15 @@
   <!-- Top Broadcast Status Bar -->
   <header id="topBar" class="glass-bar top-bar">
     <div class="brand-group">
+
       <span class="live-dot" id="liveDot"></span>
       <div>
-        <h1 class="brand-title" style="margin:0">Live2D 2.5D 虚拟主播演播室 v5 (2K HD)</h1>
-        <div class="brand-sub" id="statusText">就绪 · 13套 2K 超清零毛边动作、7大类角色衣橱与分镜导演已就绪</div>
+        <h1 class="brand-title" style="margin:0">2.5D 虚拟主播演播室</h1>
+        <div class="brand-sub" id="statusText">正在加载角色…</div>
       </div>
     </div>
 
     <div class="top-metrics">
-      <button id="dockToggle" class="btn btn-ghost btn-sm" aria-controls="leftDock" aria-expanded="false">控制</button>
       <div class="metric-pill" id="camStatusPill">📷 面捕: 未开启</div>
       <div class="metric-pill" id="micStatusPill">🎙️ 口型: 未开启</div>
       <div class="metric-pill" id="fpsPill">60 FPS</div>
@@ -56,6 +56,81 @@
 
   <!-- Left Dock: Drivers, Complete 7-Category Character Wardrobe, Camera & Background -->
   <aside id="leftDock" class="glass-panel left-dock">
+    <section class="panel-section home-editor" data-defaults={JSON.stringify(defaults)}>
+      <div class="row-between">
+        <div class="section-title">首页形象</div>
+        <a id="homePreview" href="/zh/" target="_blank" rel="noopener">预览首页 ↗</a>
+      </div>
+      <div class="segmented" role="group" aria-label="编辑首页场景">
+        <button class="seg-btn" data-scene="day" aria-pressed="false">白天</button>
+        <button class="seg-btn" data-scene="night" aria-pressed="false">夜晚</button>
+      </div>
+      <label class="w-row">
+        <span class="w-lbl">人物动作</span>
+        <select id="homePose" class="w-select"></select>
+      </label>
+      <div class="save-actions">
+        <button id="applyHome" class="btn btn-primary btn-sm" disabled>保存到首页</button>
+        <button id="exportHome" class="btn btn-secondary btn-sm" disabled>导出两套配置</button>
+      </div>
+      <small id="homeStatus" role="status">选择白天或夜晚，分别保存装扮和动作。</small>
+    </section>
+    <!-- Complete 7-Category Character Wardrobe (Restored + Extended!) -->
+    <section class="panel-section">
+      <div class="row-between">
+        <div class="section-title">角色衣橱</div>
+        <button id="resetWardrobeBtn" class="btn btn-ghost btn-xs" title="恢复原版全套穿搭">↺ 默认</button>
+      </div>
+
+      <div class="wardrobe-rows">
+        <label class="w-row">
+          <span class="w-lbl">外套款式</span>
+          <select id="outfitSelect" class="w-select"></select>
+        </label>
+
+        <div class="w-row">
+          <span class="w-lbl">内搭衬衣</span>
+          <select id="shirtSelect" class="w-select"></select>
+          <input type="color" id="customShirtPicker" class="w-color" value="#2b6cb0" title="自定义任意内搭颜色" />
+        </div>
+        <div id="shirtSwatches" class="shirt-swatches" title="快捷切换内搭颜色与领带衬衣"></div>
+
+        <div class="w-row">
+          <span class="w-lbl">独立发型</span>
+          <select id="hairSelect" class="w-select"></select>
+          <label class="btn btn-secondary btn-xs upload-hair-label" title="导入任意透明背景的 PNG 发型图片">
+            📂
+            <input type="file" id="uploadHairInput" accept="image/png,image/webp" hidden />
+          </label>
+        </div>
+
+        <label class="w-row">
+          <span class="w-lbl">眼镜款式</span>
+          <select id="glassesSelect" class="w-select"></select>
+        </label>
+
+        <label class="w-row">
+          <span class="w-lbl">挂脖耳机</span>
+          <select id="headphonesSelect" class="w-select"></select>
+        </label>
+
+        <label class="w-row">
+          <span class="w-lbl">胸针徽章</span>
+          <select id="pinSelect" class="w-select"></select>
+        </label>
+
+        <label class="w-row">
+          <span class="w-lbl">裤子款式</span>
+          <select id="pantsSelect" class="w-select"></select>
+        </label>
+
+        <label class="w-row">
+          <span class="w-lbl">鞋子款式</span>
+          <select id="shoesSelect" class="w-select"></select>
+        </label>
+      </div>
+    </section>
+
     <section class="panel-section">
       <div class="section-title">实时面捕与口型驱动</div>
       <div class="btn-stack">
@@ -115,78 +190,6 @@
       </div>
     </section>
 
-    <section class="panel-section home-settings" aria-labelledby="homeTitle">
-      <div class="row-between">
-        <div class="section-title" id="homeTitle">首页数字人</div>
-        <a href="/zh/" target="_blank" rel="noopener">查看首页 ↗</a>
-      </div>
-      <label class="w-row">
-        <span class="w-lbl">首页动作</span>
-        <select id="homePose" class="w-select" disabled></select>
-      </label>
-      <div class="home-actions">
-        <button id="applyHome" class="btn btn-primary btn-sm" disabled>应用到本机首页</button>
-        <button id="exportHome" class="btn btn-secondary btn-sm" disabled>导出首页配置</button>
-      </div>
-      <small id="homeStatus" role="status">在这里或底部选动作，点击应用后将动作和穿搭一起保存到本浏览器。</small>
-    </section>
-
-    <!-- Character wardrobe -->
-    <section class="panel-section">
-      <div class="row-between">
-        <div class="section-title">👔 角色衣橱 · 8大类全换装</div>
-        <button id="resetWardrobeBtn" class="btn btn-ghost btn-xs" title="恢复原版全套穿搭">↺ 默认</button>
-      </div>
-
-      <div class="wardrobe-rows">
-        <label class="w-row">
-          <span class="w-lbl">西服外套</span>
-          <select id="outfitSelect" class="w-select"></select>
-        </label>
-
-        <div class="w-row">
-          <span class="w-lbl">内搭衬衣</span>
-          <select id="shirtSelect" class="w-select"></select>
-          <input type="color" id="customShirtPicker" class="w-color" value="#2b6cb0" title="自定义任意内搭颜色" />
-        </div>
-        <div id="shirtSwatches" class="shirt-swatches" title="快捷切换内搭颜色与领带衬衣"></div>
-
-        <div class="w-row">
-          <span class="w-lbl">独立发型</span>
-          <select id="hairSelect" class="w-select"></select>
-          <label class="btn btn-secondary btn-xs upload-hair-label" title="导入任意透明背景的 PNG 发型图片">
-            📂
-            <input type="file" id="uploadHairInput" accept="image/png,image/webp" hidden />
-          </label>
-        </div>
-
-        <label class="w-row">
-          <span class="w-lbl">眼镜款式</span>
-          <select id="glassesSelect" class="w-select"></select>
-        </label>
-
-        <label class="w-row">
-          <span class="w-lbl">挂脖耳机</span>
-          <select id="headphonesSelect" class="w-select"></select>
-        </label>
-
-        <label class="w-row">
-          <span class="w-lbl">胸针徽章</span>
-          <select id="pinSelect" class="w-select"></select>
-        </label>
-
-        <label class="w-row">
-          <span class="w-lbl">裤子款式</span>
-          <select id="pantsSelect" class="w-select"></select>
-        </label>
-
-        <label class="w-row">
-          <span class="w-lbl">鞋子款式</span>
-          <select id="shoesSelect" class="w-select"></select>
-        </label>
-      </div>
-    </section>
-
     <section class="panel-section">
       <div class="section-title">镜头景别 &amp; 背景抠像</div>
       <div class="segmented" id="framingGroup">
@@ -231,19 +234,23 @@
     <!-- Storyboard, Text-Synced Action Director & Local Voice File Lip-Sync -->
     <div class="glass-panel storyboard-panel">
       <div class="row-between" style="margin-bottom:8px;">
-        <span style="font-size:12.5px;font-weight:700;">🎬 分镜导演与台词配音</span>
+        <span style="font-size:12.5px;font-weight:700;">分镜与配音</span>
         <button id="playStoryboardBtn" class="btn btn-accent btn-xs">▶️ 连播分镜 (Space)</button>
       </div>
 
+      <label class="w-row" style="margin-bottom:6px">
+        <span class="w-lbl">自填台词</span>
+        <select class="w-select" id="customVoice" aria-label="自填台词的普通话声音"></select>
+      </label>
       <div class="tts-input-row">
         <input id="customTtsInput" type="text" placeholder="输入台词，自动匹配动作与口型播报..." />
         <button id="speakCustomBtn" class="btn btn-primary btn-xs">播报</button>
       </div>
 
       <div class="voice-file-bar">
-        <button id="playDemoVoiceBtn" class="btn btn-secondary btn-xs" title="播放内置真人语音并驱动实时共振峰口型">🎵 示例配音</button>
+        <button id="playDemoVoiceBtn" class="btn btn-secondary btn-xs" title="示例与六段分镜使用云希普通话男声">试听云希</button>
         <label class="btn btn-secondary btn-xs upload-hair-label" title="上传本地 WAV/MP3/M4A 真人配音文件自动对口型">
-          📂 上传配音驱动口型
+          上传配音
           <input type="file" id="voiceFileInput" accept="audio/*" hidden />
         </label>
       </div>
@@ -299,6 +306,6 @@
     </div>
   </div>
 
-  <script type="module" src="./js/app.js?v=19"></script>
+  <script is:inline type="module" src="/2.5d/js/app.js?v=22"></script>
 </body>
 </html>

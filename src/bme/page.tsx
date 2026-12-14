@@ -25,18 +25,18 @@ const en = [
 const icons = ["◫", "≋", "⌘", "⌁", "◷", "◎"];
 const groups: Record<string, [string, string, string][]> = {
   [tr("铸造与销毁", "Mint and burn")]: [
-    ["mint", tr("每日铸造", "Daily mint"), "#65dcc6"],
-    ["burn", tr("每日销毁", "Daily burn"), "#edb86c"],
+    ["mint", tr("每日铸造", "Daily mint"), "#087868"],
+    ["burn", tr("每日销毁", "Daily burn"), "#c64500"],
   ],
   [tr("供应量", "Supply")]: [
-    ["supply", tr("索引供应量", "Indexed supply"), "#65dcc6"],
-    ["registry_supply", tr("注册表供应量", "Registry supply"), "#edb86c"],
+    ["supply", tr("索引供应量", "Indexed supply"), "#087868"],
+    ["registry_supply", tr("注册表供应量", "Registry supply"), "#c64500"],
   ],
   [tr("奖励池", "Reward pool")]: [
-    ["reward_pool", tr("计划奖励总额", "Scheduled rewards"), "#91aef0"],
+    ["reward_pool", tr("计划奖励总额", "Scheduled rewards"), "#384fb1"],
   ],
   [tr("优惠券费率", "Coupon rate")]: [
-    ["coupon_rate", tr("FA 加权费率", "Weighted FA rate"), "#edb86c"],
+    ["coupon_rate", tr("FA 加权费率", "Weighted FA rate"), "#c64500"],
   ],
 };
 export default function Page() {

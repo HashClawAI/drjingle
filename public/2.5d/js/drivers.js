@@ -1125,6 +1125,7 @@ function estimateCharViseme(ch) {
   return { open: 0.60, form: -0.25, pause: false };
 }
 
+// Yunxi recordings use [onset ms, duration ms, subtitle offset, characters].
 export const DEFAULT_STORYBOARD = [
   {
     id: "shot1",
@@ -1132,7 +1133,8 @@ export const DEFAULT_STORYBOARD = [
     framing: "bust",
     pose: "wave",
     expr: "happy",
-    text: "哈喽大家好！欢迎来到我的虚拟主播演播室！",
+    text: "哈喽，大家好！欢迎来到我的虚拟主播演播室！",
+    cues: [[102,464,0,2],[926,245,3,2],[1171,296,5,1],[2049,348,7,2],[2397,193,9,2],[2616,64,11,1],[2680,64,12,1],[2758,322,13,2],[3093,258,15,2],[3363,580,17,3]],
   },
   {
     id: "shot2",
@@ -1141,6 +1143,7 @@ export const DEFAULT_STORYBOARD = [
     pose: "adjust_glasses",
     expr: "smirk",
     text: "现在边缘高清无毛边，西服完整贴合，还能一键换衬衣和发型。",
+    cues: [[102,451,0,2],[578,361,2,2],[952,966,4,5],[2176,438,10,2],[2640,335,12,2],[2988,567,14,2],[3748,180,17,1],[3929,90,18,1],[4045,116,19,1],[4161,322,20,1],[4599,322,21,1],[4921,490,22,2],[5437,206,24,1],[5656,554,25,2]],
   },
   {
     id: "shot3",
@@ -1148,7 +1151,8 @@ export const DEFAULT_STORYBOARD = [
     framing: "bust",
     pose: "present",
     expr: "neutral",
-    text: "大家看，十二套专属手势动作已经和台词口型完全同步啦！",
+    text: "大家看，十二套专属手势动作，已经和台词口型完全同步啦！",
+    cues: [[102,245,0,2],[346,296,2,1],[978,541,4,3],[1519,335,7,2],[1867,245,9,2],[2125,438,11,2],[2808,219,14,2],[3040,77,16,1],[3130,296,17,2],[3439,361,19,2],[3826,271,21,2],[4109,258,23,2],[4367,322,25,1]],
   },
   {
     id: "shot4",
@@ -1156,7 +1160,8 @@ export const DEFAULT_STORYBOARD = [
     framing: "closeup",
     pose: "thinking",
     expr: "thinking",
-    text: "嗯，接下来直播间里还可以聊点什么硬核科技话题呢？",
+    text: "嗯，接下来，直播间里还可以聊点什么硬核科技话题呢？",
+    cues: [[102,567,0,1],[1094,644,2,3],[2086,567,6,3],[2653,322,9,1],[3001,219,10,1],[3233,155,11,2],[3400,258,13,2],[3671,322,15,2],[4084,322,17,2],[4419,322,19,2],[4754,309,21,2],[5063,168,23,1]],
   },
   {
     id: "shot5",
@@ -1165,6 +1170,7 @@ export const DEFAULT_STORYBOARD = [
     pose: "thumbs_up",
     expr: "happy",
     text: "这个互动方案太赞了，给大家点个赞，一起加油！",
+    cues: [[102,284,0,2],[398,258,2,2],[669,296,4,2],[991,271,6,1],[1261,180,7,1],[1442,271,8,1],[2060,129,10,1],[2202,232,11,2],[2460,142,13,1],[2602,90,14,1],[2692,245,15,1],[3310,760,17,4]],
   },
   {
     id: "shot6",
@@ -1173,6 +1179,7 @@ export const DEFAULT_STORYBOARD = [
     pose: "heart",
     expr: "happy",
     text: "非常感谢大家的支持，比个心，我们直播间不见不散！",
+    cues: [[102,477,0,2],[591,271,2,2],[888,232,4,2],[1120,77,6,1],[1210,541,7,2],[2073,155,10,1],[2228,90,11,1],[2318,335,12,1],[3040,284,14,2],[3336,438,16,3],[3800,709,19,4]],
   },
 ];
 
@@ -1192,6 +1199,18 @@ export function inferPoseFromText(text) {
   return { pose: "present", expr: "neutral" };
 }
 
+// Prefer a natural Mandarin voice on this device for text without a recording.
+export function mandarinVoices(voices) {
+  const score = ({name}) =>
+    /yunxi|云希/i.test(name) ? 6 :
+    /natural|neural|premium|自然|神经/i.test(name) ? 5 :
+    /enhanced|增强|Siri/i.test(name) ? 4 :
+    /yunyang|云扬|xiaoxiao|晓晓|google/i.test(name) ? 3 :
+    /tingting|婷婷/i.test(name) ? 2 : 1;
+  return voices.filter(v => /^zh[-_](?:hans(?:[-_]cn)?|cn)$/i.test(v.lang))
+    .sort((a,b) => score(b) - score(a));
+}
+
 export class StoryboardDirector {
   constructor() {
     this.active = false;
@@ -1209,6 +1228,8 @@ export class StoryboardDirector {
     this._onComplete = null;
     this._boundarySeen = false;
     this._fallbackTimer = null;
+    this.recording = null;
+    this.voice = null;
   }
 
   playShots(shots, { onShotChange, onSubtitle, onComplete } = {}) {
@@ -1245,6 +1266,11 @@ export class StoryboardDirector {
   stop() {
     this.active = false;
     this.isSpeaking = false;
+    if (this.recording) {
+      this.recording.onended = null;
+      this.recording.pause();
+      this.recording = null;
+    }
     this.curShot = null;
     this.mouthOpenY = 0;
     if (this._fallbackTimer) {
@@ -1290,12 +1316,34 @@ export class StoryboardDirector {
       }, 360);
     };
 
+    if (shot.cues && typeof Audio !== "undefined") {
+      const clip = new Audio(`./assets/voice/${shot.id}.mp3`);
+      this.recording = clip;
+      this.isSpeaking = true;
+      clip.onended = () => {
+        if (this.recording !== clip) return;
+        this.recording = null;
+        advanceAfterPause();
+      };
+      clip.play().catch(() => {
+        if (this.recording !== clip) return;
+        this.recording = null;
+        this._speak(shot, advanceAfterPause);
+      });
+      return;
+    }
+    this._speak(shot, advanceAfterPause);
+  }
+
+  _speak(shot, advanceAfterPause) {
     try {
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(shot.text);
-        utter.lang = "zh-CN";
-        utter.rate = 1.04;
+        const voice = this.voice || mandarinVoices(window.speechSynthesis.getVoices())[0];
+        if (voice) utter.voice = voice;
+        utter.lang = voice?.lang || "zh-CN";
+        utter.rate = 0.97;
         utter.onstart = () => {
           if (this.curShot === shot) this.isSpeaking = true;
         };
@@ -1334,6 +1382,27 @@ export class StoryboardDirector {
 
     if (!this.isSpeaking) {
       this.mouthOpenY += (0 - this.mouthOpenY) * Math.min(1, dt * 18);
+      return true;
+    }
+
+    if (this.recording) {
+      const ms = this.recording.currentTime * 1000;
+      const cue = this.curShot.cues.find(([start,duration]) => ms >= start && ms < start + duration);
+      if (!cue) {
+        this.mouthOpenY *= Math.max(0, 1 - dt * 22);
+        return true;
+      }
+      const [start,duration,index,length] = cue;
+      const position = (ms - start) * length / duration;
+      const next = index + Math.floor(position);
+      if (this.curCharIndex !== next) {
+        this.curCharIndex = next;
+        this._onSubtitle?.({ shot: this.curShot, charIndex: next, text });
+      }
+      const vis = estimateCharViseme(text[next]);
+      const open = vis.open * (0.15 + 0.85 * Math.sin(Math.PI * (position % 1)));
+      this.mouthOpenY += (open - this.mouthOpenY) * Math.min(1, dt * 26);
+      this.mouthForm += (vis.form - this.mouthForm) * Math.min(1, dt * 16);
       return true;
     }
 

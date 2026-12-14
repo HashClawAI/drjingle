@@ -23,6 +23,7 @@ export function buildApplyCloudHitsJs() {
 ${inner}
 const api = {
   DEFAULT_MONITOR,
+  monitorBaseForHost,
   monitorBaseFromSearch,
   applyHitsToRows,
   fetchCloudHits,
