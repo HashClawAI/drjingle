@@ -30,7 +30,7 @@ const schema = {
 };
 ---
 <BaseLayout locale={locale} title={title} description={description} structuredData={schema}>
-  <div class="dj-shell dj-article-shell">
+  <div class="dj-shell">
     <header class="dj-page-head">
       <p class="dj-section-eyebrow">Dr.Jingle · {articles.length} {zh ? '篇文章' : 'articles'}</p>
       <h1 class="dj-page-title">{title}</h1>
@@ -70,7 +70,7 @@ const schema = {
   nav a { padding:.55em .9em; border:1px solid #ddd3c6; border-radius:30px; background:#fffdf9; font-weight:600; }
   nav a:hover {background:#ffe5d2}
   small { color: var(--dj-text-muted); }
-  section { scroll-margin-top: 7rem; }
+  section.dj-related { margin-top: 55px; scroll-margin-top: 7rem; }
   h2 { margin-bottom: 1rem; }
   .dj-related-link { grid-template-columns: 6rem minmax(0,1fr); }
   .dj-related-link time { display: block; }
