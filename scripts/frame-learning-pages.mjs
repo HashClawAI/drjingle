@@ -37,7 +37,7 @@ for (const english of [false,true]) {
         ? (english ? 'Transformer Basics in 3D: Predict the Next Token' : 'Transformer 入门：用三维模型观察下一个词元的预测')
         : (english ? 'Transformer 3D Lab: Visualize Multi-Head Attention and Weights' : 'Transformer 3D 可视化实验台：多头注意力与模型权重');
     html=html.replace(/<title>[^<]*<\/title>/, '<title>'+searchTitle+' · Dr.Jingle</title>');
-    html=html.replace('<head>','<head>'+theme+'<script defer src="/harbour/navigation.js?v=3"></script>')
+    html=html.replace('<head>','<head>'+theme+part(/<link[^>]+rel="icon"[^>]*>/)+'<script defer src="/harbour/navigation.js?v=3"></script>')
       .replace('</head>','<link rel="stylesheet" href="/labs/site-frame.css?v=2"></head>')
       .replace('<body>','<body '+(notes?'':'id="top" ')+'class="'+(notes?'learning-notes':'learning-lab')+'">'+localized+switcher)
       .replace('</body>',footer+'</body>');
