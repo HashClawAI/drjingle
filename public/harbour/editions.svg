@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 600" preserveAspectRatio="none">
+  <defs>
+    <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 1H5" stroke="#ffe9c4" stroke-width="1.5"/></pattern>
+    <pattern id="slant" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V6" stroke="#0a2033" stroke-width="3"/></pattern>
+    <g id="fold"><path d="M0 0L-36 -104L46 -76Z" fill="#ff6726"/><path d="M0 0L-36 -104L-8 -92Z" fill="#ffbf83"/><path d="M0 0L46 -76L53 -48Z" fill="#bb3e19"/></g>
+    <g id="arch"><path d="M0 165V75a75 75 0 0 1 150 0v90" stroke="#fbebc9" stroke-width="9" fill="none"/></g>
+  </defs>
+  <path fill="#f5e3bf" d="M0 0h320v200H0z"/>
+  <circle fill="#fa5217" cx="191" cy="97" r="75"/>
+  <path fill="#264b66" d="M0 120Q59 75 130 119T320 87V200H0Z"/>
+  <path fill="#0b1f32" d="M0 88Q65 92 137 148T320 124V200H0Z"/>
+  <path fill="url(#lines)" d="M0 156Q55 124 148 158T320 135V200H0Z"/>
+  <path fill="#0b1f32" d="M0 200h320v200H0z"/>
+  <svg y="200" width="320" height="200" overflow="hidden"><g transform="translate(160 100) scale(1.35)">
+    <use href="#fold"/><use href="#fold" transform="rotate(45)"/><use href="#fold" transform="rotate(90)"/><use href="#fold" transform="rotate(135)"/><use href="#fold" transform="rotate(180)"/><use href="#fold" transform="rotate(225)"/><use href="#fold" transform="rotate(270)"/><use href="#fold" transform="rotate(315)"/>
+  </g></svg>
+  <path fill="#fa5c20" d="M0 400h320v200H0z"/>
+  <path fill="#10273c" d="M42 600V515a95 95 0 0 1 190 0v85z"/>
+  <path fill="url(#slant)" d="M137 420h183v180H232v-85a95 95 0 0 0-95-95"/>
+  <g transform="translate(63 441)"><use href="#arch"/><use href="#arch" transform="translate(14 14) scale(.81 .92)"/><use href="#arch" transform="translate(28 28) scale(.63 .84)"/><use href="#arch" transform="translate(42 42) scale(.44 .75)"/></g>
+  <circle cx="138" cy="549" r="17" fill="#ff6326"/>
+</svg>

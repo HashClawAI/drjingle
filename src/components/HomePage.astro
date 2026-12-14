@@ -10,11 +10,6 @@ const zh = lang === 'zh';
 const t = (cn:string,en:string)=>zh ? cn : en;
 const link = (url:string)=>localePath(lang,url);
 const posts=(await getPublishedArticles(lang)).slice(0,3);
-const covers = new Map([
-  ['stay-unhurried-slow-down', 'sea'],
-  ['financial-order-of-the-ai-era', 'bank'],
-  ['ai-data-centers-power-grid-ratepayer-revolt', 'grid']
-]);
 const projects=[
  ['Canton Network', t('银行如何在链上协作','How banks share a ledger'),'/topics/canton-network/'],
  ['BME',t('追踪 Canton Coin 铸造与销毁','Canton Coin issuance and burns'),'/bme/'],
@@ -59,12 +54,11 @@ const projects=[
       <a href={link('/archive/')}>{t('全部文章','All articles')}<img src="/harbour/arrow-up-right.svg" alt=""/></a>
     </header>
     <div class="headlines">
-      {posts.map(post=>{
+      {posts.map((post,index)=>{
         const slug=articleSlug(post);
-        const cover=covers.get(slug);
         const date=post.data.pubDate.toISOString().slice(0,10);
         return <a href={articleHref(slug,lang)}>
-          {cover && <span class:list={['print',cover]} aria-hidden="true"></span>}
+          <span class="print" style={`--pos:${index * 50}%`} aria-hidden="true"></span>
           <div><time datetime={date}>{date.replaceAll('-','.')}</time>
             <h3>{post.data.title}</h3>
           </div>
