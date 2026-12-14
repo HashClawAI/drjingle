@@ -20,13 +20,20 @@ const projects=[
  description={t('香港理工大学讲师金狗博士的双语文章、Transformer 交互讲义与区块链研究工具。','Research by Michael Cheung on AI agents and blockchain, interactive Transformer lessons and live data tools.')} home>
 <section id="story">
   <div id="stage">
-    <img class="scene" fetchpriority="high" src="/harbour/day.webp?v=colour" alt=""/>
-    <img class="scene night" src="/harbour/night.webp?v=neon" alt=""/>
+    <picture>
+      <source media="(max-width:700px) and (max-aspect-ratio:2/3)" srcset="/harbour/day-portrait.webp"/>
+      <img class="scene" fetchpriority="high" src="/harbour/day.webp?v=colour" alt=""/>
+    </picture>
+    <picture>
+      <source media="(max-width:700px) and (max-aspect-ratio:2/3)" srcset="/harbour/night-portrait.webp"/>
+      <img class="scene night" fetchpriority="low" decoding="async" src="/harbour/night.webp?v=neon" alt=""/>
+    </picture>
     <div class="copy intro">
       <small>AI AGENTS　/　RWA　/　WEB3</small>
       <h1>Dr<span>.</span>Jingle</h1>
       <h2>{t('金狗博士','Michael Cheung')} <em>/</em> {t('Michael Cheung','DBA')}</h2>
       <HeroTitles locale={lang} home />
+      <p class="thesis">{t('当机器成为独立的经济参与者，世界会怎样改变？','What happens when machines become economic actors?')}</p>
       <div class="actions">
         <a class="pill" href="#writing">{t('阅读最新文章','Latest writing')}<img src="/harbour/arrow-up-right.svg" alt=""/></a>
         <a class="pill outline" href={link('/about/')}>{t('关于我','About me')}</a>
@@ -75,7 +82,7 @@ const projects=[
     <h2 id="projects-title">{t('链上实验','OnChain Lab')}</h2>
     {projects.map(([name,desc,url])=><a class="row" href={link(url)}><div>{name}<p>{desc}</p></div><img src="/harbour/arrow-up-right.svg" alt=""/></a>)}
   </div>
-  <img class="object" src="/harbour/satellite.webp" alt="" loading="lazy"/>
+  <img class="object" src="/harbour/satellite.webp" srcset="/harbour/satellite-small.webp 600w, /harbour/satellite.webp 1254w" sizes="(max-width:700px) 57vw, 42vw" alt="" loading="lazy" decoding="async"/>
 </section>
-<script is:inline type="module" src="/harbour/story.js?v=8"></script>
+<script is:inline type="module" src="/harbour/story.js?v=9"></script>
 </BaseLayout>

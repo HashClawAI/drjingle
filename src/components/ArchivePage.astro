@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { articleHref, articleSlug, getPublishedArticles } from '@/lib/articles';
+import { articleHref, articleTags, articleSlug, getPublishedArticles } from '@/lib/articles';
 import { topics, topicOf } from '@/lib/topics';
 import guides from '@/data/guides.json';
 import { localePath } from '@/lib/i18n';
@@ -35,11 +35,14 @@ const schema = {
       <p class="dj-section-eyebrow">Dr.Jingle · {articles.length} {zh ? '篇文章' : 'articles'}</p>
       <h1 class="dj-page-title">{title}</h1>
       <p class="dj-page-desc">{description}</p>
+      <p class="filter" hidden data-filter>
+        <strong></strong> · <a href={localePath(locale,'/archive/')}>{zh ? '显示全部文章' : 'Show all articles'}</a>
+      </p>
       <nav aria-label={zh ? '主题' : 'Topics'}>
         {groups.map(g => <a href={'#' + g.id}>{g[locale]} <small>{g.entries.length}</small></a>)}
       </nav>
     </header>
-    <section class="dj-related">
+    <section class="dj-related" data-guides>
       <h2 class="dj-section-title">{zh ? '研究专题' : 'Research guides'}</h2>
       <div class="dj-related-list">
         {guides.map((guide, i) => (
@@ -55,7 +58,7 @@ const schema = {
         <h2 class="dj-section-title">{group[locale]}</h2>
         <div class="dj-related-list">
           {group.entries.map(a => (
-            <a class="dj-related-link" href={articleHref(articleSlug(a), locale)}>
+            <a class="dj-related-link" data-tags={JSON.stringify(articleTags(a))} href={articleHref(articleSlug(a), locale)}>
               <time datetime={a.data.pubDate.toISOString()}>{a.data.pubDate.toISOString().slice(0, 10)}</time>
               <span class="dj-related-title">{a.data.title}</span>
             </a>
@@ -65,7 +68,27 @@ const schema = {
     ))}
   </div>
 </BaseLayout>
+<script>
+  const tag = new URLSearchParams(location.search).get('tag')?.trim().toLowerCase();
+  if (tag) {
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-tags]'));
+    const keep = links.filter(a => JSON.parse(a.dataset.tags!).some((t: string) => t.toLowerCase() === tag));
+    if (keep.length) {
+      const info = document.querySelector<HTMLElement>('[data-filter]')!;
+      const label = JSON.parse(keep[0].dataset.tags!).find((t: string) => t.toLowerCase() === tag);
+      info.querySelector('strong')!.textContent = label + ' (' + keep.length + ')';
+      info.hidden = false;
+      document.querySelectorAll<HTMLElement>('.dj-page-head nav, [data-guides], .dj-page-desc, .dj-section-eyebrow').forEach(e => e.hidden = true);
+      links.forEach(a => a.hidden = !keep.includes(a));
+      document.querySelectorAll<HTMLElement>('section[id]').forEach(s => s.hidden = !s.querySelector('[data-tags]:not([hidden])'));
+      // Keep the locale switch on the unfiltered archive for translated tag names.
+    }
+  }
+</script>
 <style>
+  [hidden]{display:none!important}
+  .filter {margin-top: 1rem}
+  .filter a {color: var(--dj-cyan); text-decoration: underline}
   nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; color: var(--dj-cyan); font-size: .94rem; }
   nav a { padding:.55em .9em; border:1px solid #ddd3c6; border-radius:30px; background:#fffdf9; font-weight:600; }
   nav a:hover {background:#ffe5d2}

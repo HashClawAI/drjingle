@@ -188,11 +188,12 @@
   function initShareBar() {
     document.querySelectorAll('[data-wechat-toggle]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const panel = document.getElementById('dj-wechat-qr');
-        if (!panel) return;
+        const panel = btn.closest('[data-share-bar]')?.querySelector('.dj-wechat-qr');
+        if (!panel || panel.id !== btn.getAttribute('aria-controls')) return;
         const open = panel.hasAttribute('hidden');
         panel.toggleAttribute('hidden', !open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-expanded', String(open));
+        if (open) panel.scrollIntoView({ block: 'nearest', behavior: 'instant' });
       });
     });
 

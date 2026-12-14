@@ -1,4 +1,5 @@
-import {Live2DMeshStage, SHIRT_PRESETS} from '/2.5d/js/mesh_rig.js?v=21';
+// Paint the static portrait and reading links before loading the rig on small screens.
+const compact = matchMedia('(max-width: 700px)');
 import {readScenes, sceneKey} from '/2.5d/js/home-look.js?v=7';
 
 const $ = selector => document.querySelector(selector);
@@ -10,8 +11,9 @@ const objects = [...document.querySelectorAll('.object')];
 const clamp = v => Math.min(1,Math.max(0,v));
 let cut = 0;
 function sync(){
+  const bounds = story.getBoundingClientRect();
   const h = stage.offsetHeight;
-  const progress = clamp(-story.getBoundingClientRect().top / h);
+  const progress = clamp(-bounds.top / Math.max(1, Math.min(h, bounds.height - h)));
   const p = reduced.matches ? Number(progress>.48) : clamp((progress-.08)/.82);
   night.style.opacity=clamp((p-.16)/.62);
   intro.style.opacity=clamp(1-(p-.22)*4);
@@ -24,20 +26,25 @@ function sync(){
   cut=clamp((p-.1)*1.25);
   scan.style.top=cut*100+'%';
   scan.style.opacity=cut>.19 && cut<.97 && canvas.hasAttribute('data-ready') ? 1 : 0;
-  if(!reduced.matches)objects.forEach((image,i)=>{
+  if(!reduced.matches && !compact.matches)objects.forEach((image,i)=>{
     const r=image.getBoundingClientRect();
     const v=clamp((r.top+r.height/2)/innerHeight)-.5;
     image.style.transform='perspective(1100px) rotateY('+v*18+'deg) rotate('+(i?-18:8)*v+'deg)';
   });
 }
-window.addEventListener('scroll',sync,{passive:true});
+let queued = false;
+window.addEventListener('scroll', () => {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => { queued = false; sync(); });
+},{passive:true});
 window.addEventListener('resize',sync);
 reduced.addEventListener('change',sync);
 sync();
 
 // Share the GL context, meshes, face and physics. Each scene owns its dressed
 // texture, even when the same pose is used with two different outfits.
-function prepareScene(rig, look) {
+function prepareScene(rig, look, SHIRT_PRESETS) {
   const actor = Object.create(rig);
   const pose = Object.hasOwn(rig.poses, look.pose) ? look.pose : 'idle';
   actor.poses = { [pose]: { ...rig.poses[pose] } };
@@ -51,14 +58,19 @@ function prepareScene(rig, look) {
 }
 
 async function init(){
+  const {Live2DMeshStage, SHIRT_PRESETS} = await import('/2.5d/js/mesh_rig.js?v=21');
+  if (compact.matches) {
+    canvas.width=432;
+    canvas.height=768;
+  }
   const rig = new Live2DMeshStage(canvas);
   const looks = readScenes(JSON.parse(canvas.dataset.look));
   rig.bgMode='transparent';
   rig.setFraming('full');
   rig.camera.zoom=1.1;
   await rig.loadAssets('/2.5d/assets', [looks.day, looks.night]);
-  const dayActor = prepareScene(rig, looks.day);
-  const nightActor = prepareScene(rig, looks.night);
+  const dayActor = prepareScene(rig, looks.day, SHIRT_PRESETS);
+  const nightActor = prepareScene(rig, looks.night, SHIRT_PRESETS);
   const samePose = dayActor.curPoseId === nightActor.curPoseId;
   const p=rig.params;
   function render(dt) {
@@ -90,7 +102,7 @@ async function init(){
   window.addEventListener('blur',reset);
   function draw(now){
     if(!reduced.matches)frame=requestAnimationFrame(draw);
-    if(last&&now-last<30)return;
+    if(last&&now-last<(compact.matches ? 39 : 30))return;
     const dt=Math.min(.05,(now-last)/1000);
     last=now;
     const ease=1-Math.exp(-10*dt);
@@ -120,4 +132,17 @@ async function init(){
 window.addEventListener('storage', event => {
   if ([sceneKey('day'),sceneKey('night')].includes(event.key)) location.reload();
 });
-init().catch(error=>console.warn('Avatar fallback',error));
+const start = () => init().catch(error => console.warn('Avatar fallback',error));
+if (!compact.matches) start();
+else if (!navigator.connection?.saveData && !reduced.matches) {
+  const schedule = () => {
+    const watch = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      watch.disconnect();
+      start();
+    });
+    watch.observe(canvas);
+  };
+  if ('requestIdleCallback' in window) window.requestIdleCallback(schedule, {timeout:1200});
+  else requestAnimationFrame(() => requestAnimationFrame(schedule));
+}

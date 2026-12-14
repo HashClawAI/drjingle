@@ -100,6 +100,11 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [...baseGraph, ...e
     <meta property="og:title" content={siteTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageUrl} />
+    {image.startsWith('/images/social/') && <>
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:type" content="image/jpeg" />
+    </>}
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@drjingle" />
@@ -119,8 +124,8 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [...baseGraph, ...e
     <link rel="alternate" type="application/feed+json" href={locale === 'zh' ? '/zh/feed.json' : '/feed.json'} title={`Dr.Jingle ${locale === 'zh' ? '中文' : 'English'} JSON Feed`} />
     <link rel="icon" href="/drjingle-avatar.png" type="image/png" />
     <link rel="preload" href="/harbour/inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/harbour/style.css?v=10" />
-    {!home && <link rel="stylesheet" href="/harbour/reading.css?v=3" />}
+    <link rel="stylesheet" href="/harbour/style.css?v=11" />
+    {!home && <link rel="stylesheet" href="/harbour/reading.css?v=4" />}
     <title>{searchTitle ? `${searchTitle} · ${tr.siteName}` : siteTitle}</title>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   </head>
@@ -134,6 +139,6 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [...baseGraph, ...e
     </main>
     <SiteFooter locale={locale} year={year} />
 
-    <script src="/themes/drjingle-mirror/theme.js?v=25" defer></script>
+    <script src="/themes/drjingle-mirror/theme.js?v=26" defer></script>
   </body>
 </html>

@@ -20,6 +20,11 @@
       "canton-创建方再融-3-55-亿美元-华尔街上链不再只讲故事",
       "web2-5春秋-usdc下场做arc-rwa公链群雄逐鹿",
       "machine-economy-narrow-gap-stackchan-canpay"
+    ],
+    "further": [
+      "agent-red-packet-machine-economy",
+      "从纸质到区块链-交易系统的演进与rwa代币化的前景-4000字长文",
+      "阿里云rwa与稳定币峰会vip晚宴主题演讲"
     ]
   },
   {
@@ -45,6 +50,18 @@
       "我是怎么既当董事长又当总经理的",
       "sic-ai-blockchain-super-individual-company",
       "让-agent-学会忘记-为什么比让它记住更难"
+    ],
+    "further": [
+      "ai-1-0-2-0-3-0-是什么-用-web-1-0-3-0-框架理解-agent-economy-的三次跃迁",
+      "ai-agent-玩家-正在掉进一种新的自嗨陷阱",
+      "ai-agent玩家的自嗨陷阱-95-的项目没赚到钱",
+      "ai-native-的产品灵魂-ai-正在重构产品范式",
+      "financial-order-of-the-ai-era",
+      "token-dusk-latent-intent",
+      "原生组织-我们不是缺-ai-工具-而是缺一种新的组织想象",
+      "未来网站-每人打开页面都不一样",
+      "特朗普家族-wlfi-生态杀入-ai-worldclaw-打出-300-模型七折牌",
+      "金融市场-ai的-终极训练场"
     ]
   },
   {
@@ -69,6 +86,14 @@
       "比特币生态的零星思考",
       "比特币社区面临分裂",
       "stay-unhurried-slow-down"
+    ],
+    "further": [
+      "financial-order-of-the-ai-era",
+      "michael-saylor-未来十年是数字黄金热潮-digital-gold-rush",
+      "there-is-no-second-worst-当-strategy-的-永不卖币-写进-8-k",
+      "半个世纪以来黄金的四个阶段",
+      "巴菲特的比特币语录",
+      "比特币-不只是一种货币-更是一种自由的宣言"
     ]
   },
   {
@@ -93,6 +118,12 @@
       "web2-5春秋-usdc下场做arc-rwa公链群雄逐鹿",
       "sec-innovation-exemption-tokenized-nms-stock",
       "阿里云rwa与稳定币峰会vip晚宴主题演讲"
+    ],
+    "further": [
+      "canton-创建方再融-3-55-亿美元-华尔街上链不再只讲故事",
+      "clarity-act-美国终于要给加密行业立交通规则了",
+      "financial-order-of-the-ai-era",
+      "解析canton-network-隐私优先的机构级一层公链"
     ]
   },
   {
@@ -117,6 +148,10 @@
       "稳定币无法成为未来货币体系的支柱",
       "天才法案-与新东印度公司-美元稳定币将如何挑战现有法币体系及国家形态",
       "web2-5春秋-usdc下场做arc-rwa公链群雄逐鹿"
+    ],
+    "further": [
+      "特朗普家族-wlfi-生态杀入-ai-worldclaw-打出-300-模型七折牌",
+      "阿里云rwa与稳定币峰会vip晚宴主题演讲"
     ]
   },
   {
@@ -142,6 +177,83 @@
       "liang-wenfeng-meeting-essentials",
       "deepseek-restraint-strategy",
       "最危险的-ai-是那个永远让你感觉自己没错的-ai"
+    ],
+    "further": [
+      "ai-agent-sandbox-escape-hugging-face-incident",
+      "ai-data-centers-power-grid-ratepayer-revolt",
+      "anthropic-threat-report-september-2026",
+      "中国-token-出海-玩家-竞争与机会",
+      "吊炸天的-fable-5-从黑洞-虫洞-红警到网页版-minecraft",
+      "狼来了-anthropic-危言耸听-自食其果",
+      "能量效率的-降维打击",
+      "让-agent-学会忘记-为什么比让它记住更难",
+      "金融市场-ai的-终极训练场"
+    ]
+  },
+  {
+    "id": "work",
+    "zh": {
+      "title": "AI 与工作：哪些决定还得自己来？",
+      "intro": "一个人可以把研究、写作和客服交给多个智能体。客户追问结果时，谁能解释这套流程的决定？从一人公司的工作台读到劳动市场，看看岗位、收入和教育怎样变化。",
+      "note": "先看一份工作怎样拆成任务，再区分岗位减少与任务变化。",
+      "href": "/zh/topics/ai-agents/",
+      "label": "从一个付款实验看委托的边界"
+    },
+    "en": {
+      "title": "Work and AI: Which Decisions Stay Human?",
+      "intro": "One person can delegate research, writing and support to several agents. Who explains the result to a client? Follow the work from a founder’s desk to jobs, incomes and education.",
+      "note": "Distinguish a task that changes from a job that disappears.",
+      "href": "/topics/ai-agents/",
+      "label": "Explore delegation in the machine economy"
+    },
+    "articles": [
+      "我是怎么既当董事长又当总经理的",
+      "sic-ai-blockchain-super-individual-company",
+      "原生组织-我们不是缺-ai-工具-而是缺一种新的组织想象",
+      "ai-messy-jobs-parenting",
+      "大压缩时代-人的核心竞争力在哪"
+    ],
+    "further": [
+      "2027-qs-放榜-港大维持第-11-港中文冲进全球前-20",
+      "固执-是富翁的通行证吗",
+      "最危险的-ai-是那个永远让你感觉自己没错的-ai",
+      "顶刊jpe最新研究-ai正在让贫富差距越拉越大-原因是什么",
+      "顶刊qje最新研究-ai没有消灭工作-但正在淘汰你现在的岗位"
+    ]
+  },
+  {
+    "id": "markets",
+    "zh": {
+      "title": "市场与商业：数字背后的判断",
+      "intro": "做市商的人均利润、上市公司的估值、数字资产的流动性，各自说明什么？从企业披露、交易机制和决策偏差读懂数字的适用范围。",
+      "note": "先核实指标的分母、时间和样本，再比较不同公司的表现。",
+      "href": "/zh/topics/rwa/",
+      "label": "继续阅读资产代币化"
+    },
+    "en": {
+      "title": "Markets and Business: Reading the Numbers",
+      "intro": "What can profit per employee, a market valuation or a liquidity estimate tell us? Examine companies, trading mechanisms and the assumptions behind each figure.",
+      "note": "Compare dates, samples and denominators before comparing companies.",
+      "href": "/topics/rwa/",
+      "label": "Explore tokenized assets"
+    },
+    "articles": [
+      "jane-street-调查-3500人-人均近900万美元利润从何而来",
+      "全球最赚钱公司top10-2025年报-alphabet登顶-nvidia人均286万美元",
+      "人类历史上第一个万亿美元富翁",
+      "从-2014-年到-2026-年-马斯克如何把-大概率失败-变成现实",
+      "爆火的白毛股神和紫苏叶理论"
+    ],
+    "further": [
+      "clarity-act-美国终于要给加密行业立交通规则了",
+      "there-is-no-second-worst-当-strategy-的-永不卖币-写进-8-k",
+      "半个世纪以来黄金的四个阶段",
+      "固执-是富翁的通行证吗",
+      "木头姐谈马斯克帝国-六个问题-看懂-ai-算力-spacex-ipo-与加密监管",
+      "美伊波斯湾冲突未来2个月演化-舆论走向与风险预测报告-基于mas的模拟推演预测",
+      "迷因代币的困境",
+      "金刚经与区块链",
+      "金融市场-ai的-终极训练场"
     ]
   }
 ]

@@ -7,17 +7,19 @@ const { locale, guide } = Astro.props as { locale: Locale; guide: typeof guides[
 const zh = locale === 'zh';
 const { title, intro, note, href, label } = guide[locale];
 const published = new Map((await getPublishedArticles(locale)).map(a => [articleSlug(a), a]));
-const articles = guide.articles.flatMap(slug => {
+const select = (slugs: string[]) => slugs.flatMap(slug => {
   const entry = published.get(slug);
   return entry ? [{ ...entry.data, href: articleHref(slug, locale) }] : [];
 });
+const articles = select(guide.articles);
+const further = select(guide.further ?? []);
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const schema = {
   '@type': 'CollectionPage', name: title, url, description: intro,
   author: { '@id': new URL('/#person', url).href }, inLanguage: zh ? 'zh-Hans' : 'en',
   mainEntity: {
     '@type': 'ItemList',
-    itemListElement: articles.map((a, i) => ({
+    itemListElement: [...articles, ...further].map((a, i) => ({
       '@type': 'ListItem', position: i + 1, name: a.title, url: new URL(a.href, url).href,
     })),
   },
@@ -43,6 +45,13 @@ const schema = {
         </article>
       ))}
     </section>
+    {further.length > 0 && <section class="dj-related">
+      <h2 class="dj-section-title">{zh ? '延伸阅读' : 'Further reading'}</h2>
+      {further.map(a => <a class="dj-related-link" href={a.href}>
+        <time datetime={a.pubDate.toISOString()}>{a.pubDate.toISOString().slice(0,10)}</time>
+        <span class="dj-related-title">{a.title}</span>
+      </a>)}
+    </section>}
   </div>
 </BaseLayout>
 <style>

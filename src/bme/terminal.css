@@ -414,15 +414,19 @@ pre {
     display: none;
   }
   nav {
-    display: flex;
-    overflow: auto;
-    gap: 3px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
     margin-top: 9px;
   }
   nav button {
-    white-space: nowrap;
-    padding: 6px 9px;
-    font-size: 12px;
+    justify-content: center;
+    text-align: center;
+    padding: 5px 2px;
+    min-height: 44px;
+    font-size: 13px;
+    line-height: 1.22;
+    overflow-wrap: anywhere;
   }
   nav button span {
     display: none;

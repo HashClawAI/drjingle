@@ -6,7 +6,7 @@ import { categoryLabel } from '@/lib/categoryLabel';
 import { topicOf } from '@/lib/topics';
 import ArticlePage from '@/components/mirror/ArticlePage.astro';
 import type { Locale } from '@/lib/i18n';
-import { getPublishedArticles, articleImage, articleImageAlt, articleSlug, relatedArticles } from '@/lib/articles';
+import { getPublishedArticles, articleTags, articleImage, articleImageAlt, articleSlug, relatedArticles } from '@/lib/articles';
 
 export async function getStaticPaths() {
   const { getCollection } = await import('astro:content');
@@ -44,7 +44,7 @@ const articleSchema = [
     image: new URL(image ?? '/themes/drjingle-mirror/avatar-real-crop.jpg', siteOrigin).href,
     author: { '@id': `${siteOrigin}#person` },
     publisher: { '@id': `${siteOrigin}#person` },
-    keywords: entry.data.tags?.join(', '),
+    keywords: articleTags(entry).join(', '),
   },
   {
     '@type': 'BreadcrumbList',
@@ -69,7 +69,7 @@ const articleSchema = [
   imageAlt={articleImageAlt(entry)}
   publishedTime={entry.data.pubDate.toISOString()}
   modifiedTime={(entry.data.updatedDate ?? entry.data.pubDate).toISOString()}
-  tags={entry.data.tags ?? []}
+  tags={articleTags(entry)}
   structuredData={articleSchema}
   alternatePath={alternatePath}
 >

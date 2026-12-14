@@ -1,4 +1,4 @@
-import { getPublishedArticles, articleHref, articleSlug } from './articles';
+import { getPublishedArticles, articleHref, articleTags, articleSlug } from './articles';
 import { topicOf } from './topics';
 import type { Locale } from './i18n';
 
@@ -40,7 +40,7 @@ export async function discoveryArticles() {
         translationUrl: paths.has(other) ? new URL(other, site).href : null,
         topic: topic[locale],
         topicId: topic.id,
-        tags: entry.data.tags ?? [],
+        tags: articleTags(entry),
         body: portableMarkdown(entry.body),
       };
     });

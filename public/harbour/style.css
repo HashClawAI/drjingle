@@ -258,3 +258,40 @@ em{font-style:normal;color:#333;margin:0 .35em}
   #nav .lab-links{position:static;transform:none;margin-top:6px;box-shadow:none}
   .dj-header #nav.open{grid-template-columns:1fr}
 }
+
+/* Keep the existing day/night sequence, with less travel on phones. */
+#stage picture{display:contents}
+.home .intro .dj-titles p{margin:.55em 0 0;font-size:clamp(14px,min(1.29vw,2.22svh),24px)}
+.home .intro .thesis{font-weight:680;color:#141414;letter-spacing:-.023em;line-height:1.32;
+  font-size:clamp(18px,min(1.58vw,2.95svh),32px);margin:.7em 0 1.1em;text-wrap:balance}
+@media(max-width:700px) and (orientation:portrait){
+  .home #story{height:164svh}
+  .home #research{top:64svh}
+  .home .intro .dj-titles p{font-size:clamp(13px,3.48vw,17px);line-height:1.4}
+  .home .intro .thesis{font-size:clamp(16px,4.6vw,22px);margin:.68em 0 .85em;line-height:1.4}
+  .home .intro .actions .pill,.home .down{min-height:44px}
+  .home .actions .pill{padding:.55em 1em}
+  .home .intro h1{font-size:min(19vw,9.5svh)}
+  .home .intro small{margin-bottom:.55em}
+  .home .intro{width:88%}
+  .dj-header{backdrop-filter:none;background:var(--paper)}
+  .home .down{left:4%;bottom:2%;text-shadow:0 1px 4px #000,0 0 8px #0009}
+}
+@media(max-height:700px) and (orientation:portrait) and (max-width:700px){
+  .home .intro .dj-titles p{font-size:13px;line-height:1.3}
+  .home .intro .thesis{font-size:16px;margin:.45em 0 .55em}
+  .home .copy small{font-size:11px}
+  .home .intro h1{font-size:min(18vw,8svh)}
+  .home .actions{gap:8px}
+}
+@media(max-height:600px) and (orientation:landscape){
+  .home .intro small{display:none}
+  .home .intro .dj-titles p{font-size:12px;line-height:1.25}
+  .home .intro .thesis{font-size:14px;margin:.45em 0}
+  .home .intro h1{font-size:11svh}
+  .home .intro {top:49%;width:54%}
+}
+@media(max-width:360px){
+  .dj-header .tools .pill{font-size:11px;padding:.6em .75em}
+  .dj-header button{padding:4px}
+}

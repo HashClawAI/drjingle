@@ -73,3 +73,27 @@ html{scroll-padding-top:110px}
  .dj-author-card .dj-avatar-img{width:60px;height:60px}
  .dj-page-head,.dj-article-header{padding-bottom:26px}
 }
+
+.dj-article-topics{margin:2.5rem auto 1.5rem;max-width:760px}
+.dj-tags{display:flex;flex-wrap:wrap;gap:7px}
+.dj-tags a{display:inline-flex;align-items:center;padding:5px 12px;min-height:34px;
+  border:1px solid var(--dj-line-strong);border-radius:2rem;font-size:14px}
+.dj-tags a:hover,.dj-tags a:focus-visible{background:#ffe5d2;color:var(--dj-cyan)}
+.dj-article-topics .dj-article-lede{font-size:1rem;margin-top:12px}
+.dj-wechat-qr{scroll-margin-block:94px 16px}
+.dj-wechat-qr img{display:block;max-width:100%;height:auto}
+.dj-wechat-qr p{font-size:14px;color:var(--dj-text-soft)}
+@media(max-width:700px){
+  .dj-share-btn,.dj-tags a{min-height:44px}
+  .dj-share-label{font-size:.81rem}
+  .dj-share-actions{gap:6px;flex-wrap:wrap}
+  .dj-share-btn{padding:6px 10px;min-width:44px}
+  .dj-article-shell .dj-share{gap:8px}
+  .dj-prose :is(table,pre){max-width:100%;overscroll-behavior-x:contain}
+  .dj-prose a{overflow-wrap:anywhere}
+  .dj-article-shell .dj-related-link{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+  .dj-article-shell .dj-related-title{font-size:16px}
+  .dj-article-shell .dj-related-index{display:none}
+  .dj-article-shell .dj-article-title{font-size:clamp(27px,7.4vw,38px)}
+  .dj-article-header{padding-top:8px}
+}

@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Locale } from '@/lib/i18n';
+import catalog from '@/data/article-catalog.json';
 import { topicOf } from './topics';
 
 export type ArticleEntry = CollectionEntry<'articles'>;
@@ -48,19 +49,30 @@ export function excerpt(entry: ArticleEntry, max = 140): string {
   return body.slice(0, max);
 }
 
+type CatalogEntry = {zh?: string[]; en?: string[]; cover?: string};
+const lookup = new Map<string,CatalogEntry>(Object.entries(catalog));
+
+export function articleTags(entry: ArticleEntry): string[] {
+  const declared = entry.data.tags?.map(tag => tag.trim()).filter(Boolean);
+  return declared?.length ? declared : lookup.get(articleSlug(entry))?.[entry.data.locale] ?? [];
+}
+
 export function articleImage(entry: ArticleEntry): string | undefined {
+  const cover = lookup.get(articleSlug(entry))?.cover;
+  if (cover) return `/images/social/${cover}-${entry.data.locale}.jpg`;
   return entry.data.image ?? entry.body.match(/!\[[^\]]*\]\((\/[^)\s]+)(?:\s+"[^"]*")?\)/)?.[1];
 }
 
 export function articleImageAlt(entry: ArticleEntry): string {
+  if (lookup.get(articleSlug(entry))?.cover) return entry.data.title + ' · Dr.Jingle';
   return entry.data.imageAlt ?? entry.body.match(/!\[([^\]]*)\]\(\//)?.[1] ?? 'Dr.Jingle · Michael Cheung';
 }
 
 export function relatedArticles(entry: ArticleEntry, all: ArticleEntry[]): ArticleEntry[] {
-  const tags = new Set((entry.data.tags ?? []).map((tag) => tag.toLowerCase()));
+  const tags = new Set(articleTags(entry).map((tag) => tag.toLowerCase()));
   const topic = topicOf(entry);
   const score = (a: ArticleEntry) =>
-    (a.data.tags ?? []).filter((tag) => tags.has(tag.toLowerCase())).length * 2
+    articleTags(a).filter((tag) => tags.has(tag.toLowerCase())).length * 2
     + (entry.data.series && entry.data.series === a.data.series ? 3 : 0)
     + Number(topic.id !== 'markets' && topicOf(a) === topic);
   return all.filter((a) => articleSlug(a) !== articleSlug(entry))
