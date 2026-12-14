@@ -50,7 +50,7 @@ const articleSchema = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: siteOrigin },
-      { '@type': 'ListItem', position: 2, name: categoryLabel(entry.data.category, locale), item: new URL(`/category/${entry.data.category}/`, siteOrigin).href },
+      { '@type': 'ListItem', position: 2, name: categoryLabel(entry.data.category, locale), item: new URL(`/archive/`, siteOrigin).href },
       { '@type': 'ListItem', position: 3, name: entry.data.title, item: canonicalUrl },
     ],
   },

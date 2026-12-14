@@ -23,3 +23,10 @@ body .dj-header{position:relative;background:#faf6ef;border-bottom:1px solid #df
 .learning-lab .sequence{color:#f5f5f1}
 .learning-notes .cover h1,.learning-notes .cover h1 span{font-family:var(--dj-font);letter-spacing:-.055em}
 .learning-notes .cover h1 span{font-weight:800}
+
+body .lesson-switch{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 3%;background:#f2ece3;border-bottom:1px solid #ded6cb}
+body .lesson-switch a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 clamp(12px,2vw,26px);border-radius:24px;color:#24201d;background:#fffdf9;border:1px solid #d8d0c6;font:650 14px/1.2 var(--dj-font);text-decoration:none}
+body .lesson-switch a:hover{border-color:#dd571a;color:#a63400}
+body .lesson-switch a[aria-current]{color:white;background:#151515;border-color:#151515}
+body .lesson-switch a[aria-current]::before{content:"";width:7px;height:7px;margin-right:7px;border-radius:50%;background:#ff7029}
+@media(max-width:460px){body .lesson-switch a{font-size:12px;padding:0 9px;flex:1;text-align:center}body .lesson-switch{gap:4px}}

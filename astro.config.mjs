@@ -16,8 +16,8 @@ function legacyEnRedirects() {
     '/article/one-token-llm-behavioral-fingerprinting':
       '/article/问ai一个简单问题-一篇论文发现了大模型的行为指纹',
     '/category/sites': '/category/ecosystem',
-    '/category/papers': '/category/research',
-    '/zh/category/papers': '/zh/category/research',
+    '/category/papers': '/archive/',
+    '/zh/category/papers': '/zh/archive/',
     '/zh/category/sites': '/zh/category/ecosystem',
     '/en': '/',
   };
@@ -30,7 +30,7 @@ function legacyEnRedirects() {
 
   for (const cat of ['insights', 'research', 'events', 'ecosystem', 'papers', 'sites']) {
     const target =
-      cat === 'papers' ? '/category/research' : cat === 'sites' ? '/category/ecosystem' : `/category/${cat}`;
+      ['papers','insights','research'].includes(cat) ? '/archive/' : cat === 'sites' ? '/category/ecosystem' : `/category/${cat}`;
     redirects[`/en/category/${cat}`] = target;
   }
 
@@ -57,6 +57,7 @@ export default defineConfig({
     serialize(item) {
       // Use the rendered article's editorial date, never the deployment date.
       const pathname = decodeURIComponent(new URL(item.url).pathname);
+      if (/\/category\/(insights|research)\//.test(pathname)) return undefined;
       if (pathname.includes('/category/')) {
         const html = readFileSync(path.join(__dirname, 'dist', pathname, 'index.html'), 'utf8');
         if (html.includes('name="robots" content="noindex')) return undefined;

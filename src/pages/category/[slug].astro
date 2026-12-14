@@ -18,6 +18,7 @@ if (!slug || !valid.includes(slug as (typeof valid)[number])) {
 }
 
 const cat = slug as CategorySlug;
+if (['insights','research'].includes(cat)) return Astro.redirect('/archive/', 301);
 const tr = t(locale);
 const { pageData } =
   cat === 'ecosystem'

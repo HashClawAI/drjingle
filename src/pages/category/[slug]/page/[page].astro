@@ -23,6 +23,7 @@ if (!slug || !valid.includes(slug as CategorySlug)) {
 }
 
 const cat = slug as CategorySlug;
+if (['insights','research'].includes(cat)) return Astro.redirect('/archive/', 301);
 const pageNum = parsePageParam(pageRaw);
 if (pageNum <= 1) {
   return Astro.redirect(categoryPageHref(cat, 1, locale));

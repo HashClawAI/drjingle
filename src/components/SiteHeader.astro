@@ -15,16 +15,17 @@ const switchHref = alternatePath === undefined ? localeSwitchPath(locale, pathna
 
 const zh = locale==='zh';
 const link=(path:string)=>localePath(locale,path);
+const active = ['insights','research','events'].includes(navCurrent) || /\/(archive|topics|article|series)\//.test(pathname) ? 'articles' : navCurrent;
 const nav = [
-  ['home',tr.nav.home,link('/')],['insights',zh?'观点':'Insights',link('/category/insights/')],
-  ['research',tr.nav.research,link('/category/research/')],['learn','Transformer',link('/')+'#transformer-learning'],
+  ['home',tr.nav.home,link('/')],['articles',zh?'文章':'Articles',link('/archive/')],
+  ['learn','Transformer',zh?'/labs/transformer-3d/basic.html':'/labs/transformer-3d/en/basic.html'],
   ['bme','BME',link('/bme/')],['patoshi','Patoshi',link('/patoshi/')],['ecosystem',tr.nav.ecosystem,link('/category/ecosystem/')]
 ];
 ---
 <header class="dj-header">
   <a class="brand" href={link('/')}><img alt="" src="/harbour/audio-lines.svg"/>Dr.Jingle</a>
   <nav id="nav" aria-label={tr.nav.primary}>
-    {nav.map(([key,name,url])=><a href={url} aria-current={key===navCurrent && (key!=='home'||pathname===link('/'))?'page':undefined}>{name}</a>)}
+    {nav.map(([key,name,url])=><a href={url} aria-current={key===active && (key!=='home'||pathname===link('/'))?'page':undefined}>{name}</a>)}
   </nav>
   <div class="tools">
     {switchHref && <a data-language-switch href={switchHref}>{zh?'EN':'中文'}</a>}

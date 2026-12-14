@@ -23,7 +23,7 @@ const shareUrl = new URL(articleHref(articleSlug(entry), locale), siteOrigin).hr
 const cat = entry.data.category;
 const topic = topicOf(entry);
 const readingGuides = guides.filter(g => g.articles.includes(articleSlug(entry)));
-const isPapers = cat === 'research';
+
 const lede = entry.data.description ?? excerpt(entry, 240);
 ---
 
@@ -32,8 +32,8 @@ const lede = entry.data.description ?? excerpt(entry, 240);
     <header class="dj-article-header">
       <div class="dj-article-overline">
         <a
-          href={localePath(locale, `/category/${cat}`)}
-          class:list={['dj-article-tag', isPapers ? 'dj-article-tag-papers' : 'dj-article-tag-insights']}
+          href={localePath(locale, '/archive/')}
+          class="dj-article-tag"
         >
           {categoryLabel(cat, locale)}
         </a>

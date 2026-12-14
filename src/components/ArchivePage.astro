@@ -8,9 +8,9 @@ import type { Locale } from '@/lib/i18n';
 
 const { locale } = Astro.props as { locale: Locale };
 const zh = locale === 'zh';
-const title = zh ? '文章目录' : 'Article archive';
+const title = zh ? '文章' : 'Articles';
 const description = zh
-  ? '按主题读金狗博士的文章，从 AI 智能体如何花钱，到稳定币怎样流通，再到比特币与数字黄金的争论。每组新文章在前。'
+  ? '按主题读金狗博士的文章，从 AI 智能体如何花钱，到稳定币怎样流通，再到比特币与数字黄金的争论。各主题按时间倒序排列。'
   : 'Explore Michael Cheung’s writing on AI agents, language models, Bitcoin, stablecoins and tokenized assets. Newest first within each topic.';
 const articles = await getPublishedArticles(locale);
 const groups = topics.map(topic => ({
@@ -66,7 +66,9 @@ const schema = {
   </div>
 </BaseLayout>
 <style>
-  nav { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; margin-top: 1.25rem; color: var(--dj-cyan); font-size: .94rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; color: var(--dj-cyan); font-size: .94rem; }
+  nav a { padding:.55em .9em; border:1px solid #ddd3c6; border-radius:30px; background:#fffdf9; font-weight:600; }
+  nav a:hover {background:#ffe5d2}
   small { color: var(--dj-text-muted); }
   section { scroll-margin-top: 7rem; }
   h2 { margin-bottom: 1rem; }
