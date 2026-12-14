@@ -49,7 +49,14 @@ html{scroll-padding-top:110px}
 .dj-avatar-img{border-radius:50%}
 .dj-author-name{letter-spacing:-.04em}
 .dj-author-links{margin-top:20px;font-size:14px}
-.dj-author-card .dj-author-links .dj-author-about{color:#fff;background:#111;border-radius:30px}
+.dj-author-links .dj-author-about{
+  display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:8px 13px;
+  color:#fff;background:var(--dj-text);border:1px solid transparent;border-radius:30px;
+  text-decoration:none;transition:background-color .2s
+}
+.dj-author-about span{font-size:16px}
+.dj-author-links .dj-author-about:hover{background:var(--dj-cyan)}
+.dj-author-links .dj-author-about:focus-visible{outline:2px solid var(--dj-cyan);outline-offset:4px}
 .dj-section-head{margin-bottom:20px}
 .dj-related-link,.dj-series-item{display:flex;gap:20px;align-items:baseline;padding:21px 0;border-bottom:1px solid var(--dj-line)}
 .dj-related-title{flex:1;font-size:18px;font-weight:630}
