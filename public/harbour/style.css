@@ -24,6 +24,7 @@ a:hover{color:#e34900}
 #stage{height:100svh;position:sticky;top:0;overflow:hidden;isolation:isolate}
 .home .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .home .night,.home .topics,.home .scan{opacity:0}
+.home .night{filter:saturate(.44) sepia(.18) brightness(.95)}
 .home .copy{position:absolute;left:9.2%;top:42%;width:49%;transform:translateY(-50%)}
 .home .spread small,.home .copy small{display:block;color:#e84900;font:650 clamp(13px,min(1.3vw,2.4svh),26px) monospace;letter-spacing:.1em}
 .home .intro h1{font-size:min(10.65vw,19svh);letter-spacing:-.054em;line-height:1.04;font-weight:805;margin:.12em 0 .13em -.045em}
