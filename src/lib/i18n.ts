@@ -182,7 +182,7 @@ const en: typeof zh = {
   card: { read: 'Read' },
   ecosystem: {
     drjingle: { tag: 'Personal IP', desc: 'Personal website' },
-    metastrategy: { tag: 'Hong Kong Meta Strategy', desc: 'A one-person company building real-world finance and the AI agent economy.' },
+    metastrategy: { tag: 'Hong Kong Meta Strategy', desc: 'SIC Super Individual Company — Building real-world finance and the AI agent economy.' },
     hashclaw: { tag: 'Org brand', desc: 'HashClaw—the evolving super-agent' },
     canpay: { tag: 'Canton Featured App', desc: 'A payment network for AI agents and machine economies, built for safe and auditable agent payments.' },
     canpocket: { tag: 'Canton Featured App', desc: 'A non-custodial wallet and payment entry point for agents, connecting open services on Canton Network.' },
